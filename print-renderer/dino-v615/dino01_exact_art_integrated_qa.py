@@ -53,14 +53,14 @@ def shape():
     dr=ImageDraw.Draw(mask)
     # Deliberately avoid rectangular top/side cut edges. Only the outer
     # jungle margins are masked; the approved central T-Rex is untouched.
-    top=[(x,round(48+18*math.sin(x/67)+8*math.sin(x/27)))
-         for x in range(62,W-61,9)]
-    right=[(round(W-53+15*math.sin(y/47)),y)
-           for y in range(58,H-60,9)]
-    bottom=[(x,round(H-47+15*math.sin(x/62)))
-            for x in range(W-62,61,-9)]
-    left=[(round(53+15*math.sin(y/47)),y)
-          for y in range(H-60,57,-9)]
+    top=[(x,round(24+10*math.sin(x/67)+6*math.sin(x/27)))
+         for x in range(35,W-34,9)]
+    right=[(round(W-27+8*math.sin(y/47)),y)
+           for y in range(28,H-22,9)]
+    bottom=[(x,round(H-17+4*math.sin(x/62)))
+            for x in range(W-34,34,-9)]
+    left=[(round(27+8*math.sin(y/47)),y)
+          for y in range(H-22,27,-9)]
     dr.polygon(top+right+bottom+left,fill=255)
     return mask
 
