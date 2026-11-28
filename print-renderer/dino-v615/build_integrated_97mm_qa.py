@@ -77,7 +77,7 @@ def qr_data(url):
     if read!=url:raise ValueError('QR_SOURCE_SCAN_FAILED')
     return img.convert('RGB'),mat
 
-def make(ident,art,sha,name,item,url):
+def make(ident,art,sha,name,item,url,paint_overlays=True):
     index=int(ident[-2:])
     accent=COLORS[index-1]
     # Full original 4:3 art occupies complete scene rectangle.
@@ -108,7 +108,7 @@ def make(ident,art,sha,name,item,url):
                         fill='#FFFFFF',outline='#A8C0D5',width=5)
     # Name and item are applied separately by print adapter; below only QR raster.
     qimage,mat=qr_data(url)
-    base.paste(qimage,(qx,qy))
+    if paint_overlays:base.paste(qimage,(qx,qy))
     master.paste(base,(0,0),mask)
     # Visual preview with text, but source image is always the original illustration.
     draw=ImageDraw.Draw(master)
@@ -116,16 +116,16 @@ def make(ident,art,sha,name,item,url):
     hx0,hx1=120,W-295
     header_y=SCENE_H+7
     hf=text_fit(header,hx1-hx0,48,44,21)
-    draw.text(((hx0+hx1)/2,header_y),header,font=font(hf['size']),
+    if paint_overlays:draw.text(((hx0+hx1)/2,header_y),header,font=font(hf['size']),
               anchor='mt',fill='#153A69')
     name_box=[115,SCENE_H+75,W-301,SCENE_H+143]
     item_box=[115,SCENE_H+177,W-301,H-48]
     nfit=text_fit(name,name_box[2]-name_box[0],name_box[3]-name_box[1],70,18)
-    if not nfit['empty']:
+    if paint_overlays and not nfit['empty']:
         draw.text(((name_box[0]+name_box[2])/2,(name_box[1]+name_box[3])/2),
                   name,font=font(nfit['size']),anchor='mm',fill='#E3235B')
     ifit=text_fit(item,item_box[2]-item_box[0],item_box[3]-item_box[1],48,17)
-    if not ifit['empty']:
+    if paint_overlays and not ifit['empty']:
         draw.text(((item_box[0]+item_box[2])/2,(item_box[1]+item_box[3])/2),
                   item,font=font(ifit['size']),anchor='mm',fill='#173D83')
     # Technical bounds validation. QR must be disjoint from editable label zones.
@@ -133,7 +133,7 @@ def make(ident,art,sha,name,item,url):
     assert item_box[2]+8 < qx-12
     assert qx+qr_side+12<W
     # Preserve the 4:3 original as an independent unmodified source in repository.
-    rec={'id':ident,'catalog_sha256':sha,'source_illustration':[1448,1086],
+    rec={'id':ident,'name_text':name,'item_text':item,'catalog_sha256':sha,'source_illustration':[1448,1086],
          'source_geometry':'FULL_IMAGE_NO_CROP','source_repainted':False,
          'provisional_integrated_panel':True,
          'name_fit':nfit,'item_fit':ifit,'header_fit':hf,
@@ -147,22 +147,62 @@ def make(ident,art,sha,name,item,url):
     return master,rec
 
 def pdf_from_cards(cards,out_path):
-    # 2x2 97x90mm in portrait A4 with safe margins
+    # Vector PDF text and QR modules, with original source illustration
+    # and blank decorative panel as one independent raster background.
     pdf=canvas.Canvas(str(out_path),pagesize=(210*mm,297*mm))
-    pdf.setTitle('ScanBack Dino 01-10 97mm artwork-matched QA only')
+    pdf.setTitle('ScanBack Dino 01-10 97mm source-locked vector text QR QA only')
     positions=[(7,166),(106,166),(7,57),(106,57)]
     records=[]
     for start in range(0,len(cards),4):
         pdf.setFont('Helvetica-Bold',8)
         pdf.drawCentredString(105*mm,287*mm,'SCANBACK KIDS V6.15 - DINOSAUR 97MM - QA ONLY')
         for i,(img,rec) in enumerate(cards[start:start+4]):
-            x,y=positions[i];alpha=Image.new('RGB',img.size,'white')
+            x,y=positions[i]
+            alpha=Image.new('RGB',img.size,'white')
             alpha.paste(img.convert('RGB'),mask=img.getchannel('A'))
             b=io.BytesIO();alpha.save(b,format='PNG');b.seek(0)
             pdf.drawImage(ImageReader(b),x*mm,y*mm,width=97*mm,height=101*mm)
-            records.append({'id':rec['id'],'page':start//4+1})
+            # Convert coordinates from 300dpi QA source pixel space to
+            # actual A4 vector PDF points, maintaining the 97mm width.
+            def to_pdf(px_x,px_y):
+                return x*mm+px_x/W*97*mm, y*mm+(H-px_y)/H*101*mm
+            def label(text,box,fit,color):
+                if not text.strip():return
+                x0,y0,x1,y1=box
+                cx,cy=to_pdf((x0+x1)/2,(y0+y1)/2)
+                size=min(18,max(5.5,fit['size']*97*mm/W))
+                pdf.setFillColorRGB(*color)
+                pdf.setFont('Helvetica-Bold',size)
+                pdf.drawCentredString(cx,cy-size*0.34,text)
+            header_y=SCENE_H+7
+            label('This item belongs to',[120,header_y, W-295,header_y+40],
+                  rec['header_fit'],(.08,.23,.41))
+            label(rec['name_text'],rec['name_box_px'],
+                  rec['name_fit'],(.89,.14,.36))
+            label(rec['item_text'],rec['item_box_px'],
+                  rec['item_fit'],(.09,.24,.51))
+            # QR as selectable vector graphics; complete quiet zone included
+            # INSIDE the original white illustrated QR area.
+            qr_rgb,mat=qr_data(rec['qr_url'])
+            x0,y0,x1,y1=rec['qr_box_px']
+            left,bottom=to_pdf(x0,y1)
+            side=(x1-x0)*97*mm/W
+            pdf.setFillColorRGB(1,1,1)
+            pdf.rect(left,bottom,side,side,stroke=0,fill=1)
+            pdf.setFillColorRGB(0,0,0)
+            pitch=side/len(mat)
+            qr_path=pdf.beginPath()
+            for r in range(len(mat)):
+                for c in np.flatnonzero(mat[r]):
+                    qr_path.rect(left+c*pitch,bottom+side-(r+1)*pitch,
+                                 pitch+.005,pitch+.005)
+            pdf.drawPath(qr_path,fill=1,stroke=0)
+            records.append({'id':rec['id'],'page':start//4+1,
+                            'qr_vector':True,'pdf_text_vector':True,
+                            'qr_bounds_pdf_points':[left,bottom,side]})
         pdf.setFont('Helvetica',7)
-        pdf.drawCentredString(105*mm,19*mm,'SAMPLE QR ONLY | PROVISIONAL CONTOUR | NOT FOR DISPATCH')
+        pdf.drawCentredString(105*mm,19*mm,
+                              'SAMPLE QR ONLY | PROVISIONAL CONTOUR | NOT FOR DISPATCH')
         pdf.showPage()
     pdf.save()
     return records
@@ -183,7 +223,8 @@ def main():
         url=urls.get(ident,f'https://example.com/scanback-qa/{ident}')
         pic,meta=make(ident,art,sha,args.name,args.item,url)
         pic.save(args.output_dir/f'{ident}_97mm_QA.png')
-        cards.append((pic,meta));records.append(meta)
+        pdfpic,_=make(ident,art,sha,args.name,args.item,url,paint_overlays=False)
+        cards.append((pdfpic,meta));records.append(meta)
     layout=pdf_from_cards(cards,args.output_dir/'DINO_01_10_97mm_A4_QA_ONLY.pdf')
     doc=fitz.open(args.output_dir/'DINO_01_10_97mm_A4_QA_ONLY.pdf')
     renders=[]
@@ -202,6 +243,7 @@ def main():
         tests[case]={'tested':count,'passed':True}
     report={'design_count':10,'catalog_source_hashes_pass':True,
             'source_illustrations_replaced':False,
+            'pdf_vector_text_and_qr':True,
             'a4_pages':len(doc),'digital_source_qr_decode_pass':10,
             'text_scenarios':tests,
             'original_composite_identity_verified':False,
