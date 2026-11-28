@@ -48,20 +48,23 @@ def source():
     return art,digest
 
 def shape():
-    """Continuous scalloped photo + integrated-label silhouette, QA candidate."""
+    """Connected scalloped sticker shape inspired by V6.15 cutout originals.
+
+    This is a new candidate, not a certified original CNC contour.
+    """
     mask=Image.new('L',(W,H),0)
     dr=ImageDraw.Draw(mask)
-    # Deliberately avoid rectangular top/side cut edges. Only the outer
-    # jungle margins are masked; the approved central T-Rex is untouched.
-    top=[(x,round(24+10*math.sin(x/67)+6*math.sin(x/27)))
-         for x in range(35,W-34,9)]
-    right=[(round(W-27+8*math.sin(y/47)),y)
-           for y in range(28,H-22,9)]
-    bottom=[(x,round(H-17+4*math.sin(x/62)))
-            for x in range(W-34,34,-9)]
-    left=[(round(27+8*math.sin(y/47)),y)
-          for y in range(H-22,27,-9)]
-    dr.polygon(top+right+bottom+left,fill=255)
+    dr.rounded_rectangle((89,122,W-89,H-104),radius=116,fill=255)
+    for x,y,r in [
+        (155,167,130),(367,170,143),(573,166,137),(781,170,142),
+        (W-156,169,130),
+        (131,337,123),(W-131,337,123),
+        (122,555,121),(W-122,555,121),
+        (127,753,123),(W-127,753,123),
+        (136,953,121),(W-136,953,121),
+        (172,H-132,121),(407,H-140,126),
+        (740,H-140,126),(W-172,H-132,121)]:
+        dr.ellipse((x-r,y-r,x+r,y+r),fill=255)
     return mask
 
 
@@ -159,6 +162,12 @@ def visual(name,item,url):
     rgba.paste(qr_img,(qx,qy))
     got,_,_=cv2.QRCodeDetector().detectAndDecode(np.array(qr_img.convert('L')))
     if got!=url:raise ValueError('QR preview decode failed')
+    # Exact visual mask must fully enclose every active label and QR region.
+    for key in ('header','name','item','qr'):
+        x0,y0,x1,y1=LAYOUT[key]
+        for x,y in ((x0-10,y0-10),(x1+10,y0-10),(x0-10,y1+10),(x1+10,y1+10)):
+            if 0<=x<W and 0<=y<H and m.getpixel((x,y))<255:
+                raise ValueError(f'CONTOUR_CLIPS_{key.upper()} at {(x,y)}')
     # Before digital overlay: background kept for independent vector PDF text and QR.
     base=Image.new('RGBA',(W,H),(0,0,0,0))
     base.paste(core,(0,0),m)
@@ -192,6 +201,8 @@ def pdf_vector(base,mat,name,item,out):
     text('This item belongs to',LAYOUT['header'],11,(.09,.2,.39))
     text(name,LAYOUT['name'],19,(.83,.11,.35))
     text(item,LAYOUT['item'],14,(.09,.2,.39))
+    footer=(100,H-45,810,H-16)
+    text('ScanBack Kids',footer,8,(.09,.2,.39))
     qx,qy=LAYOUT['qr'][0:2]
     side=min(LAYOUT['qr'][2]-qx,LAYOUT['qr'][3]-qy)-20
     qr_x=qx+(LAYOUT['qr'][2]-qx-side)//2
