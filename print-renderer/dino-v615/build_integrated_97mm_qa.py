@@ -20,7 +20,7 @@ REGISTRY=ROOT/'print-renderer/v615_96_geometry_registry.json'
 OUT=ROOT/'print-renderer/dino-v615/integrated-97mm-qa-output'
 DPI=300
 SCALE=DPI/25.4
-W_MM,H_MM=97,90
+W_MM,H_MM=97,96
 W,H=round(W_MM*SCALE),round(H_MM*SCALE)
 # Scene remains full 4:3 illustration, no crop. Scale uniformly to width.
 SCENE_H=round(W*1086/1448)
@@ -150,7 +150,7 @@ def pdf_from_cards(cards,out_path):
     # 2x2 97x90mm in portrait A4 with safe margins
     pdf=canvas.Canvas(str(out_path),pagesize=(210*mm,297*mm))
     pdf.setTitle('ScanBack Dino 01-10 97mm artwork-matched QA only')
-    positions=[(7,167),(106,167),(7,72),(106,72)]
+    positions=[(7,165),(106,165),(7,65),(106,65)]
     records=[]
     for start in range(0,len(cards),4):
         pdf.setFont('Helvetica-Bold',8)
@@ -159,7 +159,7 @@ def pdf_from_cards(cards,out_path):
             x,y=positions[i];alpha=Image.new('RGB',img.size,'white')
             alpha.paste(img.convert('RGB'),mask=img.getchannel('A'))
             b=io.BytesIO();alpha.save(b,format='PNG');b.seek(0)
-            pdf.drawImage(ImageReader(b),x*mm,y*mm,width=97*mm,height=90*mm)
+            pdf.drawImage(ImageReader(b),x*mm,y*mm,width=97*mm,height=96*mm)
             records.append({'id':rec['id'],'page':start//4+1})
         pdf.setFont('Helvetica',7)
         pdf.drawCentredString(105*mm,19*mm,'SAMPLE QR ONLY | PROVISIONAL CONTOUR | NOT FOR DISPATCH')
