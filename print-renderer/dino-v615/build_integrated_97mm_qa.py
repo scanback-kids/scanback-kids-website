@@ -20,7 +20,7 @@ REGISTRY=ROOT/'print-renderer/v615_96_geometry_registry.json'
 OUT=ROOT/'print-renderer/dino-v615/integrated-97mm-qa-output'
 DPI=300
 SCALE=DPI/25.4
-W_MM,H_MM=97,96
+W_MM,H_MM=97,101
 W,H=round(W_MM*SCALE),round(H_MM*SCALE)
 # Scene remains full 4:3 illustration, no crop. Scale uniformly to width.
 SCENE_H=round(W*1086/1448)
@@ -97,13 +97,13 @@ def make(ident,art,sha,name,item,url):
     # All source art pixels above the lower panel remain untouched geometrically.
     # Panel is a connected visually V6.15-inspired section, not a free-floating footer.
     d.rounded_rectangle((15,panel_top,W-15,H-12),radius=60,fill='#FFFFFF',outline=accent,width=9)
-    d.rounded_rectangle((95,SCENE_H+20,W-285,SCENE_H+115),radius=45,
+    d.rounded_rectangle((95,SCENE_H+58,W-285,SCENE_H+153),radius=45,
                         fill='#FFFFFF',outline=accent,width=7)
-    d.rounded_rectangle((95,SCENE_H+120,W-285,H-35),radius=40,
+    d.rounded_rectangle((95,SCENE_H+160,W-285,H-35),radius=40,
                         fill='#FFE54C',outline=accent,width=5)
     qr_side=round(17.5*SCALE)
     qx=W-qr_side-37
-    qy=SCENE_H+25
+    qy=SCENE_H+73
     d.rounded_rectangle((qx-12,qy-12,qx+qr_side+12,qy+qr_side+12),radius=18,
                         fill='#FFFFFF',outline='#A8C0D5',width=5)
     # Name and item are applied separately by print adapter; below only QR raster.
@@ -114,12 +114,12 @@ def make(ident,art,sha,name,item,url):
     draw=ImageDraw.Draw(master)
     header='This item belongs to'
     hx0,hx1=120,W-295
-    header_y=SCENE_H-5
+    header_y=SCENE_H+7
     hf=text_fit(header,hx1-hx0,48,44,21)
     draw.text(((hx0+hx1)/2,header_y),header,font=font(hf['size']),
               anchor='mt',fill='#153A69')
-    name_box=[115,SCENE_H+38,W-301,SCENE_H+105]
-    item_box=[115,SCENE_H+133,W-301,H-48]
+    name_box=[115,SCENE_H+75,W-301,SCENE_H+143]
+    item_box=[115,SCENE_H+177,W-301,H-48]
     nfit=text_fit(name,name_box[2]-name_box[0],name_box[3]-name_box[1],70,18)
     if not nfit['empty']:
         draw.text(((name_box[0]+name_box[2])/2,(name_box[1]+name_box[3])/2),
@@ -150,7 +150,7 @@ def pdf_from_cards(cards,out_path):
     # 2x2 97x90mm in portrait A4 with safe margins
     pdf=canvas.Canvas(str(out_path),pagesize=(210*mm,297*mm))
     pdf.setTitle('ScanBack Dino 01-10 97mm artwork-matched QA only')
-    positions=[(7,165),(106,165),(7,65),(106,65)]
+    positions=[(7,166),(106,166),(7,57),(106,57)]
     records=[]
     for start in range(0,len(cards),4):
         pdf.setFont('Helvetica-Bold',8)
@@ -159,7 +159,7 @@ def pdf_from_cards(cards,out_path):
             x,y=positions[i];alpha=Image.new('RGB',img.size,'white')
             alpha.paste(img.convert('RGB'),mask=img.getchannel('A'))
             b=io.BytesIO();alpha.save(b,format='PNG');b.seek(0)
-            pdf.drawImage(ImageReader(b),x*mm,y*mm,width=97*mm,height=96*mm)
+            pdf.drawImage(ImageReader(b),x*mm,y*mm,width=97*mm,height=101*mm)
             records.append({'id':rec['id'],'page':start//4+1})
         pdf.setFont('Helvetica',7)
         pdf.drawCentredString(105*mm,19*mm,'SAMPLE QR ONLY | PROVISIONAL CONTOUR | NOT FOR DISPATCH')
