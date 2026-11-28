@@ -212,9 +212,9 @@ def scan_pdf(pdf_path,qrect,url):
 
 def main():
     parser=argparse.ArgumentParser()
+    global OUT
     parser.add_argument('--output-dir',type=Path,default=OUT)
     args=parser.parse_args()
-    global OUT
     OUT=args.output_dir
     OUT.mkdir(parents=True,exist_ok=True)
     tests={}
