@@ -48,22 +48,23 @@ def source():
     return art,digest
 
 def shape():
-    """Connected scalloped sticker shape inspired by V6.15 cutout originals.
+    """Scalloped picture silhouette joined to clean V6.15-style bottom label base.
 
-    This is a new candidate, not a certified original CNC contour.
+    Shape is a proof-only concept, NOT an original machine die-cut path.
     """
     mask=Image.new('L',(W,H),0)
     dr=ImageDraw.Draw(mask)
-    dr.rounded_rectangle((89,122,W-89,H-104),radius=116,fill=255)
+    # Clean lower plate ensures item label, logo and white QR panel are
+    # fully inside continuous material with adequate contour clearance.
+    dr.rounded_rectangle((26,SCENE_H-35,W-26,H-13),radius=44,fill=255)
+    # Upper scene cutout is scalloped like earlier V6.15 Dinosaur masters.
+    dr.rounded_rectangle((95,120,W-95,SCENE_H+20),radius=115,fill=255)
     for x,y,r in [
         (155,167,130),(367,170,143),(573,166,137),(781,170,142),
         (W-156,169,130),
         (131,337,123),(W-131,337,123),
         (122,555,121),(W-122,555,121),
-        (127,753,123),(W-127,753,123),
-        (136,953,121),(W-136,953,121),
-        (172,H-132,121),(407,H-140,126),
-        (740,H-140,126),(857,H-101,143),(W-145,H-125,165)]:
+        (127,753,123),(W-127,753,123)]:
         dr.ellipse((x-r,y-r,x+r,y+r),fill=255)
     return mask
 
