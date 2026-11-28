@@ -140,7 +140,7 @@ def visual(name,item,url):
     ring=Image.fromarray(np.subtract(outline_arr,eroded).astype(np.uint8))
     rgba.paste((247,249,246,255),(0,0),ring)
     inner=cv2.erode(outline_arr,np.ones((11,11),np.uint8),iterations=1)
-    border=Image.fromarray(np.subtract(eroded,inner).astype(np.uint8))
+    border=Image.fromarray(np.subtract(inner,eroded).astype(np.uint8))
     rgba.paste((172,186,168,255),(0,0),border)
     draw=ImageDraw.Draw(rgba)
     values={'header':'This item belongs to','name':name,'item':item}
