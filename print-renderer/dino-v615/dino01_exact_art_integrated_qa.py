@@ -48,15 +48,22 @@ def source():
     return art,digest
 
 def shape():
-    # Illustrated white irregular-bubble backing; provisional geometry only.
+    """Continuous scalloped photo + integrated-label silhouette, QA candidate."""
     mask=Image.new('L',(W,H),0)
-    d=ImageDraw.Draw(mask)
-    d.rounded_rectangle((22,25,W-22,H-22),radius=54,fill=255)
-    for x,y,r in [(100,69,68),(W//2,34,58),(W-105,69,70),
-                  (85,SCENE_H-12,55),(W-85,SCENE_H-12,55),
-                  (105,H-82,70),(W-118,H-83,65)]:
-        d.ellipse((x-r,y-r,x+r,y+r),fill=255)
+    dr=ImageDraw.Draw(mask)
+    # Deliberately avoid rectangular top/side cut edges. Only the outer
+    # jungle margins are masked; the approved central T-Rex is untouched.
+    top=[(x,round(48+18*math.sin(x/67)+8*math.sin(x/27)))
+         for x in range(62,W-61,9)]
+    right=[(round(W-53+15*math.sin(y/47)),y)
+           for y in range(58,H-60,9)]
+    bottom=[(x,round(H-47+15*math.sin(x/62)))
+            for x in range(W-62,61,-9)]
+    left=[(round(53+15*math.sin(y/47)),y)
+          for y in range(H-60,57,-9)]
+    dr.polygon(top+right+bottom+left,fill=255)
     return mask
+
 
 def qr_matrix(url):
     if not url.startswith('https://'):raise ValueError('HTTPS required')
@@ -73,7 +80,7 @@ LAYOUT={
   'header':(128,SCENE_H+10,825,SCENE_H+57),
   'name':(113,SCENE_H+75,819,SCENE_H+166),
   'item':(113,SCENE_H+181,819,SCENE_H+271),
-  'qr':(856,SCENE_H+86,1075,SCENE_H+305),
+  'qr':(856,SCENE_H+70,1075,SCENE_H+289),
 }
 
 def fitted(text,rect,max_size,min_size=13):
@@ -110,8 +117,8 @@ def visual(name,item,url):
     scene=art.resize((W,SCENE_H),Image.Resampling.LANCZOS)
     core.paste(scene,(0,0))
     # Distinct V6.15 style integrated illustrated lower plates, not a disjoint footer.
-    d.rounded_rectangle((30,SCENE_H-23,W-30,H-26),radius=60,
-                        fill='#FFFFFF',outline=COLORS['green'],width=8)
+    d.rounded_rectangle((52,SCENE_H-33,W-52,H-31),radius=81,
+                        fill='#FFFFFF')
     d.rounded_rectangle((90,SCENE_H+67,837,SCENE_H+173),radius=44,
                         fill='#FFFFFF',outline=COLORS['green'],width=7)
     d.rounded_rectangle((90,SCENE_H+175,837,SCENE_H+280),radius=44,
@@ -127,6 +134,14 @@ def visual(name,item,url):
     m=shape()
     rgba=Image.new('RGBA',(W,H),(0,0,0,0))
     rgba.paste(core,(0,0),m)
+    # White die-cut safety edge and thin shaded outline. Not a CNC vector cut.
+    outline_arr=np.asarray(m)
+    eroded=cv2.erode(outline_arr,np.ones((19,19),np.uint8),iterations=1)
+    ring=Image.fromarray(np.subtract(outline_arr,eroded).astype(np.uint8))
+    rgba.paste((247,249,246,255),(0,0),ring)
+    inner=cv2.erode(outline_arr,np.ones((11,11),np.uint8),iterations=1)
+    border=Image.fromarray(np.subtract(eroded,inner).astype(np.uint8))
+    rgba.paste((172,186,168,255),(0,0),border)
     draw=ImageDraw.Draw(rgba)
     values={'header':'This item belongs to','name':name,'item':item}
     text_sizes={}
@@ -147,6 +162,8 @@ def visual(name,item,url):
     # Before digital overlay: background kept for independent vector PDF text and QR.
     base=Image.new('RGBA',(W,H),(0,0,0,0))
     base.paste(core,(0,0),m)
+    base.paste((247,249,246,255),(0,0),ring)
+    base.paste((172,186,168,255),(0,0),border)
     return base,rgba,mat,{'source_sha256':digest,'text_sizes_px':text_sizes,
                           'qr_side_px':qr_side,'qr_origin_px':[qx,qy],
                           'qr_module_mm':round(qr_side/W*WIDTH_MM/len(mat),4)}
