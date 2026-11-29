@@ -15,3 +15,12 @@
 - User visual approval **not yet granted**; historical DINO-10 full integrated original geometry and printer-certified cut path are **not established**.
 
 **Commercial print blockers for all designs:** Real allocated customer QR, separated editable customer name/item/QR layers, printer cutter and bleed validation, physical substrate/proof scan. Commercial printing, checkout and dispatch remain disabled.
+
+## DINO-10 actual workflow results
+
+- [GitHub Actions run 46264798716](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46264798716) **completed successfully**, producing `DINO_10_V615_COMPACT_REVIEW_ONLY`.
+- Locked approved artwork checksum matched `29c2b2fb6f1c588c15b7f4465b5c3058cf1105b21ecfc85cdea2955e8a3ee000`, source 1448×1086 pixels. The image contains three cheerful dinosaurs, green, purple and orange, with tropical waterfall/volcano scenery.
+- MIRA, KRISHNAANSH, ZOE blank item, AARAV all passed text and QR checks. Independent sample QR scan from the A4 proof passed.
+- 97mm × 110.832mm compact proof, one connected alpha component on sample image; provisional 1.5mm cutline with 158 vertices. No printer cutting certification.
+- Visual proof inspected: the three approved characters are visible; illustrated V6.15 nameplate, yellow item label, blue star, footer and QR white panel are present. The upper scene remains a broad image area consistent with the previously approved compact layout. This does **not** prove identity with a historic original DINO-10 integrated composite.
+- **DINO-10: VISUAL APPROVAL PENDING / SAMPLE QR ONLY / COMMERCIAL PRINT AND DISPATCH BLOCKED.**
