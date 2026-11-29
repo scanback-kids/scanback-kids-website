@@ -68,14 +68,22 @@ def contain_scene(art):
     # lower jungle foliage: artwork ends near 922px, not above a white gap.
     y=80
     bg.alpha_composite(scaled,(x,y))
+    # Carry existing source foliage beneath lower panel, without cropping
+    # any part of the approved illustration.
+    bottom=y+scaled.height
+    if bottom<1010:
+        strip=scaled.crop((0,scaled.height-28,scaled.width,scaled.height))
+        for off in range(bottom,1010,28):
+            remaining=min(28,1010-off)
+            bg.alpha_composite(strip.crop((0,0,scaled.width,remaining)),(x,off))
     return bg
 
 def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=900
-    full_at=943
+    seam_top=922
+    full_at=991
     original=np.asarray(template)
     top=np.asarray(out)
     merged=top.copy()
