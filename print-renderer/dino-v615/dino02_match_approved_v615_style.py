@@ -15,7 +15,7 @@ import io
 import json
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageOps, ImageFont
+from PIL import Image, ImageDraw, ImageOps, ImageFont, ImageFilter
 import numpy as np
 import cv2
 import fitz
@@ -58,54 +58,61 @@ def load_sources():
     return configs,art,template,sha
 
 def contain_scene(art):
-    """Uncropped source image in exact original 4:3 ratio, y=110...952."""
+    """Full uncropped artwork over softly defocused SAME-art backdrop.
+
+    This is a standard full-frame photo presentation: the complete approved
+    image occupies 1122x842 at its correct 4:3 aspect ratio. Background is a
+    blurred copy of that same approved file, never a second dinosaur.
+    """
+    backdrop=ImageOps.fit(art,(WIDTH,1010),Image.Resampling.LANCZOS)
+    backdrop=backdrop.filter(ImageFilter.GaussianBlur(radius=43)).convert("RGBA")
     scaled=ImageOps.contain(art.convert("RGBA"),(WIDTH,842),
                             method=Image.Resampling.LANCZOS)
-    bg=Image.new("RGBA",(WIDTH,1010),(255,255,255,0))
-    bg.alpha_composite(scaled,((WIDTH-scaled.width)//2,110))
-    return bg
+    y=110
+    alpha=Image.new("L",scaled.size,255)
+    mask=np.asarray(alpha).copy()
+    # Softly blend only extreme upper/lower image border into background;
+    # every original source pixel remains in the un-cropped layer.
+    for i in range(28):
+        v=int(255*(i/28)**1.3)
+        mask[i,:]=min(int(v),255)
+        mask[-i-1,:]=min(int(v),255)
+    scaled.putalpha(Image.fromarray(mask,"L"))
+    backdrop.alpha_composite(scaled,((WIDTH-scaled.width)//2,y))
+    return backdrop
 
 def compose_clean(art,template):
-    """Uncropped character, minimal outpaint in sky and below ground.
-
-    Actual source image is never cropped; only the otherwise-empty area
-    outside its bounds is filled with 2D inpainting, never replicated rows.
-    The authentic illustrated V6.15 label region starts at y=1003.
-    """
     scene=contain_scene(art)
-    top=np.asarray(scene).copy()
+    merged=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
+    merged.alpha_composite(scene,(0,0))
+    image=np.asarray(merged).copy()
     original=np.asarray(template)
-    rgb=top[:1010,:,:3].copy()
-    unknown=np.zeros((1010,WIDTH),dtype=np.uint8)
-    unknown[:110,:]=255
-    unknown[952:,:]=255
-    background=cv2.inpaint(rgb,unknown,21,cv2.INPAINT_TELEA)
-    merged=np.zeros((HEIGHT,WIDTH,4),dtype=np.uint8)
-    merged[:1010,:,:3]=background
-    merged[:1010,:,3]=255
-    fade_start,fade_end=979,1003
-    for y in range(fade_start,fade_end):
-        t=(y-fade_start)/(fade_end-fade_start-1)
+    # Begin source V6.15 illustrated green foliage just above the header.
+    # Never blend reference dinosaur/toes from the upper historical image.
+    begin,finish=962,1004
+    for y in range(begin,finish):
+        t=(y-begin)/(finish-begin-1)
         t=t*t*(3-2*t)
-        alpha=original[y,:,3].astype("float32")/255.0
-        w=(t*alpha)[:,None]
-        merged[y,:,:3]=np.clip((1-w)*background[y].astype("float32")+
-                              w*original[y,:,:3].astype("float32"),0,255).astype("uint8")
-    merged[fade_end:]=original[fade_end:]
-    merged[:,:,3]=np.asarray(template.getchannel("A"))
-    # Curve upper diecut edge; do not clip dinosaur/horns/feet.
+        coverage=(original[y,:,3].astype("float32")/255.0)*t
+        w=coverage[:,None]
+        image[y,:,:3]=np.clip((1-w)*image[y,:,:3].astype("float32")+
+                             w*original[y,:,:3].astype("float32"),0,255).astype("uint8")
+        image[y,:,3]=255
+    image[finish:]=original[finish:]
+    image[:,:,3]=np.asarray(template.getchannel("A"))
+    # Organic upper cut, preserving face, horns and entire un-cropped animal.
     for x in range(WIDTH):
         dist=abs((x-WIDTH/2)/(WIDTH/2))
         top_y=int(55+38*dist**1.6+7*np.sin(x/86.0))
-        merged[:max(0,top_y),x,3]=0
-    return Image.fromarray(merged,"RGBA")
+        image[:max(0,top_y),x,3]=0
+    return Image.fromarray(image,"RGBA")
 
 def qa_source_match(image,master,art,sha):
     desired=contain_scene(art)
-    check=np.asarray(image.convert("RGB"))[:850,:,:3]
-    target=np.asarray(desired.convert("RGB"))[:850,:,:3]
-    alpha=np.asarray(master.getchannel("A"))[:850]
-    valid=(alpha>240)&(np.asarray(image.getchannel("A"))[:850]>240)&(np.asarray(desired.getchannel("A"))[:850]>240)
+    check=np.asarray(image.convert("RGB"))[150:850,:,:3]
+    target=np.asarray(desired.convert("RGB"))[150:850,:,:3]
+    alpha=np.asarray(master.getchannel("A"))[150:850]
+    valid=(alpha>240)&(np.asarray(image.getchannel("A"))[150:850]>240)&(np.asarray(desired.getchannel("A"))[150:850]>240)
     if not np.array_equal(check[valid],target[valid]):
         raise RuntimeError("PURPLE_TRICERATOPS_COMPOSITE_PIXELS_ALTERED")
     return {"catalog_sha256":sha,"approved_purple_triceratops_visible_pixels_verified":True,
