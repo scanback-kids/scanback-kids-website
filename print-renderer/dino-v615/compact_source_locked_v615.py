@@ -84,6 +84,30 @@ def pdf_proof(im,path):
     doc[0].get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(
         str(path.parent/"A4_PAGE_PREVIEW.png"))
 
+def verify_a4_qr(pdfpath,qr_bounds,expected_url):
+    """Independently decode QR from actual printed A4 PDF at 300 DPI."""
+    doc=fitz.open(pdfpath)
+    if len(doc)!=1:raise RuntimeError("A4_PAGE_COUNT_NOT_ONE")
+    page=doc[0]
+    infos=page.get_image_info()
+    if len(infos)!=1:raise RuntimeError("A4_STICKER_IMAGE_NOT_UNIQUE")
+    x0,y0,x1,y1=infos[0]["bbox"]
+    width_pt=x1-x0
+    if abs(width_pt*25.4/72-97)>0.10:
+        raise RuntimeError("A4_STICKER_WIDTH_NOT_97MM")
+    qr_x0,qr_y0,qr_x1,qr_y1=qr_bounds
+    scale=width_pt/WIDTH
+    area=fitz.Rect(x0+(qr_x0-15)*scale,y0+(qr_y0-(CUT-JOIN)-15)*scale,
+                   x0+(qr_x1+15)*scale,y0+(qr_y1-(CUT-JOIN)+15)*scale)
+    raster=page.get_pixmap(matrix=fitz.Matrix(300/72,300/72),
+                           clip=area,alpha=False)
+    pixels=np.frombuffer(raster.samples,dtype=np.uint8).reshape(
+           raster.height,raster.width,raster.n)
+    decoded,_,_=cv2.QRCodeDetector().detectAndDecode(
+          cv2.cvtColor(pixels[:,:,:3],cv2.COLOR_RGB2GRAY))
+    if decoded!=expected_url:raise RuntimeError("A4_QR_DECODE_MISMATCH")
+    return True
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04","DINO-05"],required=True)
@@ -95,6 +119,7 @@ def main():
     out=HERE/(id.lower().replace("-","")+"-compact-v615-review")
     out.mkdir(parents=True,exist_ok=True)
     records=[]
+    pdf_qr_pass=False
     for name,item in [("MIRA","School Bag"),("KRISHNAANSH","School Water Bottle"),
                       ("ZOE",""),("AARAV","Water Bottle")]:
         filled,meta=mod.sticker(template,cfg,renderer,name,item,mod.DEMO)
@@ -112,7 +137,9 @@ def main():
         records.append({"name":name,"item":item,"qr_scan":True,
                         "name_fit":True,"item_fit":True})
         if name=="MIRA":
-            pdf_proof(preview,out/(id.replace("-","_")+"_97MM_A4_QA.pdf"))
+            proof_path=out/(id.replace("-","_")+"_97MM_A4_QA.pdf")
+            pdf_proof(preview,proof_path)
+            pdf_qr_pass=verify_a4_qr(proof_path,original_qr,mod.DEMO)
             contour=qa_outline(preview,out)
     report={"id":id,"approved_source_sha256":sha,
             "source_artwork_dimensions":list(art.size),
@@ -120,7 +147,7 @@ def main():
             "reference_label":"Authentic approved DINO-11 V6.15 illustrated lower composition",
             "source_reference_dinosaur_illustration_copied":False,
             "sticker_dimensions_mm":[97,round(97*HEIGHT/WIDTH,3)],
-            "qr_pdf_verified":False,
+            "qr_pdf_verified":pdf_qr_pass,
             "qa_cases":records,"outline_qa":contour,
             "commercial_print_approved":False,"human_visual_approval":False,
             "dispatch_allowed":False}
