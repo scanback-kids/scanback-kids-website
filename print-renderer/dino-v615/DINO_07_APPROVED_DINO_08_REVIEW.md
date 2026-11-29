@@ -16,3 +16,12 @@
 - Outstanding commercial gates: real allocated QR, separately editable production text and QR layers, physical sample and printer-approved cutting geometry/bleed.
 
 Do not activate checkout, commercial print, or dispatch. Do not treat passed digital QA as print authorization.
+
+## DINO-08 executed review evidence
+
+- GitHub Actions [46263187531](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46263187531) completed successfully, producing `DINO_08_V615_COMPACT_REVIEW_ONLY`.
+- Registered yellow/orange sail-backed dinosaur source matches SHA256 `bbebb0a6c87830f5971492e078ea4dfb55e646d61337845e3460e4a654f181e5` and expected 1448×1086 dimensions.
+- QA report: four name/item fit cases passed (MIRA, KRISHNAANSH, ZOE with blank item, AARAV); each composite sample QR decoded and actual A4 PDF QR verified.
+- Digital proof physical size: **97 × 110.832 mm**, provisional 1.5 mm cut offset; one connected alpha component and 158 proposed SVG contour vertices. Not printer-approved.
+- Visual inspection: bright yellow/orange sail-backed dinosaur splashing in water, V6.15 blue-bordered white nameplate, yellow item capsule, white QR area, blue star badge and ScanBack Kids footer all visible. Upper image retains the approved compact scenic format; this is not asserted to be original historic exact-match geometry.
+- **DINO-08 VISUAL APPROVAL PENDING / NOT FOR COMMERCIAL PRINT / NOT FOR DISPATCH.**
