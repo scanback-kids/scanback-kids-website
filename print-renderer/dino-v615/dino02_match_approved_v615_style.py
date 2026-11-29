@@ -67,32 +67,40 @@ def contain_scene(art):
     return bg
 
 def compose_clean(art,template):
+    """Keep all original art and blend its lower landscape into the V6.15 panel.
+
+    Never paste the unrelated DINO-11 toes above the foliage/label boundary.
+    The transition is a deliberately soft ground backdrop, NOT a repeated strip.
+    """
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
     top=np.asarray(out).copy()
     original=np.asarray(template)
     merged=top.copy()
-    # Preserve complete source from y=80 to 921. Then fade only the
-    # decorative foreground ground into the authentic V6.15 lower foliage,
-    # avoiding copied dinosaur toes and avoiding repeated mirrored scenes.
-    start=910
-    end=985
-    ground=top[921,:,:3].astype("float32")
-    destination=original[end,:,:3].astype("float32")
-    for yy in range(start,end):
-        t=(yy-start)/(end-start)
-        t=t*t*(3-2*t)  # smoothstep, no visible hard seam
-        current=top[yy,:,:3].astype("float32") if yy<=921 else ground
-        merged[yy,:,:3]=np.clip((1-t)*current+t*destination,0,255).astype("uint8")
-        merged[yy,:,3]=255
-    merged[end:]=original[end:]
-    # Preserve the V6.15 shaped outline with a curved top edge.
+    source_bottom=922
+    panel_start=993
+    # Soft background from a 2-D downsample/blur of the source's lower
+    # landscape. This avoids a 1-pixel row stretched into vertical streaks.
+    ground=np.asarray(scene)[780:922,:,:3]
+    ground=cv2.GaussianBlur(ground,(0,0),sigmaX=32,sigmaY=19)
+    extension=cv2.resize(ground,(WIDTH,panel_start-source_bottom),
+                         interpolation=cv2.INTER_AREA)
+    for y in range(source_bottom,panel_start):
+        t=(y-source_bottom)/max(1,panel_start-source_bottom-1)
+        t=t*t*(3-2*t)
+        # Let original lower foliage take over only at its fixed reference
+        # region; keep the rest sourced from the approved DINO-02 scenery.
+        texture=extension[y-source_bottom].astype("float32")
+        foliage=original[panel_start,:,:3].astype("float32")
+        merged[y,:,:3]=np.clip((1-t)*texture+t*foliage,0,255).astype("uint8")
+        merged[y,:,3]=255
+    merged[panel_start:]=original[panel_start:]
     merged[:,:,3]=np.asarray(template.getchannel("A"))
-    for xx in range(WIDTH):
-        dist=abs((xx-WIDTH/2)/(WIDTH/2))
-        top_y=int(55+85*dist**1.6+8*np.sin(xx/78.0))
-        merged[:max(0,top_y),xx,3]=0
+    for x in range(WIDTH):
+        dist=abs((x-WIDTH/2)/(WIDTH/2))
+        top_y=int(55+85*dist**1.6+8*np.sin(x/78.0))
+        merged[:max(0,top_y),x,3]=0
     return Image.fromarray(merged,"RGBA")
 
 def qa_source_match(image,master,art,sha):
