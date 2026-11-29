@@ -110,7 +110,7 @@ def verify_a4_qr(pdfpath,qr_bounds,expected_url):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04","DINO-05","DINO-06","DINO-07","DINO-08","DINO-09"],required=True)
+    p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04","DINO-05","DINO-06","DINO-07","DINO-08","DINO-09","DINO-10"],required=True)
     args=p.parse_args()
     id=args.design
     mod=importlib.import_module("dino"+id[-2:]+"_match_approved_v615_style")
