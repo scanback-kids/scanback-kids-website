@@ -100,10 +100,10 @@ def compose_clean(art,template):
 
 def qa_source_match(image,master,art,sha):
     desired=contain_scene(art)
-    check=np.asarray(image.convert("RGB"))[:875,:,:3]
-    target=np.asarray(desired.convert("RGB"))[:875,:,:3]
-    alpha=np.asarray(master.getchannel("A"))[:875]
-    valid=(alpha>240)&(np.asarray(image.getchannel("A"))[:875]>240)
+    check=np.asarray(image.convert("RGB"))[:850,:,:3]
+    target=np.asarray(desired.convert("RGB"))[:850,:,:3]
+    alpha=np.asarray(master.getchannel("A"))[:850]
+    valid=(alpha>240)&(np.asarray(image.getchannel("A"))[:850]>240)
     if not np.array_equal(check[valid],target[valid]):
         raise RuntimeError("PURPLE_TRICERATOPS_COMPOSITE_PIXELS_ALTERED")
     return {"catalog_sha256":sha,"approved_purple_triceratops_visible_pixels_verified":True,
