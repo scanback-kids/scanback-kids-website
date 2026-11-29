@@ -58,30 +58,32 @@ def load_sources():
     return configs,art,template,sha
 
 def contain_scene(art):
-    """Display all of original image, no cropping and no subject substitutions."""
+    """Use every source pixel, uniform contain scaling, never crop dinosaur."""
     scaled=ImageOps.contain(art.convert("RGBA"),(WIDTH,842),
                             method=Image.Resampling.LANCZOS)
     y=80
     base=np.asarray(scaled).copy()
-    # Edge extrapolation supplies sky at the top and nature/rocks at the bottom;
-    # no historical template dinosaur pixels are reused in the scene.
     expanded=np.zeros((1010,WIDTH,4),dtype=np.uint8)
     expanded[y:y+scaled.height]=base
-    expanded[:y]=base[0:1]
-    remain=1010-(y+scaled.height)
-    if remain>0:
-        # Reflected source foliage is a safe decorative continuation, not
-        # cropped original illustration or a swapped character.
-        ext=np.pad(base,((0,remain),(0,0),(0,0)),mode="reflect")
-        expanded[y+scaled.height:]=ext[scaled.height:scaled.height+remain]
+    bottom=y+scaled.height
+    if bottom<1010:
+        # Soft, non-reflected ground extension: no duplicated paws/eggs,
+        # no cropped source pixels. This underlay will be hidden by the
+        # approved label foliage as it fades in.
+        tail=base[-25:,:,:3].astype("uint8")
+        ground=cv2.GaussianBlur(tail,(0,0),sigmaX=24,sigmaY=7)
+        ground_im=Image.fromarray(ground,"RGB").resize(
+            (WIDTH,1010-bottom),Image.Resampling.BILINEAR)
+        expanded[bottom:,:,:3]=np.asarray(ground_im)
+        expanded[bottom:,:,3]=255
     return Image.fromarray(expanded,"RGBA")
 
 def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=972
-    full_at=1010
+    seam_top=955
+    full_at=1007
     original=np.asarray(template)
     top=np.asarray(out)
     merged=top.copy()
