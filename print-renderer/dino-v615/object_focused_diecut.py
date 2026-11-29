@@ -168,6 +168,12 @@ def make(design,preview,out,required_boxes):
     white_stock[:,:,3]=cut
     material=Image.fromarray(white_stock,"RGBA")
     material.alpha_composite(src,(PAD,PAD))
+    # Apply the actual proposed cut mask AFTER compositing. Without this,
+    # the source's original alpha would leave rectangular scenery visible,
+    # making the cut-preview dishonest.
+    data=np.asarray(material).copy()
+    data[:,:,3]=np.minimum(data[:,:,3],cut)
+    material=Image.fromarray(data,"RGBA")
     material.save(out/"OBJECT_FOCUSED_TRIM_PREVIEW.png")
     overlay=material.copy()
     d=ImageDraw.Draw(overlay)
@@ -196,6 +202,27 @@ def make(design,preview,out,required_boxes):
     page.drawCentredString(105*mm,19*mm,
         "SAMPLE QR | PROPOSED CUTLINE | NOT FOR DISPATCH")
     page.save()
+    # Verify scannability from the actual trimmed A4 PDF, at 300 DPI,
+    # rather than trusting only the PNG QR generated upstream.
+    import fitz
+    scan=fitz.open(out/"OBJECT_FOCUSED_A4_DIECUT_QA.pdf")
+    page0=scan[0]
+    qr=required_boxes["qr"]
+    image_box=page0.get_image_info()[0]["bbox"]
+    x0,y0,x1,y1=image_box
+    mapping=(x1-x0)/(w+PAD*2)
+    cutbox=fitz.Rect(x0+(qr[0]+PAD-5)*mapping,
+                     y0+(qr[1]+PAD-5)*mapping,
+                     x0+(qr[2]+PAD+5)*mapping,
+                     y0+(qr[3]+PAD+5)*mapping)
+    bmp=page0.get_pixmap(matrix=fitz.Matrix(300/72,300/72),
+                         clip=cutbox,alpha=False)
+    raw=np.frombuffer(bmp.samples,dtype=np.uint8).reshape(
+         bmp.height,bmp.width,bmp.n)
+    decoded,_,_=cv2.QRCodeDetector().detectAndDecode(
+         cv2.cvtColor(raw[:,:,:3],cv2.COLOR_RGB2GRAY))
+    if not decoded.startswith("https://example.com/scanback-qa/"):
+        raise RuntimeError("CUT_PROOF_QR_SCAN_FAILED")
     path=" ".join(f"{x},{y}" for x,y in line)
     width_mm=(w+PAD*2)/PX_PER_MM
     height_mm=(h+PAD*2)/PX_PER_MM
@@ -210,6 +237,8 @@ def make(design,preview,out,required_boxes):
       "source_artwork_cropped":False,
       "diecut_contour_vertices":len(line),
       "single_connected_stock":True,
+      "post_trim_a4_qr_scan_pass":True,
+      "sample_qr_url":decoded,
       "nominal_cut_offset_mm":OFFSET_MM,
       "required_panel_minimum_corner_clearance_mm":clearances,
       "anatomical_landmark_checks":anatomy,
