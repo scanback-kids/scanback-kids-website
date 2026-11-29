@@ -57,17 +57,21 @@ def load_sources():
         raise RuntimeError("V615_REFERENCE_TEMPLATE_DIMENSIONS_MISMATCH")
     return configs,art,template,sha
 
+def contain_scene(art):
+    """Uniformly scale the ENTIRE 1448x1086 art: no ImageOps.fit/cropping."""
+    # 1122x842 at full width; full top, bottom, left and right are preserved.
+    original=art.convert("RGBA")
+    scaled=ImageOps.contain(original,(WIDTH,842),method=Image.Resampling.LANCZOS)
+    bg=Image.new("RGBA",(WIDTH,1010),"white")
+    x=(WIDTH-scaled.width)//2
+    y=(1010-scaled.height)//2
+    bg.alpha_composite(scaled,(x,y))
+    return bg
+
 def compose_clean(art,template):
-    # The upper purple Triceratops is always the source-locked image, resized uniformly
-    # with image cover to the approved sticker profile. No new illustration.
-    # The approved V6.15 artwork itself provides the actual lower illustration.
-    scene=ImageOps.fit(art,(WIDTH,1010),method=Image.Resampling.LANCZOS,
-                       centering=(0.5,0.5)).convert("RGBA")
+    scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    # Restore the original, illustrated lower template without inventing UI.
-    # Gentle handoff starts above its foliage; header/text plates begin below.
-    # Never copy the old dinosaur face from the source of the template.
     seam_top=978
     full_at=1002
     original=np.asarray(template)
@@ -78,27 +82,23 @@ def compose_clean(art,template):
         merged[y,:,:3]=np.clip((1-mix)*top[y,:,:3].astype("float32")+
                               mix*original[y,:,:3].astype("float32"),0,255).astype("uint8")
         merged[y,:,3]=np.maximum(top[y,:,3],original[y,:,3])
-    # Restore the original actual V6.15 outline shape from the reference.
-    profile=np.asarray(template.getchannel("A"))
-    merged[:,:,3]=profile
-    # Apply 1px interior white keyline only through existing reference art,
-    # not a new contour direction.
+    # Keep original V6.15 *visible* illustrated edge profile; separate cutline
+    # is generated outside the alpha and needs independent printer approval.
+    merged[:,:,3]=np.asarray(template.getchannel("A"))
     return Image.fromarray(merged,"RGBA")
 
 def qa_source_match(image,master,art,sha):
-    # Verify that the composite's upper pixels use precisely the approved
-    # purple Triceratops image transformation, inside original sticker silhouette.
-    desired=ImageOps.fit(art,(WIDTH,1010),method=Image.Resampling.LANCZOS,
-                         centering=(0.5,0.5))
+    desired=contain_scene(art)
     check=np.asarray(image.convert("RGB"))[:970,:,:3]
-    target=np.asarray(desired)[:970,:,:3]
+    target=np.asarray(desired.convert("RGB"))[:970,:,:3]
     alpha=np.asarray(master.getchannel("A"))[:970]
     valid=alpha>240
     if not np.array_equal(check[valid],target[valid]):
         raise RuntimeError("PURPLE_TRICERATOPS_COMPOSITE_PIXELS_ALTERED")
     return {"catalog_sha256":sha,"approved_purple_triceratops_visible_pixels_verified":True,
-            "source_aspect_ratio_preserved":True,
-            "source_photo_edges_covered_not_invented":True,
+            "source_aspect_ratio_preserved":True,"source_image_cropped":False,
+            "source_canvas_px":list(art.size),
+            "source_full_image_shown_before_template_alpha_mask":True,
             "reference_lower_template":"DINO-11 1122x1402 V6.15 illustrated master"}
 
 def sticker(base,cfg,engine,name,item,url):
@@ -116,6 +116,50 @@ def sticker(base,cfg,engine,name,item,url):
     qr=engine.make_qr(im,url,c["qr"])
     qr_status={k:v for k,v in qr.items() if k!="matrix"}
     return im,{"name":nm,"item":it,"qr":qr_status}
+
+def create_diecut_review(clean,out):
+    """Extract a connected proposal with safety offset, NOT printer-approved CNC."""
+    original=np.asarray(clean.getchannel("A"))
+    binary=(original>35).astype("uint8")*255
+    num,lab,stats,_=cv2.connectedComponentsWithStats(binary,8)
+    if num<2:raise RuntimeError("Cannot locate sticker silhouette")
+    keep=1+int(np.argmax(stats[1:,4]))
+    silhouette=np.where(lab==keep,255,0).astype("uint8")
+    # Fill small transparent holes without connecting separate stickers.
+    silhouette=cv2.morphologyEx(silhouette,cv2.MORPH_CLOSE,
+                                cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+    # Offset by 1.5 mm to establish candidate white keyline / cut gap.
+    off_px=round(1122*1.5/97)
+    kernel=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,
+                                    (off_px*2+1,off_px*2+1))
+    cut_mask=cv2.dilate(silhouette,kernel)
+    outlines,_=cv2.findContours(cut_mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+    outline=max(outlines,key=cv2.contourArea)
+    approx=cv2.approxPolyDP(outline,1.2,True).reshape(-1,2)
+    points=" ".join(f"{int(x)},{int(y)}" for x,y in approx)
+    svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="97mm" height="{97*HEIGHT/WIDTH:.4f}mm" viewBox="0 0 {WIDTH} {HEIGHT}"><title>DINO-02 DIE CUT QA ONLY NOT FOR DISPATCH</title><polygon points="{points}" fill="none" stroke="#ff00cc" stroke-width="2"/></svg>'
+    (out/"DINO_02_DIECUT_REVIEW_ONLY.svg").write_text(svg,encoding="utf-8")
+    overlay=clean.convert("RGBA")
+    d=ImageDraw.Draw(overlay)
+    d.line([tuple(map(int,p)) for p in approx]+[tuple(map(int,approx[0]))],
+           fill="#ff00cc",width=4,joint="curve")
+    overlay.save(out/"DINO_02_DIECUT_OVERLAY.png")
+    # All actual panel corners should have non-zero distance to artwork edge.
+    dist=cv2.distanceTransform(cut_mask,cv2.DIST_L2,cv2.DIST_MASK_PRECISE)
+    checks={}
+    for label, box in {"name":(288,1041,830,1157),
+                       "item":(302,1164,816,1253),
+                       "qr":(865,1072,1041,1248)}.items():
+        x0,y0,x1,y1=box
+        minimum=min(float(dist[y,x]) for x,y in
+                    [(x0,y0),(x1,y0),(x0,y1),(x1,y1)])
+        checks[label]=round(minimum*97/WIDTH,3)
+        if minimum<=0: raise RuntimeError("CUT_CONTOUR_CLIPS_"+label.upper())
+    return {"estimated_diecut_offset_mm":1.5,
+            "silhouette_vertices":len(approx),
+            "cut_contour_qa_only":True,
+            "label_qr_minimum_corner_clearance_mm":checks,
+            "printer_approved":False}
 
 def pdf_proof(im,out,width_mm):
     h_mm=width_mm*HEIGHT/WIDTH
@@ -149,6 +193,7 @@ def main():
     clean=compose_clean(art,reference)
     clean_check=qa_source_match(clean,reference,art,sha)
     clean.save(out/"DINO_02_CLEAN_V615_TEMPLATE_QA.png")
+    diecut=create_diecut_review(clean,out)
     tests=[]
     for child,item in [("MIRA","School Bag"),("KRISHNAANSH","School Water Bottle"),
                        ("ZOE",""),("AARAV","Water Bottle")]:
@@ -184,6 +229,8 @@ def main():
       "id":"DINO-02","reference_styling":"Actual approved Dino-11 V6.15 master (template used for DINO-02)",
       "catalog_artwork":clean_check,
       "test_cases":tests,
+      "diecut_review":diecut,
+      "source_artwork_cropped":False,
       "source_reference_artwork_sha256_pass":True,
       "original_DINO02_historical_composite_exact_match":False,
       "nameplate_and_badge_from_verified_approved_v615_template":True,
