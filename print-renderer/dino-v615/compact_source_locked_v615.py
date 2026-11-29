@@ -48,11 +48,12 @@ def compose(art,template,filled):
     # Exact upper image is still fully proportionally fitted; only the
     # peripheral sky/jungle is excluded by the natural sticker silhouette.
     alpha=np.asarray(upper_mask).copy()
-    # Smooth discontinuities between individual cloud lobes into one exterior.
-    alpha=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,
-             cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(45,35)))
     top=np.asarray(sticker).copy()
     top[:JOIN,:,3]=np.minimum(top[:JOIN,:,3],alpha)
+    # Print-facing white keyline follows the proposed upper silhouette.
+    eroded=cv2.erode(alpha,np.ones((15,15),np.uint8))
+    keyline=(alpha>0)&(eroded==0)
+    top[:JOIN,:,:3][keyline]=[255,255,255]
     sticker=Image.fromarray(top,"RGBA")
     # Only the approved illustrated nameplate, QR frame, star and foliage.
     # The historical reference dinosaur is strictly above the cut and never
