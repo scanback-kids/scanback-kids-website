@@ -41,7 +41,15 @@ def compose(art,template,filled):
     # The historical reference dinosaur is strictly above the cut and never
     # copied. There is no "stripe blending", toe overlap, or invented artwork.
     sticker.alpha_composite(filled.crop((0,CUT,WIDTH,TEMPLATE_H)),(0,JOIN))
-    return sticker
+    # Remove only isolated one-pixel alpha specks introduced by the reference
+    # template. Preserve every normal component, label, ornament and QR.
+    arr=np.asarray(sticker).copy()
+    binary=np.uint8(arr[:,:,3]>50)
+    count,lab,stats,_=cv2.connectedComponentsWithStats(binary,8)
+    for k in range(1,count):
+        if int(stats[k,cv2.CC_STAT_AREA])<=2:
+            arr[:,:,3][lab==k]=0
+    return Image.fromarray(arr,"RGBA")
 
 def qa_outline(preview,out):
     a=np.asarray(preview.getchannel("A"))
@@ -78,7 +86,7 @@ def pdf_proof(im,path):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04"],required=True)
+    p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04","DINO-05"],required=True)
     args=p.parse_args()
     id=args.design
     mod=importlib.import_module("dino"+id[-2:]+"_match_approved_v615_style")
