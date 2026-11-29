@@ -58,52 +58,45 @@ def load_sources():
     return configs,art,template,sha
 
 def contain_scene(art):
-    """Whole approved illustration scaled proportionally, no crop or repaint."""
+    """Uncropped source image in exact original 4:3 ratio, y=110...952."""
     scaled=ImageOps.contain(art.convert("RGBA"),(WIDTH,842),
                             method=Image.Resampling.LANCZOS)
-    y=80
     bg=Image.new("RGBA",(WIDTH,1010),(255,255,255,0))
-    bg.alpha_composite(scaled,((WIDTH-scaled.width)//2,y))
+    bg.alpha_composite(scaled,((WIDTH-scaled.width)//2,110))
     return bg
 
 def compose_clean(art,template):
-    """Uncropped approved scene with natural edge inpainting under V6.15 plates.
+    """Uncropped character, minimal outpaint in sky and below ground.
 
-    The artwork itself is scaled proportionally and its visible source pixels
-    are unchanged. The 70px transition is reconstructed landscape only, not
-    old-template dinosaur parts, mirrored rows or 1D streaks.
+    Actual source image is never cropped; only the otherwise-empty area
+    outside its bounds is filled with 2D inpainting, never replicated rows.
+    The authentic illustrated V6.15 label region starts at y=1003.
     """
     scene=contain_scene(art)
-    raw=np.asarray(scene).copy()
-    template_rgb=np.asarray(template.convert("RGB"))
-    rgb=raw[:1010,:,:3].copy()
-    # Full original 1448x1086 image occupies y=80..922. Fill only the
-    # otherwise-empty lower background with 2D neighborhood inpainting.
-    rgb[:80]=rgb[80:81]
-    missing=np.zeros((1010,WIDTH),dtype=np.uint8)
-    missing[922:,:]=255
-    landscape=cv2.inpaint(rgb,missing,17,cv2.INPAINT_TELEA)
-    top=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
-    top.paste(Image.fromarray(landscape,"RGB").convert("RGBA"),(0,0))
-    merged=np.asarray(top).copy()
+    top=np.asarray(scene).copy()
     original=np.asarray(template)
-    # Restore actual approved illustrated foliage/nameplate from y=1004.
-    # A short gradual overlap avoids a hard photo-to-ribbon edge.
-    blend_start,blend_end=968,1004
-    for y in range(blend_start,blend_end):
-        t=(y-blend_start)/(blend_end-blend_start)
+    rgb=top[:1010,:,:3].copy()
+    unknown=np.zeros((1010,WIDTH),dtype=np.uint8)
+    unknown[:110,:]=255
+    unknown[952:,:]=255
+    background=cv2.inpaint(rgb,unknown,21,cv2.INPAINT_TELEA)
+    merged=np.zeros((HEIGHT,WIDTH,4),dtype=np.uint8)
+    merged[:1010,:,:3]=background
+    merged[:1010,:,3]=255
+    fade_start,fade_end=979,1003
+    for y in range(fade_start,fade_end):
+        t=(y-fade_start)/(fade_end-fade_start-1)
         t=t*t*(3-2*t)
-        ref_alpha=original[y,:,3].astype("float32")/255.0
-        w=t*ref_alpha[:,None]
-        merged[y,:,:3]=np.clip((1-w)*landscape[y].astype("float32")+
-                             w*template_rgb[y].astype("float32"),0,255).astype("uint8")
-        merged[y,:,3]=255
-    merged[blend_end:]=original[blend_end:]
-    # Reference contour, curved at the upper edge; cut vector is separate.
+        alpha=original[y,:,3].astype("float32")/255.0
+        w=(t*alpha)[:,None]
+        merged[y,:,:3]=np.clip((1-w)*background[y].astype("float32")+
+                              w*original[y,:,:3].astype("float32"),0,255).astype("uint8")
+    merged[fade_end:]=original[fade_end:]
     merged[:,:,3]=np.asarray(template.getchannel("A"))
+    # Curve upper diecut edge; do not clip dinosaur/horns/feet.
     for x in range(WIDTH):
         dist=abs((x-WIDTH/2)/(WIDTH/2))
-        top_y=int(55+85*dist**1.6+8*np.sin(x/78.0))
+        top_y=int(55+38*dist**1.6+7*np.sin(x/86.0))
         merged[:max(0,top_y),x,3]=0
     return Image.fromarray(merged,"RGBA")
 
@@ -119,7 +112,7 @@ def qa_source_match(image,master,art,sha):
             "source_aspect_ratio_preserved":True,"source_image_cropped":False,
             "source_canvas_px":list(art.size),
             "source_full_image_shown_before_template_alpha_mask":True,
-            "upper_scene_vertical_position_px":80,
+            "upper_scene_vertical_position_px":110,
             "reference_lower_template":"DINO-11 1122x1402 V6.15 illustrated master"}
 
 def sticker(base,cfg,engine,name,item,url):
