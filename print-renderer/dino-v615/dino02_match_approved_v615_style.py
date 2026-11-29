@@ -81,8 +81,9 @@ def compose_clean(art,template):
     merged=top.copy()
     for y in range(seam_top,HEIGHT):
         mix=min(1.0,max(0.0,(y-seam_top)/(full_at-seam_top)))
-        merged[y,:,:3]=np.clip((1-mix)*top[y,:,:3].astype("float32")+
-                              mix*original[y,:,:3].astype("float32"),0,255).astype("uint8")
+        coverage=(original[y,:,3].astype("float32")/255.0)*mix
+        merged[y,:,:3]=np.clip((1-coverage[:,None])*top[y,:,:3].astype("float32")+
+                              coverage[:,None]*original[y,:,:3].astype("float32"),0,255).astype("uint8")
         merged[y,:,3]=np.maximum(top[y,:,3],original[y,:,3])
     # Keep original V6.15 *visible* illustrated edge profile; separate cutline
     # is generated outside the alpha and needs independent printer approval.
