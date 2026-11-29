@@ -32,17 +32,15 @@ PX_PER_MM=W/MM_WIDTH
 SUBJECTS={
     "DINO-02":{
         "polygon":[
-          (102,358),(145,310),(178,367),(225,402),(249,365),
-          (277,315),(271,274),(302,248),(290,218),(315,180),
-          (353,165),(373,128),(421,139),(451,96),(475,55),
-          (515,81),(554,69),(598,32),(633,75),(670,120),
-          (701,108),(733,134),(746,178),(773,213),(797,203),
-          (813,238),(842,207),(873,196),(895,226),(892,288),
-          (874,333),(865,391),(854,453),(829,523),(800,579),
-          (767,629),(748,677),(725,723),(709,764),(664,786),
-          (600,810),(520,814),(447,803),(386,796),(335,782),
-          (283,752),(229,725),(183,680),(149,624),(127,554),
-          (108,482),(89,412)
+          (77,410),(91,342),(141,302),(175,371),(231,389),
+          (256,323),(277,256),(307,199),(355,153),(398,105),
+          (434,60),(472,31),(511,62),(560,32),(604,26),
+          (658,74),(713,81),(752,115),(805,138),(847,198),
+          (884,225),(914,192),(943,238),(942,298),(907,360),
+          (891,415),(871,475),(835,548),(807,610),(772,665),
+          (734,713),(700,750),(655,770),(608,775),(579,793),
+          (500,801),(431,788),(376,782),(322,761),(276,751),
+          (210,719),(167,676),(129,635),(104,567),(76,487)
         ],
         "anatomy_px":{
           "top_horn":(625,74),"right_horn":(853,249),
@@ -53,16 +51,17 @@ SUBJECTS={
     },
     "DINO-03":{
         "polygon":[
-          (67,357),(88,332),(114,327),(148,395),(179,407),
-          (204,389),(242,391),(266,350),(296,318),(310,288),
-          (347,276),(364,233),(404,234),(419,194),(445,187),
-          (463,136),(488,142),(522,108),(549,83),(585,24),
-          (611,91),(632,129),(665,99),(705,138),(737,169),
-          (763,205),(800,202),(820,268),(843,304),(865,325),
-          (880,388),(867,463),(843,525),(821,586),(795,642),
-          (769,687),(734,736),(686,780),(648,801),(583,813),
-          (518,814),(440,802),(353,785),(302,752),(247,721),
-          (203,688),(154,637),(118,590),(91,512),(73,445)
+          (43,349),(59,315),(92,289),(129,327),(145,366),
+          (185,373),(205,324),(246,308),(262,259),(296,246),
+          (322,203),(361,199),(400,137),(434,104),(471,163),
+          (492,99),(534,62),(563,27),(601,63),(628,131),
+          (675,87),(716,103),(743,143),(767,196),(809,177),
+          (839,245),(856,281),(883,298),(892,356),(896,425),
+          (883,479),(844,535),(836,596),(807,647),(762,692),
+          (724,744),(674,777),(614,790),(566,807),
+          (493,809),(436,793),(385,789),(335,766),(284,747),
+          (245,704),(206,653),(162,605),(119,556),
+          (75,486),(54,405)
         ],
         "anatomy_px":{
           "highest_plate":(566,94),"rear_plate":(360,250),
@@ -83,8 +82,8 @@ def build_subject_mask(design,size):
     ImageDraw.Draw(im).polygon(SUBJECTS[design]['polygon'],fill=255)
     mask=np.asarray(im).copy()
     # Smooth pixel stair steps without collapsing the thin tail or horns.
-    sm=cv2.GaussianBlur(mask,(0,0),11.0)
-    return np.uint8(sm>=112)*255
+    sm=cv2.GaussianBlur(mask,(0,0),2.1)
+    return np.uint8(sm>=115)*255
 
 def connected_stock_mask(preview,subject,required_boxes):
     w,h=preview.size
@@ -96,10 +95,8 @@ def connected_stock_mask(preview,subject,required_boxes):
     lower[JOIN:]=np.uint8(full[JOIN:]>35)*255
     # Bridge intentionally behind ribbon/header, no loose disconnected star.
     bridge=Image.new("L",(w,h),0)
-    # Elliptical shoulder creates a naturally tapered join, instead of a
-    # square ledge beside the feet/tail. Utility plate is separately intact.
-    ImageDraw.Draw(bridge).ellipse(
-        (155,JOIN-138,W-155,JOIN+154),fill=255)
+    ImageDraw.Draw(bridge).rounded_rectangle(
+        (205,JOIN-117,W-155,JOIN+93),radius=98,fill=255)
     lower=np.maximum(lower,np.asarray(bridge))
     # Note: bridge starts in upper image, so allow 50px of union.
     upper=subject.copy()
@@ -114,7 +111,7 @@ def connected_stock_mask(preview,subject,required_boxes):
     # Smooth 8px bridges; must remain a SINGLE connected sticker.
     combined=cv2.morphologyEx(combined,cv2.MORPH_CLOSE,
         cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))
-    combined=np.uint8(cv2.GaussianBlur(combined,(0,0),14.0)>108)*255
+    combined=np.uint8(cv2.GaussianBlur(combined,(0,0),6.0)>110)*255
     count,labels,stats,_=cv2.connectedComponentsWithStats(combined,8)
     if count<2:raise RuntimeError('Empty die-cut mask')
     largest=1+int(np.argmax(stats[1:,4]))
@@ -236,8 +233,7 @@ def make(design,preview,out,required_boxes):
          '</svg>')
     (out/"OBJECT_FOCUSED_DIECUT_REVIEW_ONLY.svg").write_text(svg,encoding="utf-8")
     return {
-      "style":"hand-traced character silhouette with connected V6.15 label stock",
-      "outline_method":"approved-artwork-specific manually calibrated trace; not pixel-perfect segmentation",
+      "style":"object-focused connected silhouette",
       "source_artwork_cropped":False,
       "diecut_contour_vertices":len(line),
       "single_connected_stock":True,
