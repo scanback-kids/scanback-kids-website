@@ -1,0 +1,38 @@
+name: DINO-02 DINO-03 compact no-crop V6.15 QA
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - print-renderer/dino-v615/compact_source_locked_v615.py
+      - .github/workflows/dino02-03-compact-no-crop-review.yml
+permissions:
+  contents: read
+jobs:
+  compact-no-crop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install QA dependencies
+        run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - name: Render DINO-02 no-crop compact artwork
+        run: python print-renderer/dino-v615/compact_source_locked_v615.py --design DINO-02
+      - name: Render DINO-03 no-crop compact artwork
+        run: python print-renderer/dino-v615/compact_source_locked_v615.py --design DINO-03
+      - name: Upload review-only A4 PDFs and contour proposals
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_02_03_COMPACT_UNCROPPED_V615_QA
+          path: |
+            print-renderer/dino-v615/dino02-compact-v615-review/
+            print-renderer/dino-v615/dino03-compact-v615-review/
+          if-no-files-found: warn
+          retention-days: 30
