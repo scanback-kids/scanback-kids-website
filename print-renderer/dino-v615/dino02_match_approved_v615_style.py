@@ -58,25 +58,30 @@ def load_sources():
     return configs,art,template,sha
 
 def contain_scene(art):
-    """Uniformly scale the ENTIRE 1448x1086 art: no ImageOps.fit/cropping."""
-    # 1122x842 at full width; full top, bottom, left and right are preserved.
-    original=art.convert("RGBA")
-    scaled=ImageOps.contain(original,(WIDTH,842),method=Image.Resampling.LANCZOS)
-    bg=Image.new("RGBA",(WIDTH,1010),"white")
-    x=(WIDTH-scaled.width)//2
-    # Align the fully contained scene with the actual V6.15 cutout top and
-    # lower jungle foliage: artwork ends near 922px, not above a white gap.
+    """Display all of original image, no cropping and no subject substitutions."""
+    scaled=ImageOps.contain(art.convert("RGBA"),(WIDTH,842),
+                            method=Image.Resampling.LANCZOS)
     y=80
-    bg.alpha_composite(scaled,(x,y))
-
-    return bg
+    base=np.asarray(scaled).copy()
+    # Edge extrapolation supplies sky at the top and nature/rocks at the bottom;
+    # no historical template dinosaur pixels are reused in the scene.
+    expanded=np.zeros((1010,WIDTH,4),dtype=np.uint8)
+    expanded[y:y+scaled.height]=base
+    expanded[:y]=base[0:1]
+    remain=1010-(y+scaled.height)
+    if remain>0:
+        # Reflected source foliage is a safe decorative continuation, not
+        # cropped original illustration or a swapped character.
+        ext=np.pad(base,((0,remain),(0,0),(0,0)),mode="reflect")
+        expanded[y+scaled.height:]=ext[scaled.height:scaled.height+remain]
+    return Image.fromarray(expanded,"RGBA")
 
 def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=868
-    full_at=914
+    seam_top=972
+    full_at=1010
     original=np.asarray(template)
     top=np.asarray(out)
     merged=top.copy()
