@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Review-only no-crop DINO-02/03 compact layout; real V6.15 illustrated plates.
+"""Review-only no-crop DINO-02/03/04 compact layout; real V6.15 illustrated plates.
 
 Fills no sky or landscape with generative/inpainted pixels. Retains entire
 1448x1086 source in proportional 1122x842 placement. Moves the ACTUAL
@@ -78,7 +78,7 @@ def pdf_proof(im,path):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--design",choices=["DINO-02","DINO-03"],required=True)
+    p.add_argument("--design",choices=["DINO-02","DINO-03","DINO-04"],required=True)
     args=p.parse_args()
     id=args.design
     mod=importlib.import_module("dino"+id[-2:]+"_match_approved_v615_style")
