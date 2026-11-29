@@ -92,7 +92,7 @@ def compose_clean(art,template):
 def qa_source_match(image,master,art,sha):
     desired=contain_scene(art)
     check=np.asarray(image.convert("RGB"))[:875,:,:3]
-    target=np.asarray(desired.convert("RGB"))[:970,:,:3]
+    target=np.asarray(desired.convert("RGB"))[:875,:,:3]
     alpha=np.asarray(master.getchannel("A"))[:875]
     valid=alpha>240
     if not np.array_equal(check[valid],target[valid]):
