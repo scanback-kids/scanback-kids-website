@@ -67,35 +67,39 @@ def contain_scene(art):
     return bg
 
 def compose_clean(art,template):
-    """Keep all original art and blend its lower landscape into the V6.15 panel.
+    """Uncropped approved scene with natural edge inpainting under V6.15 plates.
 
-    Never paste the unrelated DINO-11 toes above the foliage/label boundary.
-    The transition is a deliberately soft ground backdrop, NOT a repeated strip.
+    The artwork itself is scaled proportionally and its visible source pixels
+    are unchanged. The 70px transition is reconstructed landscape only, not
+    old-template dinosaur parts, mirrored rows or 1D streaks.
     """
     scene=contain_scene(art)
-    out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
-    out.alpha_composite(scene,(0,0))
-    top=np.asarray(out).copy()
+    raw=np.asarray(scene).copy()
+    template_rgb=np.asarray(template.convert("RGB"))
+    rgb=raw[:1010,:,:3].copy()
+    # Full original 1448x1086 image occupies y=80..922. Fill only the
+    # otherwise-empty lower background with 2D neighborhood inpainting.
+    rgb[:80]=rgb[80:81]
+    missing=np.zeros((1010,WIDTH),dtype=np.uint8)
+    missing[922:,:]=255
+    landscape=cv2.inpaint(rgb,missing,17,cv2.INPAINT_TELEA)
+    top=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
+    top.paste(Image.fromarray(landscape,"RGB").convert("RGBA"),(0,0))
+    merged=np.asarray(top).copy()
     original=np.asarray(template)
-    merged=top.copy()
-    source_bottom=922
-    panel_start=993
-    # Soft background from a 2-D downsample/blur of the source's lower
-    # landscape. This avoids a 1-pixel row stretched into vertical streaks.
-    ground=np.asarray(scene)[780:922,:,:3]
-    ground=cv2.GaussianBlur(ground,(0,0),sigmaX=32,sigmaY=19)
-    extension=cv2.resize(ground,(WIDTH,panel_start-source_bottom),
-                         interpolation=cv2.INTER_AREA)
-    for y in range(source_bottom,panel_start):
-        t=(y-source_bottom)/max(1,panel_start-source_bottom-1)
+    # Restore actual approved illustrated foliage/nameplate from y=1004.
+    # A short gradual overlap avoids a hard photo-to-ribbon edge.
+    blend_start,blend_end=968,1004
+    for y in range(blend_start,blend_end):
+        t=(y-blend_start)/(blend_end-blend_start)
         t=t*t*(3-2*t)
-        # Let original lower foliage take over only at its fixed reference
-        # region; keep the rest sourced from the approved DINO-03 scenery.
-        texture=extension[y-source_bottom].astype("float32")
-        foliage=original[panel_start,:,:3].astype("float32")
-        merged[y,:,:3]=np.clip((1-t)*texture+t*foliage,0,255).astype("uint8")
+        ref_alpha=original[y,:,3].astype("float32")/255.0
+        w=t*ref_alpha[:,None]
+        merged[y,:,:3]=np.clip((1-w)*landscape[y].astype("float32")+
+                             w*template_rgb[y].astype("float32"),0,255).astype("uint8")
         merged[y,:,3]=255
-    merged[panel_start:]=original[panel_start:]
+    merged[blend_end:]=original[blend_end:]
+    # Reference contour, curved at the upper edge; cut vector is separate.
     merged[:,:,3]=np.asarray(template.getchannel("A"))
     for x in range(WIDTH):
         dist=abs((x-WIDTH/2)/(WIDTH/2))
