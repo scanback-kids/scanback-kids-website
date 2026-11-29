@@ -16,3 +16,12 @@
 - **Status: QA candidate; human visual approval pending; original historic exact-match composite not certified; printer cutter path not approved.**
 
 Outstanding production gates: final individually editable customer name/item/QR layers, allocated real QR, physical printed scannability and printer-approved cutter/bleed geometry. Keep paid ordering and dispatch blocked.
+
+## DINO-09 executed QA
+
+- GitHub Actions [46264061871](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46264061871) **completed successfully**; artifact `DINO_09_V615_COMPACT_REVIEW_ONLY`.
+- Verified the SHA-256 and 1448×1086 dimensions of the approved turquoise dinosaur with tan dome-shaped head; no source replacement.
+- Verified 4 text/QR combinations: MIRA / School Bag, KRISHNAANSH / School Water Bottle, ZOE / blank item, AARAV / Water Bottle, all passed.
+- QR verified from PDF output; 97 × 110.832 mm digital proof; one connected contour (158 vertices), 1.5 mm provisional offset.
+- Assistant inspected the full-resolution rendered image: the original turquoise dinosaur and volcano scenery occupy the upper rectangle; blue name capsule, yellow item capsule, white QR panel, badge and footer remain present and legible. The visual seam between the 4:3 illustration and compact label region reflects previously approved layout but is not a pixel-identical historic master.
+- **Human approval:** NOT YET GRANTED. **Commercial print and dispatch:** BLOCKED. Real QR allocation, editable text/QR print layers, vendor die-cut geometry, and physical tests remain pending.
