@@ -83,7 +83,7 @@ def build_subject_mask(design,size):
     ImageDraw.Draw(im).polygon(SUBJECTS[design]['polygon'],fill=255)
     mask=np.asarray(im).copy()
     # Smooth pixel stair steps without collapsing the thin tail or horns.
-    sm=cv2.GaussianBlur(mask,(0,0),7.0)
+    sm=cv2.GaussianBlur(mask,(0,0),11.0)
     return np.uint8(sm>=112)*255
 
 def connected_stock_mask(preview,subject,required_boxes):
@@ -96,8 +96,10 @@ def connected_stock_mask(preview,subject,required_boxes):
     lower[JOIN:]=np.uint8(full[JOIN:]>35)*255
     # Bridge intentionally behind ribbon/header, no loose disconnected star.
     bridge=Image.new("L",(w,h),0)
-    ImageDraw.Draw(bridge).rounded_rectangle(
-        (133,JOIN-164,W-135,JOIN+93),radius=112,fill=255)
+    # Elliptical shoulder creates a naturally tapered join, instead of a
+    # square ledge beside the feet/tail. Utility plate is separately intact.
+    ImageDraw.Draw(bridge).ellipse(
+        (155,JOIN-138,W-155,JOIN+154),fill=255)
     lower=np.maximum(lower,np.asarray(bridge))
     # Note: bridge starts in upper image, so allow 50px of union.
     upper=subject.copy()
@@ -112,7 +114,7 @@ def connected_stock_mask(preview,subject,required_boxes):
     # Smooth 8px bridges; must remain a SINGLE connected sticker.
     combined=cv2.morphologyEx(combined,cv2.MORPH_CLOSE,
         cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))
-    combined=np.uint8(cv2.GaussianBlur(combined,(0,0),8.0)>110)*255
+    combined=np.uint8(cv2.GaussianBlur(combined,(0,0),14.0)>108)*255
     count,labels,stats,_=cv2.connectedComponentsWithStats(combined,8)
     if count<2:raise RuntimeError('Empty die-cut mask')
     largest=1+int(np.argmax(stats[1:,4]))
