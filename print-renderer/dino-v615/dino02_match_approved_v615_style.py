@@ -64,7 +64,9 @@ def contain_scene(art):
     scaled=ImageOps.contain(original,(WIDTH,842),method=Image.Resampling.LANCZOS)
     bg=Image.new("RGBA",(WIDTH,1010),"white")
     x=(WIDTH-scaled.width)//2
-    y=(1010-scaled.height)//2
+    # Align the fully contained scene with the actual V6.15 cutout top and
+    # lower jungle foliage: artwork ends near 922px, not above a white gap.
+    y=80
     bg.alpha_composite(scaled,(x,y))
     return bg
 
@@ -72,8 +74,8 @@ def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=978
-    full_at=1002
+    seam_top=900
+    full_at=943
     original=np.asarray(template)
     top=np.asarray(out)
     merged=top.copy()
@@ -89,9 +91,9 @@ def compose_clean(art,template):
 
 def qa_source_match(image,master,art,sha):
     desired=contain_scene(art)
-    check=np.asarray(image.convert("RGB"))[:970,:,:3]
+    check=np.asarray(image.convert("RGB"))[:875,:,:3]
     target=np.asarray(desired.convert("RGB"))[:970,:,:3]
-    alpha=np.asarray(master.getchannel("A"))[:970]
+    alpha=np.asarray(master.getchannel("A"))[:875]
     valid=alpha>240
     if not np.array_equal(check[valid],target[valid]):
         raise RuntimeError("PURPLE_TRICERATOPS_COMPOSITE_PIXELS_ALTERED")
@@ -99,6 +101,7 @@ def qa_source_match(image,master,art,sha):
             "source_aspect_ratio_preserved":True,"source_image_cropped":False,
             "source_canvas_px":list(art.size),
             "source_full_image_shown_before_template_alpha_mask":True,
+            "upper_scene_vertical_position_px":80,
             "reference_lower_template":"DINO-11 1122x1402 V6.15 illustrated master"}
 
 def sticker(base,cfg,engine,name,item,url):
