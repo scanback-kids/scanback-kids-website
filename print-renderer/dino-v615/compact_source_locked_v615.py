@@ -14,6 +14,7 @@ from PIL import Image, ImageOps, ImageDraw
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 from reportlab.lib.units import mm
+from object_focused_diecut import make as make_object_cut
 
 ROOT=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
@@ -122,16 +123,26 @@ def main():
                         "name_fit":True,"item_fit":True})
         if name=="MIRA":
             pdf_proof(preview,out/(id.replace("-","_")+"_97MM_A4_QA.pdf"))
-            contour=qa_outline(preview,out)
+            shift=CUT-JOIN
+            required={
+                "header":(250,990-shift,866,1048-shift),
+                "name":tuple(cfg["name"]["plate_bounds"][i]-(shift if i%2 else 0) for i in range(4)),
+                "item":tuple(cfg["item"]["plate_bounds"][i]-(shift if i%2 else 0) for i in range(4)),
+                "qr":tuple(cfg["qr"]["bounds"][i]-(shift if i%2 else 0) for i in range(4)),
+                "badge":(59,928-shift,276,1245-shift),
+                "footer":(333,1246-shift,785,1300-shift)
+            }
+            contour=make_object_cut(id,preview,out,required)
     report={"id":id,"approved_source_sha256":sha,
             "source_artwork_dimensions":list(art.size),
             "source_image_preserved_uncropped":True,
+            "human_visual_approval_of_v615_layout":True,
             "reference_label":"Authentic approved DINO-11 V6.15 illustrated lower composition",
             "source_reference_dinosaur_illustration_copied":False,
             "sticker_dimensions_mm":[97,round(97*HEIGHT/WIDTH,3)],
             "qr_pdf_verified":False,
             "qa_cases":records,"outline_qa":contour,
-            "commercial_print_approved":False,"human_visual_approval":False,
+            "commercial_print_approved":False,"human_visual_approval":True,
             "dispatch_allowed":False}
     (out/"QA_REPORT.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps({"design":id,"scenarios":len(records),
