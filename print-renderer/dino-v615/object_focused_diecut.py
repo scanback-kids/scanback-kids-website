@@ -94,7 +94,10 @@ def connected_stock_mask(preview,subject,required_boxes):
     # illustrated leaves, header, nameplate, item and actual QR frame.
     lower[JOIN:]=np.uint8(full[JOIN:]>35)*255
     # Bridge intentionally behind ribbon/header, no loose disconnected star.
-    cv2.rectangle(lower,(205,JOIN-110),(W-155,JOIN+88),255,-1)
+    bridge=Image.new("L",(w,h),0)
+    ImageDraw.Draw(bridge).rounded_rectangle(
+        (205,JOIN-117,W-155,JOIN+93),radius=98,fill=255)
+    lower=np.maximum(lower,np.asarray(bridge))
     # Note: bridge starts in upper image, so allow 50px of union.
     upper=subject.copy()
     combined=np.maximum(upper,lower)
@@ -107,7 +110,8 @@ def connected_stock_mask(preview,subject,required_boxes):
         cv2.rectangle(combined,(x0-8,y0-8),(x1+8,y1+8),255,-1)
     # Smooth 8px bridges; must remain a SINGLE connected sticker.
     combined=cv2.morphologyEx(combined,cv2.MORPH_CLOSE,
-        cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)))
+        cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))
+    combined=np.uint8(cv2.GaussianBlur(combined,(0,0),6.0)>110)*255
     count,labels,stats,_=cv2.connectedComponentsWithStats(combined,8)
     if count<2:raise RuntimeError('Empty die-cut mask')
     largest=1+int(np.argmax(stats[1:,4]))
@@ -155,21 +159,43 @@ def make(design,preview,out,required_boxes):
         clearances[k]=mm
         if mm<1.5:
             raise RuntimeError('CUTLINE_TOO_CLOSE_'+k.upper()+': '+str(mm))
-    # Render overlay and transparent outside-stock PNG so humans can inspect
-    # the actual proposed cutting shape against green/purple/orange dinosaur.
+    # Render the actual review cut as one white-backed material piece.
+    # The cutline is a separate magenta QA overlay, not printed on material.
     src=preview.convert("RGBA")
-    cutting=Image.new("RGBA",(w+PAD*2,h+PAD*2),"white")
-    cutting.paste(src,(PAD,PAD),src.getchannel("A"))
-    draw=ImageDraw.Draw(cutting)
+    material=Image.new("RGBA",(w+PAD*2,h+PAD*2),(255,255,255,0))
+    white_stock=np.zeros((h+PAD*2,w+PAD*2,4),dtype=np.uint8)
+    white_stock[:,:,:3]=255
+    white_stock[:,:,3]=cut
+    material=Image.fromarray(white_stock,"RGBA")
+    material.alpha_composite(src,(PAD,PAD))
+    material.save(out/"OBJECT_FOCUSED_TRIM_PREVIEW.png")
+    overlay=material.copy()
+    d=ImageDraw.Draw(overlay)
     line=[(int(x),int(y)) for x,y in outline]
-    draw.line(line+[line[0]],fill="#FF00CC",width=5,joint="curve")
-    cutting.save(out/"OBJECT_FOCUSED_DIECUT_OVERLAY.png")
-    # An isolated material preview makes the discarded scenery explicit.
-    trim=Image.new("RGBA",(w+PAD*2,h+PAD*2),(0,0,0,0))
-    included=np.asarray(cut)>0
-    solid=np.asarray(cutting).copy()
-    solid[~included]=[0,0,0,0]
-    Image.fromarray(solid,"RGBA").save(out/"OBJECT_FOCUSED_TRIM_PREVIEW.png")
+    d.line(line+[line[0]],fill="#FF00CC",width=4,joint="curve")
+    overlay.save(out/"OBJECT_FOCUSED_DIECUT_OVERLAY.png")
+    # A4 proof with realistic white-keyline sticker, separated from magenta QA.
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.utils import ImageReader
+    from reportlab.lib.units import mm
+    import io
+    page=canvas.Canvas(str(out/"OBJECT_FOCUSED_A4_DIECUT_QA.pdf"),
+                       pagesize=(210*mm,297*mm))
+    page.setTitle(f"{design} object-focused die-cut review only")
+    physical_width=97.0
+    physical_height=physical_width*(h+2*PAD)/(w+2*PAD)
+    buf=io.BytesIO()
+    material.save(buf,format="PNG");buf.seek(0)
+    page.drawImage(ImageReader(buf),(210-physical_width)/2*mm,
+                   (297-physical_height)/2*mm,
+                   width=physical_width*mm,height=physical_height*mm,mask="auto")
+    page.setFont("Helvetica-Bold",9)
+    page.drawCentredString(105*mm,283*mm,
+        f"{design} OBJECT-FOCUSED DIE-CUT | QA ONLY")
+    page.setFont("Helvetica",8)
+    page.drawCentredString(105*mm,19*mm,
+        "SAMPLE QR | PROPOSED CUTLINE | NOT FOR DISPATCH")
+    page.save()
     path=" ".join(f"{x},{y}" for x,y in line)
     width_mm=(w+PAD*2)/PX_PER_MM
     height_mm=(h+PAD*2)/PX_PER_MM
