@@ -58,47 +58,37 @@ def load_sources():
     return configs,art,template,sha
 
 def contain_scene(art):
-    """Use every source pixel, uniform contain scaling, never crop dinosaur."""
+    """Whole approved illustration scaled proportionally, no crop or repaint."""
     scaled=ImageOps.contain(art.convert("RGBA"),(WIDTH,842),
                             method=Image.Resampling.LANCZOS)
     y=80
-    base=np.asarray(scaled).copy()
-    expanded=np.zeros((1010,WIDTH,4),dtype=np.uint8)
-    expanded[y:y+scaled.height]=base
-    bottom=y+scaled.height
-    if bottom<1010:
-        # Soft, non-reflected ground extension: no duplicated paws/eggs,
-        # no cropped source pixels. This underlay will be hidden by the
-        # approved label foliage as it fades in.
-        tail=base[-25:,:,:3].astype("uint8")
-        ground=cv2.GaussianBlur(tail,(0,0),sigmaX=24,sigmaY=7)
-        ground_im=Image.fromarray(ground,"RGB").resize(
-            (WIDTH,1010-bottom),Image.Resampling.BILINEAR)
-        expanded[bottom:,:,:3]=np.asarray(ground_im)
-        expanded[bottom:,:,3]=255
-    return Image.fromarray(expanded,"RGBA")
+    bg=Image.new("RGBA",(WIDTH,1010),(255,255,255,0))
+    bg.alpha_composite(scaled,((WIDTH-scaled.width)//2,y))
+    return bg
 
 def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=955
-    full_at=1007
+    top=np.asarray(out).copy()
     original=np.asarray(template)
-    top=np.asarray(out)
     merged=top.copy()
-    for y in range(seam_top,HEIGHT):
-        mix=min(1.0,max(0.0,(y-seam_top)/(full_at-seam_top)))
-        coverage=(original[y,:,3].astype("float32")/255.0)*mix
-        merged[y,:,:3]=np.clip((1-coverage[:,None])*top[y,:,:3].astype("float32")+
-                              coverage[:,None]*original[y,:,:3].astype("float32"),0,255).astype("uint8")
-        merged[y,:,3]=np.maximum(top[y,:,3],original[y,:,3])
-    # Keep original V6.15 *visible* illustrated edge profile; separate cutline
-    # is generated outside the alpha and needs independent printer approval.
+    # Preserve complete source from y=80 to 921. Then fade only the
+    # decorative foreground ground into the authentic V6.15 lower foliage,
+    # avoiding copied dinosaur toes and avoiding repeated mirrored scenes.
+    start=910
+    end=985
+    ground=top[921,:,:3].astype("float32")
+    destination=original[end,:,:3].astype("float32")
+    for yy in range(start,end):
+        t=(yy-start)/(end-start)
+        t=t*t*(3-2*t)  # smoothstep, no visible hard seam
+        current=top[yy,:,:3].astype("float32") if yy<=921 else ground
+        merged[yy,:,:3]=np.clip((1-t)*current+t*destination,0,255).astype("uint8")
+        merged[yy,:,3]=255
+    merged[end:]=original[end:]
+    # Preserve the V6.15 shaped outline with a curved top edge.
     merged[:,:,3]=np.asarray(template.getchannel("A"))
-    # Upper contour is a smooth cutout above the scene, not an abrupt
-    # rectangular picture edge; retain the purple Triceratops' entire face
-    # and horns while trimming only peripheral sky/background.
     for xx in range(WIDTH):
         dist=abs((xx-WIDTH/2)/(WIDTH/2))
         top_y=int(55+85*dist**1.6+8*np.sin(xx/78.0))
