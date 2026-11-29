@@ -94,7 +94,7 @@ def connected_stock_mask(preview,subject,required_boxes):
     # illustrated leaves, header, nameplate, item and actual QR frame.
     lower[JOIN:]=np.uint8(full[JOIN:]>35)*255
     # Bridge intentionally behind ribbon/header, no loose disconnected star.
-    cv2.rectangle(lower,(205,JOIN-50),(W-155,JOIN+88),255,-1)
+    cv2.rectangle(lower,(205,JOIN-110),(W-155,JOIN+88),255,-1)
     # Note: bridge starts in upper image, so allow 50px of union.
     upper=subject.copy()
     combined=np.maximum(upper,lower)
