@@ -68,22 +68,15 @@ def contain_scene(art):
     # lower jungle foliage: artwork ends near 922px, not above a white gap.
     y=80
     bg.alpha_composite(scaled,(x,y))
-    # Carry existing source foliage beneath lower panel, without cropping
-    # any part of the approved illustration.
-    bottom=y+scaled.height
-    if bottom<1010:
-        strip=scaled.crop((0,scaled.height-28,scaled.width,scaled.height))
-        for off in range(bottom,1010,28):
-            remaining=min(28,1010-off)
-            bg.alpha_composite(strip.crop((0,0,scaled.width,remaining)),(x,off))
+
     return bg
 
 def compose_clean(art,template):
     scene=contain_scene(art)
     out=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     out.alpha_composite(scene,(0,0))
-    seam_top=922
-    full_at=991
+    seam_top=868
+    full_at=914
     original=np.asarray(template)
     top=np.asarray(out)
     merged=top.copy()
@@ -96,6 +89,13 @@ def compose_clean(art,template):
     # Keep original V6.15 *visible* illustrated edge profile; separate cutline
     # is generated outside the alpha and needs independent printer approval.
     merged[:,:,3]=np.asarray(template.getchannel("A"))
+    # Upper contour is a smooth cutout above the scene, not an abrupt
+    # rectangular picture edge; retain the purple Triceratops' entire face
+    # and horns while trimming only peripheral sky/background.
+    for xx in range(WIDTH):
+        dist=abs((xx-WIDTH/2)/(WIDTH/2))
+        top_y=int(55+85*dist**1.6+8*np.sin(xx/78.0))
+        merged[:max(0,top_y),xx,3]=0
     return Image.fromarray(merged,"RGBA")
 
 def qa_source_match(image,master,art,sha):
