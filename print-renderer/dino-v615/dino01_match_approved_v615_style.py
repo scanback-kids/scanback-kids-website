@@ -106,9 +106,9 @@ def sticker(base,cfg,engine,name,item,url):
     c=json.loads(json.dumps(cfg))
     # Reuse the same V6.15 text, QR, header and footer functions as the
     # approved 11-20 print-proof engine.
-    c["header"]["max_ink_height"]=43
+    c["header"]["max_ink_height"]=25
     c["header"]["max_width"]=700
-    c["header"]["center"][1]=c["name"]["plate_bounds"][1]-28
+    c["header"]["center"][1]=c["name"]["plate_bounds"][1]-33
     engine.draw_fixed(im,c,"header")
     nm=engine.draw_text(im,name,c["name"],"name")
     it=engine.draw_text(im,item,c["item"],"item")
