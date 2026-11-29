@@ -6,6 +6,7 @@ on:
       - review/v615-96-production-integration
     paths:
       - print-renderer/dino-v615/compact_source_locked_v615.py
+      - print-renderer/dino-v615/object_focused_diecut.py
       - .github/workflows/dino02-03-compact-no-crop-review.yml
 permissions:
   contents: read
