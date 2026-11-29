@@ -10,7 +10,7 @@ import argparse, importlib, sys, hashlib, io, json, math
 from pathlib import Path
 import numpy as np
 import cv2, fitz
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageDraw
 from reportlab.pdfgen import canvas
 from reportlab.lib.utils import ImageReader
 from reportlab.lib.units import mm
@@ -32,10 +32,28 @@ def compose(art,template,filled):
                             method=Image.Resampling.LANCZOS)
     sticker=Image.new("RGBA",(WIDTH,HEIGHT),(255,255,255,0))
     sticker.alpha_composite(scaled,(0,33))
-    # Use historical V6.15 design's actual perimeter shape in artwork part.
-    mask=np.asarray(template.getchannel("A"))[:JOIN].copy()
+    # Independent, connected illustrated die-cut direction for the entire
+    # 4:3 art area. Cut only scenic outer margins, never child/dinosaur body.
+    # Scalloped leaf edge is a review proposal, NOT the vendor tool path.
+    upper_mask=Image.new("L",(WIDTH,JOIN),0)
+    draw=ImageDraw.Draw(upper_mask)
+    draw.rounded_rectangle((50,100,WIDTH-50,JOIN+30),radius=95,fill=255)
+    for cx,cy,rad in [
+        (110,144,111),(300,120,100),(505,111,96),(715,110,98),
+        (910,118,105),(WIDTH-111,144,111),
+        (66,315,80),(WIDTH-66,315,80),
+        (69,535,83),(WIDTH-69,535,83),
+        (75,760,83),(WIDTH-75,760,83)]:
+        draw.ellipse((cx-rad,cy-rad,cx+rad,cy+rad),fill=255)
+    # Exact upper image is still fully proportionally fitted; only the
+    # peripheral sky/jungle is excluded by the natural sticker silhouette.
+    alpha=np.asarray(upper_mask).copy()
     top=np.asarray(sticker).copy()
-    top[:JOIN,:,3]=np.minimum(top[:JOIN,:,3],mask)
+    top[:JOIN,:,3]=np.minimum(top[:JOIN,:,3],alpha)
+    # Print-facing white keyline follows the proposed upper silhouette.
+    eroded=cv2.erode(alpha,np.ones((15,15),np.uint8))
+    keyline=(alpha>0)&(eroded==0)
+    top[:JOIN,:,:3][keyline]=[255,255,255]
     sticker=Image.fromarray(top,"RGBA")
     # Only the approved illustrated nameplate, QR frame, star and foliage.
     # The historical reference dinosaur is strictly above the cut and never
