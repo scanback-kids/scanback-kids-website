@@ -20,3 +20,14 @@ Technical QA evidence: GitHub Actions [46261949070](https://github.com/scanback-
 - Real QR, separated vector text/QR layers, printer-certified die-cut, physical print/QR tests: PENDING.
 
 No production checkout or dispatch authorization.
+
+## DINO-07 executed QA results
+
+GitHub Actions [46262221891](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46262221891) completed successfully; generated artifact `DINO_07_V615_COMPACT_REVIEW_ONLY`.
+- Registered pink long-neck source artwork SHA256 matched `3e7701368a1804a6640f14b459763f605d584e5e1cb7e55d185f9102619c2172`, 1448×1086 px.
+- Compact V6.15 preview `DINO_07_MIRA_QA.png` visually inspected: pink long-neck character with eggs, illustrated blue nameplate, star badge, yellow item label, QR panel, footer and foliage all visible.
+- Four name/item cases (MIRA, KRISHNAANSH, blank-item ZOE, AARAV) and all four composite sample QR scans: PASS.
+- Independent QR scan from A4 PDF: PASS.
+- Digital proof: 97×110.832 mm. Provisional 1.5 mm cut contour, one connected component; cutter certification NOT established.
+- Layout matches the earlier compact, scenic-upper-panel visual direction, not an original historic DINO-07 exact-composite certificate.
+- Status: **DINO-07 PENDING USER VISUAL APPROVAL / NOT COMMERCIALLY PRINT APPROVED / NOT FOR DISPATCH**.
