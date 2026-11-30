@@ -10,7 +10,7 @@ from __future__ import annotations
 import json,hashlib,sys
 from pathlib import Path
 import numpy as np, cv2
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageOps
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
@@ -66,12 +66,10 @@ def main():
         filled,meta=engine_mod.sticker(label_base,label_info,render_engine,name,item,DEMO)
         # Registered standalone 3D master, proportionally contained without crop.
         # Historic V6.15 information panel and QR dimensions remain unchanged.
-        # DINO-20 approved 3D folder art is portrait (1199x1312).
-        # Keep EVERY foreground pixel at original aspect ratio, center it
-        # over a gently blurred backdrop made only from that same artwork;
-        # no replacement imagery, no cover crop of the actual dinosaur.
-        full=ImageOps.fit(artwork,(1122,842),Image.Resampling.LANCZOS)
-        backdrop=full.filter(ImageFilter.GaussianBlur(radius=38)).convert("RGBA")
+        # Full portrait 3D artwork centered without crop or blurred side fill.
+        # Side margins are a uniform light sky-blue, NOT expanded artwork.
+        # The authentic source pixels remain unchanged except proportional scaling.
+        backdrop=Image.new("RGBA",(1122,842),(231,245,251,255))
         foreground=ImageOps.contain(artwork,(1122,842),Image.Resampling.LANCZOS)
         backdrop.alpha_composite(foreground,((1122-foreground.width)//2,0))
         sticker=Image.new("RGBA",(1122,1282),(255,255,255,0))
@@ -119,7 +117,8 @@ def main():
         "illustration_catalog_identity_independently_approved":False,
         "catalog_and_historic_artwork_visual_match_pending":True,
         "full_original_art_contained_before_v615_alpha_mask":True,
-        "portrait_source_centered_with_same_image_blurred_fill":True,
+        "portrait_source_centered_with_same_image_blurred_fill":False,
+        "side_fill":"uniform pale sky-blue (#E7F5FB), no blur",
         "source_animal_not_cropped":True,
         "historical_exact_composition_match_certified":False,
         "physical_width_mm":97,
