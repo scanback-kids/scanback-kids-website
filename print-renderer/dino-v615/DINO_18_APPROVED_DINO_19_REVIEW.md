@@ -16,3 +16,11 @@ Cases: MIRA/Jacket, KRISHNAANSH/School Water Bottle, ZOE/blank item, AARAV/Jacke
 
 ## Safety / production gates
 Real customer QR, separated editable name/item/QR print layers, certified die-cut and bleed, substrate and physical scannability remain outstanding. No merge to `main`; no paid checkout, printing or dispatch activation.
+
+## DINO-19 actual source and QA results
+- Historical original `dino/19.webp` fingerprint **SHA256 `0475f4d0ce7a3126e0ff17f006b969305b892f351b514554f2013a2a97905a61`**, pinned fail-closed in the renderer.
+- GitHub [final workflow run 46467316095](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46467316095) succeeded after checksum lock. Four name/item tests (MIRA, KRISHNAANSH, ZOE blank, AARAV) passed, sample QRs decoded, and QR scan from the actual A4 proof passed.
+- Full-size visual QA: bright orange spotted Pachycephalosaurus with a tan cranial dome, feet and tail visible. Compact V6.15 blue-bordered nameplate, yellow Jacket capsule, star badge, sample QR panel, illustrated foliage and footer visible. Horizontal join through foliage just above the header is visible, as with the approved compact construction.
+- Physical proof width **97 mm**, height ≈110.83 mm, proposed 1.5 mm cut offset. The alpha analysis reports **7 separate connected components**, although the exported SVG extracts the largest outer contour only. This is **NOT certified as a one-piece commercial cutter geometry** and must be reconciled before printer approval.
+- Historic 1122×1402 master is adapted to 1122×1282, not pixel-exact. Commercial real QR, editable layers, die-cut validation and physical printed scan are all pending.
+- **DINO-19: VISUAL APPROVAL PENDING / DIGITAL TEXT AND QR QA PASSED / COMMERCIAL PRINT AND DISPATCH BLOCKED.**
