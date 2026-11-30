@@ -15,3 +15,12 @@ Renderer `dino18_reference_compact_v615.py` uses full historical upper 1122×995
 QA scenarios: MIRA/Art Kit, KRISHNAANSH/School Water Bottle, ZOE/blank item, AARAV/Art Kit. Source SHA and output tests to be recorded following run.
 
 Production requirements still unresolved: real allocated QR, fully editable production name/item/QR layers, printer-certified die-cut and bleed, physical printing and scan validation. **Commercial print and dispatch blocked.**
+
+## DINO-18 verified output and QA
+- Historical V6.15 original Orange T-Rex source `18.webp` SHA-256 `c9dbff1dd2e53c5b531b90c74eec5b3641cbe320ec01e31251a55a47d834f759` matched, now pinned fail-closed in the renderer.
+- [GitHub Actions final run 46465447903](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46465447903) passed source, name/item and sample PDF QR validation.
+- Four cases passed: MIRA / Art Kit, KRISHNAANSH / School Water Bottle, ZOE / blank item, AARAV / Art Kit. PDF sample QR decoded successfully.
+- Proposed 97mm × 110.832mm compact proof and connected provisional die-cut (143 vertices), nominal 1.5mm outward cut offset. Not supplier approved.
+- Visually inspected orange T-Rex head, arms, feet, tail and jungle background; blue/white nameplate, yellow item capsule, badge, white QR panel and ScanBack Kids footer remain present.
+- **Visual caveat:** a clearly visible horizontal seam passes through foliage immediately above / behind the “This item belongs to” header because compact upper art and label panel were composited separately. The user approved prior compact series with similar joins; DINO-18 has **not** yet been individually approved.
+- **DINO-18: VISUAL APPROVAL PENDING / SAMPLE QR ONLY / NOT COMMERCIALLY PRINT APPROVED / NOT FOR DISPATCH.**
