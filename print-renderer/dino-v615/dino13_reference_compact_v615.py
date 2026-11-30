@@ -26,7 +26,7 @@ REGISTRY=ROOT/"print-renderer/v615_96_geometry_registry.json"
 OUT=HERE/"dino13-compact-v615-review"
 DEMO="https://example.com/scanback-qa/DINO-13"
 LABEL_ORIGINAL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad688b6d"
-DINO13_ORIGINAL_SHA=None  # Historical original SHA recorded first, then pinned on verified rerun
+DINO13_ORIGINAL_SHA="88d18f325f581a71d426dcb2d2d0f7eda983a6ba190218f4771af1289a33d478"
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -36,7 +36,7 @@ def main():
     assert original_info["design"]=="13", "DINO13_NUMBER_MISMATCH"
     assert label_info["title"]=="Blue Ankylosaurus", "DINO11_LABEL_REFERENCE_MISMATCH"
     actual_sha=hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
-    if DINO13_ORIGINAL_SHA is not None and actual_sha!=DINO13_ORIGINAL_SHA:
+    if actual_sha!=DINO13_ORIGINAL_SHA:
         raise RuntimeError("DINO13_APPROVED_REFERENCE_SHA_MISMATCH")
     if hashlib.sha256(LABEL_REFERENCE.read_bytes()).hexdigest()!=LABEL_ORIGINAL_SHA:
         raise RuntimeError("DINO11_APPROVED_LABEL_REFERENCE_SHA_MISMATCH")
