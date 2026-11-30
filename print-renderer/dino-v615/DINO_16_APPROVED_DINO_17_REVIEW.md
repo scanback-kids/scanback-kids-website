@@ -19,3 +19,12 @@ Original integrated source `print-renderer/ScanBack_V6_15/batch_dino_11_20/publi
 Test cases MIRA/Story Book, KRISHNAANSH/School Water Bottle, ZOE/blank item, AARAV/Story Book. All QR codes SAMPLE ONLY. User visual approval PENDING.
 
 **Production gates:** Production QR, editable production layers, printer-approved die-cut/bleed and physical print/QR testing remain pending. Checkout, commercial printing and dispatch stay blocked.
+
+## DINO-17 executed source-locked QA
+
+- Authenticated historical DINO-17 Green Leaf Dinosaur reference `17.webp` SHA-256: `7cdb1728280ce5a9110084113b5bab04ff5957f6c24773e4b2dfec7ce45eb65d`; locked in `dino17_reference_compact_v615.py` for reproducibility.
+- GitHub Actions [run 46462399113](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46462399113) successfully reran the SHA-locked compact renderer, label tests, sample QR and A4 QR tests.
+- Four scenarios passed: MIRA/Story Book, KRISHNAANSH/School Water Bottle, ZOE/blank item, AARAV/Story Book. PDF raster QR decode passed.
+- Visual inspection of generated full-size proof: green dinosaur with blue spots holding leaves, eggs at base, tail and feet visible, tropical waterfalls; same V6.15 white-blue nameplate, yellow item panel, star badge and white QR panel. The horizontal art-to-label transition is visible at the compact join; the original 1122×995 source top was resized to 1122×875, so historic full composition exact-match is **not** claimed.
+- Output 97mm wide × ~110.832mm high, one connected provisional contour, 127 vertices, 1.5mm nominal offset. Printer die-cut not approved.
+- **DINO-17 VISUAL APPROVAL PENDING / SAMPLE QR ONLY / COMMERCIAL PRINT AND DISPATCH BLOCKED.**
