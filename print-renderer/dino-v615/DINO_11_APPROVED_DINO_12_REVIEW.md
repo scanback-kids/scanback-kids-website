@@ -17,3 +17,12 @@ The approved design uses the original authenticated V6.15 blue Ankylosaurus inte
 
 ## Required blockers
 Actual allocated QR; separate editable commercial customer labels and QR layers; vendor-approved vector cut geometry and bleed; physical print/substrate/QR scan testing. Do not merge to `main` or enable paid production/dispatch.
+
+## DINO-12 executed proof and findings
+
+- Approved historical `12.webp` SHA-256 is now locked: `187192ccb8d1f9bc2c8098305ad6f8846ae88af7ebc9e5e3d198133b756d39c3`. This is separate from the newer catalog `assets/print-masters/dino/12.webp` and is the actual source used for DINO-12 proof.
+- GitHub Actions [run 46454055016](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46454055016) completed rendering and exact source hash validation with sample QR and text QA.
+- Four cases MIRA / Water Bottle, KRISHNAANSH / School Water Bottle, ZOE / blank item, AARAV / Water Bottle: name/item fit and sample QR decoding passed; QR independently decoded from final A4 PDF.
+- QA 97mm width, proposed 1.5mm external die-cut; one connected alpha component, 124 outline vertices.
+- Visually inspected: orange-and-blue crested dinosaur, tail, head, feet retained; V6.15 compact label, yellow item capsule, white QR panel, blue badge, foliage visible. A faint horizontal transition is visible where the rescaled original upper artwork meets the lower label strip; **not** historical exact-match certification. No commercial printer approvals.
+- **DINO-12 awaits user visual approval / NOT FOR DISPATCH.**
