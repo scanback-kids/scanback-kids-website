@@ -24,3 +24,11 @@ Real customer QR, separated editable name/item/QR print layers, certified die-cu
 - Physical proof width **97 mm**, height ≈110.83 mm, proposed 1.5 mm cut offset. The alpha analysis reports **7 separate connected components**, although the exported SVG extracts the largest outer contour only. This is **NOT certified as a one-piece commercial cutter geometry** and must be reconciled before printer approval.
 - Historic 1122×1402 master is adapted to 1122×1282, not pixel-exact. Commercial real QR, editable layers, die-cut validation and physical printed scan are all pending.
 - **DINO-19: VISUAL APPROVAL PENDING / DIGITAL TEXT AND QR QA PASSED / COMMERCIAL PRINT AND DISPATCH BLOCKED.**
+
+## DINO-19 3D artwork source correction (user request)
+- User directed that the illustration be taken from approved 3D Dinosaur master folder rather than the full historical integrated `19.webp` illustration.
+- Repository 3D artwork location confirmed: `assets/print-masters/dino/19.webp`, 1448×1086, SHA256 `efa622b648677eefca329bd6cfa317c84b8b6bbea5f9a5b7f272176875499292` in `v615_96_geometry_registry.json`. This is the **registered** master file; independent human approval of this particular mapping is not yet evidenced.
+- Renderer `dino19_3d_master_compact_v615.py` uses the registered artwork with `compact.compose`, keeping previously approved V6.15 illustrated nameplate, item, badge and QR panel. It does **not** overwrite catalog binary nor replace the legacy historical reference itself.
+- GitHub Actions [run 46468456009](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46468456009) succeeded with four dynamic label cases and actual A4 sample QR decoding. Proposed die-cut alpha connected components: **1**, provisional 1.5mm offset, 158 outer contour vertices. Prior 7-component issue does not carry to this new render, though printer cutter certification remains outstanding.
+- This composite must undergo **new DINO-19 user visual approval** for the registered 3D illustration and assembly. A SHA match alone is not independent visual identity confirmation.
+- **DINO-19 still NOT commercially print approved; SAMPLE QR ONLY; NOT FOR DISPATCH.**
