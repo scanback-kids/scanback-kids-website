@@ -26,6 +26,7 @@ REGISTRY=ROOT/"print-renderer/v615_96_geometry_registry.json"
 OUT=HERE/"dino12-compact-v615-review"
 DEMO="https://example.com/scanback-qa/DINO-12"
 LABEL_ORIGINAL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad688b6d"
+DINO12_ORIGINAL_SHA="187192ccb8d1f9bc2c8098305ad6f8846ae88af7ebc9e5e3d198133b756d39c3"
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -35,6 +36,8 @@ def main():
     assert original_info["design"]=="12", "DINO12_NUMBER_MISMATCH"
     assert label_info["title"]=="Blue Ankylosaurus", "DINO11_LABEL_REFERENCE_MISMATCH"
     actual_sha=hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
+    if actual_sha!=DINO12_ORIGINAL_SHA:
+        raise RuntimeError("DINO12_APPROVED_REFERENCE_SHA_MISMATCH")
     if hashlib.sha256(LABEL_REFERENCE.read_bytes()).hexdigest()!=LABEL_ORIGINAL_SHA:
         raise RuntimeError("DINO11_APPROVED_LABEL_REFERENCE_SHA_MISMATCH")
     with Image.open(REFERENCE) as img:
