@@ -26,7 +26,7 @@ REGISTRY=ROOT/"print-renderer/v615_96_geometry_registry.json"
 OUT=HERE/"dino15-compact-v615-review"
 DEMO="https://example.com/scanback-qa/DINO-15"
 LABEL_ORIGINAL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad688b6d"
-DINO15_ORIGINAL_SHA=None  # first QA run establishes source fingerprint, next commit locks it
+DINO15_ORIGINAL_SHA="38821770fb3fdce8dd6e89a1004e2d6077475d26055aa969f9fa9fd55ba51d8e"
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -36,7 +36,7 @@ def main():
     assert original_info["design"]=="15", "DINO15_NUMBER_MISMATCH"
     assert label_info["title"]=="Blue Ankylosaurus", "DINO11_LABEL_REFERENCE_MISMATCH"
     actual_sha=hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
-    if DINO15_ORIGINAL_SHA is not None and actual_sha!=DINO15_ORIGINAL_SHA:
+    if actual_sha!=DINO15_ORIGINAL_SHA:
         raise RuntimeError("DINO15_APPROVED_REFERENCE_SHA_MISMATCH")
     if hashlib.sha256(LABEL_REFERENCE.read_bytes()).hexdigest()!=LABEL_ORIGINAL_SHA:
         raise RuntimeError("DINO11_APPROVED_LABEL_REFERENCE_SHA_MISMATCH")
