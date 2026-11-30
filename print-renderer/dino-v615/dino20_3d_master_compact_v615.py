@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DINO-20 compact V6.15 proof using registry-locked 3D dinosaur artwork.
+"""DINO-20 compact V6.15 proof using registry-locked portrait 3D dinosaur artwork.
 
 The historical DINO-20 art is read only from the approved batch_dino_11_20
 reference; never from the catalog asset without independent identity QA.
@@ -28,7 +28,7 @@ ARTWORK=ROOT/"assets/print-masters/dino/20.webp"
 ARTWORK_SHA="5e3363b3316766fd498533b4c61e94288ea9bde2e6081357de47c1f3a38571c8"
 DEMO="https://example.com/scanback-qa/DINO-20"
 LABEL_ORIGINAL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad688b6d"
-DINO20_ORIGINAL_SHA=None  # independently verify historical checksum then lock
+DINO20_ORIGINAL_SHA="33f535d0378a47221902f6c5412b81f429b6839cbc6568582e9d701e2e6ad3f0"
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -38,7 +38,7 @@ def main():
     assert original_info["design"]=="20", "DINO20_NUMBER_MISMATCH"
     assert label_info["title"]=="Blue Ankylosaurus", "DINO11_LABEL_REFERENCE_MISMATCH"
     actual_sha=hashlib.sha256(REFERENCE.read_bytes()).hexdigest()
-    if DINO20_ORIGINAL_SHA is not None and actual_sha!=DINO20_ORIGINAL_SHA:
+    if actual_sha!=DINO20_ORIGINAL_SHA:
         raise RuntimeError("DINO20_APPROVED_REFERENCE_SHA_MISMATCH")
     if hashlib.sha256(LABEL_REFERENCE.read_bytes()).hexdigest()!=LABEL_ORIGINAL_SHA:
         raise RuntimeError("DINO11_APPROVED_LABEL_REFERENCE_SHA_MISMATCH")
