@@ -16,3 +16,12 @@ The user explicitly approved DINO-14's compact V6.15 Rainbow Stegosaurus composi
 
 ## Outstanding production gates
 Real allocated customer QR, separately editable name/item/QR layers, printer-certified contour and bleed, physical material sample and scan. Commercial printing and dispatch BLOCKED. No deployment or merge to main.
+
+## DINO-15 verification and visual QA
+
+- Historical Blue Long-Neck Dinosaur source `15.webp` verified SHA256 `38821770fb3fdce8dd6e89a1004e2d6077475d26055aa969f9fa9fd55ba51d8e`, then fail-closed checksum pinned in its single-design renderer.
+- [GitHub Actions run 46458598058](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46458598058) validates pinned original source, 4 scenario text and QR checks and final A4 PDF sample QR scan.
+- DINO-15 output inspected: correct bright blue long-neck dinosaur under jungle leaves, original volcano/waterfalls, 3D feet and tail visible; compact V6.15 approved white/blue nameplate, yellow Lunch Box panel, star badge, white sample QR frame, illustrated footer all visible.
+- Visible horizontal scene-to-label transition near y=875, as with prior approved compact designs. NOT historical exact full-height composite.
+- Digital width 97 mm, height approximately 110.832 mm; 1 connected external outline, 119 SVG vertices, nominal 1.5 mm offset, not printer-certified.
+- **DINO-15 pending user visual approval / SAMPLE QR ONLY / NOT FOR DISPATCH / COMMERCIAL PRINTING BLOCKED**.
