@@ -18,8 +18,8 @@ import compact_source_locked_v615 as compact
 import dino11_match_approved_v615_style as engine_mod
 
 FAMILY=ROOT/"print-renderer/ScanBack_V6_15/batch_dino_11_20"
-REFERENCE=FAMILY/"public/assets/print-masters/dino/12.webp"
-CONFIG12=FAMILY/"public/assets/print-config/dino/12.json"
+REFERENCE=FAMILY/"public/assets/print-masters/dino/13.webp"
+CONFIG13=FAMILY/"public/assets/print-config/dino/13.json"
 LABEL_REFERENCE=FAMILY/"public/assets/print-masters/dino/11.webp"
 LABEL_CONFIG=FAMILY/"public/assets/print-config/dino/11.json"
 REGISTRY=ROOT/"print-renderer/v615_96_geometry_registry.json"
@@ -30,7 +30,7 @@ DINO13_ORIGINAL_SHA=None  # Historical original SHA recorded first, then pinned 
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    original_info=json.loads(CONFIG12.read_text(encoding="utf-8"))
+    original_info=json.loads(CONFIG13.read_text(encoding="utf-8"))
     label_info=json.loads(LABEL_CONFIG.read_text(encoding="utf-8"))
     assert original_info["title"]=="Pteranodon", "DINO13_IDENTITY_CONFIG_MISMATCH"
     assert original_info["design"]=="13", "DINO13_NUMBER_MISMATCH"
@@ -46,8 +46,8 @@ def main():
         label_base=img.convert("RGBA")
     if original.size!=(1122,1402) or label_base.size!=(1122,1402):
         raise RuntimeError("APPROVED_REFERENCE_CANVAS_NOT_1122x1402")
-    # Historical DINO13 label begins lower than DINO11 (+58px). y=995
-    # is above the historical header at y=1075, preserving illustration only.
+    # Historical DINO13 header starts at 1041. y=995
+    # is above the historical header, preserving illustration only.
     # Preserve entire upper scene in the original integrated reference; then
     # adapt its height to the previously approved compact V6.15 visual style.
     upper=original.crop((0,0,1122,995)).resize((1122,875),Image.Resampling.LANCZOS)
