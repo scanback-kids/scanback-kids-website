@@ -16,3 +16,11 @@ Original approved historical source: `print-renderer/ScanBack_V6_15/batch_dino_1
 - Visual approval PENDING. Provisional cutline NOT supplier-approved. All QR codes SAMPLE ONLY.
 
 Commercial production gates still outstanding: real QR, editable text/item/QR layers, printer-certified cut vector and bleed, physical substrate proof and scan tests. Checkout and dispatch blocked.
+
+## DINO-14 executed digital proof
+- Original `batch_dino_11_20/.../dino/14.webp` was read and verified as **Rainbow Stegosaurus**, SHA-256 `092ebd409f93d5bfae7ebca13c0a6bf073e3b7c0479f5cbc37553ed9b7453819`; SHA is now fail-closed in the renderer.
+- Initial GitHub Actions [run 46457139869](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46457139869) passed original source title, scene composition, four label/QR scenarios, and decoded sample QR from 97mm-wide A4 proof. Final SHA-pinned workflow [run 46457430180](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46457430180).
+- Visual inspection: bright green Stegosaurus with multicolored rainbow back plates, jungle, waterfalls and volcano; dinosaur face, tail and feet visible. Same illustrated compact V6.15 nameplate, Notebook item label, blue badge, footer and white QR region. Visible horizontal join at compact upper/label edge remains, so do not claim historical exact-match.
+- Four sample cases: MIRA / Notebook, KRISHNAANSH / School Water Bottle, ZOE / blank item, AARAV / Notebook. All text and QR QA passed.
+- Compact proof dimensions 97 x 110.832mm, one connected outline, 143 vertices, 1.5mm conceptual cut offset. Cutter is NOT supplier-approved.
+- **DINO-14 status: AWAITING USER VISUAL APPROVAL / NOT FOR COMMERCIAL PRINT / NOT FOR DISPATCH**.
