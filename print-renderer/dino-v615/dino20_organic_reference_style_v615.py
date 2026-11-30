@@ -31,76 +31,58 @@ LABEL_ORIGINAL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad68
 DINO20_ORIGINAL_SHA="33f535d0378a47221902f6c5412b81f429b6839cbc6568582e9d701e2e6ad3f0"
 
 def build_organic_upper(artwork, historical):
-    """Organic foliage / dinosaur silhouette for *review only*.
+    """Authentic 3D art as a clean organic upper sticker; no invented scenery.
 
-    The authentic 3D image remains uncropped at its original aspect ratio.
-    The 1122-wide art slot is padded with sharply extended same-image edge
-    vegetation / sky (NO blur, NO external/generated substitute artwork).
-    The shaped white surround is a visual keyline, not a certified cut path.
+    Full 1199x1312 portrait is resized proportionally, with all dinosaur,
+    tail, crest, face and feet visible. The top sticker is deliberately
+    narrower than the approved utility cluster (as in an object die-cut).
+    White keyline/grey cutter preview follows the organic jungle edge.
     """
     W,H=1122,875
-    portrait=ImageOps.contain(artwork,(W,H-28),Image.Resampling.LANCZOS)
-    x=(W-portrait.width)//2
-    y=28
-    # Extend only the extreme left and right source edge scenery into the
-    # margins, while keeping the dinosaur pixels unchanged in the foreground.
-    scene=Image.new("RGBA",(W,H),(255,255,255,0))
-    strip_height=portrait.height
-    if x>0:
-        left=portrait.crop((0,0,min(38,portrait.width),strip_height))
-        right=portrait.crop((max(0,portrait.width-38),0,portrait.width,strip_height))
-        scene.alpha_composite(left.resize((x,strip_height),Image.Resampling.BICUBIC),(0,y))
-        scene.alpha_composite(right.resize((W-x-portrait.width,strip_height),Image.Resampling.BICUBIC),(x+portrait.width,y))
-    scene.alpha_composite(portrait,(x,y))
-    # Curved crown profiles adapted to this actual long-neck art:
-    # left/top foliage softly rounds to the protruding dinosaur head
-    # (no rectangular top edge). Entire foreground dinosaur is protected.
+    portrait=ImageOps.contain(artwork.convert("RGBA"),(900,838),Image.Resampling.LANCZOS)
+    px,py= (W-portrait.width)//2,27
+    # Make transparent upper area, no blur, no stretched side panels.
+    rgba=Image.new("RGBA",(W,H),(255,255,255,0))
+    rgba.alpha_composite(portrait,(px,py))
     alpha=np.zeros((H,W),np.uint8)
-    Y,X=np.ogrid[:H,:W]
-    # Main leafy oval is broad; additional sampled central head crest lobe.
-    xnorm=(X-(W/2))/(W/2)
-    top=88+80*np.power(np.abs(xnorm),2.0)+9*np.sin(X/58.0)
-    top=np.minimum(top, 45+150*np.power(np.abs((X-795)/400),1.25))
-    # Small raised leafy islands give an irregular illustrated contour
-    # instead of a squared photograph; preserve source rather than invent.
-    top=np.maximum(8,top)
-    edge=19+16*(np.sin(Y/59.0)**2)+8*(np.sin(Y/23.0)**2)
-    inside=(Y>=top)&(X>=edge)&(X<(W-edge))
+    yy,xx=np.ogrid[:H,:W]
+    # Organic oval silhouette is inset from rectangular photo edges.
+    # Provide a gentle taper on the left/right; the lower edge broadens
+    # toward the original V6.15 labels and foliage.
+    mid=W/2
+    top=py + 12 + 26*np.power(np.abs((xx-mid)/max(1,portrait.width/2)),2)
+    side=px + 15 + 24*(np.sin(yy/63.0)**2)+10*(np.sin(yy/24.0)**2)
+    # Top head crest often reaches near source top: preserve the entire
+    # animal by restricting the upper trim to the outer side margins.
+    top=np.where(np.abs(xx-mid)<portrait.width*0.26,py,top)
+    inside=(yy>=top)&(yy<(py+portrait.height))&(xx>=side)&(xx<W-side)
     alpha[inside]=255
-    # Critical character: preserve full head and neck if orange pixels
-    # reach outside the base foliage mask.
-    raw=np.asarray(scene.convert("RGB"))
-    hsv=cv2.cvtColor(raw,cv2.COLOR_RGB2HSV)
-    # Strong orange/yellow foreground segments where the subject protrudes.
-    orange=(hsv[:,:,0]>=5)&(hsv[:,:,0]<=28)&(hsv[:,:,1]>115)&(hsv[:,:,2]>100)
-    detail=np.uint8(orange)*255
-    n,lab,stats,_=cv2.connectedComponentsWithStats(detail,8)
-    big=np.zeros((H,W),np.uint8)
-    for k in range(1,n):
-        if stats[k,cv2.CC_STAT_AREA]>900:
-            big[lab==k]=255
-    big=cv2.dilate(big,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(21,21)))
-    alpha=np.maximum(alpha,big)
-    # Connect all outer anatomy to the same sticker silhouette.
-    alpha=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(17,17)))
-    # Keep a single integrated body, no orphan floating cut islands.
-    n,lab,stats,_=cv2.connectedComponentsWithStats(alpha,8)
-    biggest=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
-    alpha=np.uint8(lab==biggest)*255
-    # White 9px border plus narrow grey hairline beyond, like the user's
-    # approved visual reference. Does not modify text/QR scanning region.
-    outer=cv2.dilate(alpha,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(29,29)))
-    white=Image.new("RGBA",(W,H),(255,255,255,0))
-    a=np.zeros((H,W,4),dtype=np.uint8)
-    a[outer>0]=[255,255,255,255]
+    # Exclude pixels outside original photo footprint, no rectangular
+    # foreground pasted onto a broader duplicate background.
+    alpha[:, :px]=0
+    alpha[:, px+portrait.width:]=0
+    # Avoid abrupt straight lower edge with tapered corner dips; the
+    # lower information cluster joins the image at y=875.
+    # Keep entire bottom centre for the feet.
+    lower=np.maximum(0,np.abs(xx-mid)-portrait.width*.27)
+    bottom=py+portrait.height - np.minimum(46,lower*.13)
+    alpha[yy>bottom]=0
+    alpha=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,
+             cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(13,13)))
+    count,labels,stats,_=cv2.connectedComponentsWithStats(alpha,8)
+    if count<2:raise RuntimeError("DINO20_UPPER_MASK_EMPTY")
+    k=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
+    alpha=np.uint8(labels==k)*255
+    outer=cv2.dilate(alpha,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27)))
     hair=cv2.dilate(outer,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5)))
-    haironly=(hair>0)&(outer==0)
-    a[haironly]=[188,189,188,255]
-    white=Image.fromarray(a,"RGBA")
-    scene_arr=np.asarray(scene).copy()
-    scene_arr[:,:,3]=alpha
-    white.alpha_composite(Image.fromarray(scene_arr,"RGBA"))
-    return white
+    backing=np.zeros((H,W,4),np.uint8)
+    backing[hair>0]=[186,187,188,255]
+    backing[outer>0]=[255,255,255,255]
+    result=Image.fromarray(backing,"RGBA")
+    rgb=np.asarray(rgba).copy()
+    rgb[:,:,3]=alpha
+    result.alpha_composite(Image.fromarray(rgb,"RGBA"))
+    return result
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -188,7 +170,7 @@ def main():
         "portrait_source_centered_with_same_image_blurred_fill":False,
         "reference_style_organic_diecut_and_white_keyline":True,
         "diecut_visual_reference":"user supplied orange crested dinosaur sticker",
-        "side_fill":"sharp extension of source edge background, no blur",
+        "side_fill":"none; transparent outside shaped upper portrait",
         "source_animal_not_cropped":True,
         "historical_exact_composition_match_certified":False,
         "physical_width_mm":97,
