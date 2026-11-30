@@ -6,6 +6,7 @@ on:
       - review/v615-96-production-integration
     paths:
       - print-renderer/dino-v615/dino11_match_approved_v615_style.py
+      - print-renderer/dino-v615/dino11_reference_compact_v615.py
       - print-renderer/dino-v615/compact_source_locked_v615.py
       - .github/workflows/dino11-compact-v615-review.yml
 permissions:
@@ -24,7 +25,7 @@ jobs:
       - name: Install QA requirements
         run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
       - name: Render DINO-11 with validated source artwork and proof QR
-        run: python print-renderer/dino-v615/compact_source_locked_v615.py --design DINO-11
+        run: python print-renderer/dino-v615/dino11_reference_compact_v615.py
       - name: Upload review-only DINO-11 proof and provisional SVG
         if: always()
         uses: actions/upload-artifact@v4
