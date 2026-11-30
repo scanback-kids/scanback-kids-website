@@ -21,3 +21,13 @@ DINO-20 registered 3D artwork `assets/print-masters/dino/20.webp`, SHA256 `5e336
 
 ## Release gates
 Never enable production checkout, real customer QR allocation, manufacturing, or dispatch based on these QA proofs. Editable customer text/QR layers, historical master identity, bleed/print media, supplier-validated cutline and physical sample QR scan remain pending.
+
+## DINO-21 executed and visually inspected digital proof
+
+- First [GitHub run 46475520548](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46475520548) passed renderer QA but **failed visual inspection** due to a large blank band between scenic illustration and V6.15 lower header. This output is not the approval candidate.
+- Corrected source-fitting logic fills the full upper panel with the authenticated registered art, **without crop**, by resizing 1672×941 into 1122×875. This **changes original aspect ratio**; no pixel-exact original master identity certification is claimed. The previously approved nameplate, badge, item and QR positions are unchanged.
+- Final [GitHub QA 46476132244](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46476132244) succeeded with registered SHA `811f05353c71afcfdde4078eeeae4bd07b3efb91e7f9be4298209946a59729b3`, 4 label cases (MIRA, KRISHNAANSH, ZOE blank item, AARAV), and both composite and A4-PDF sample QR scans.
+- Final QA artifact `DINO21_3D_MASTER_V615_QA_ONLY`: `DINO_21_MIRA_QA.png`, `DINO_21_97MM_A4_QA.pdf`, `DIECUT_REVIEW_ONLY.svg`, `DINO_21_QA_REPORT.json`. Provisional outline 182 vertices, **one connected component**, nominal 1.5 mm offset, NOT vendor approved.
+- Visual inspection: registered artwork depicts orange Triceratops-like horned baby dinosaur with eggs, waterfall and volcano. Full figure visible. Nameplate, School Bag item panel, star badge, white QR scanning region and footer visible.
+- **Remaining visual limitation**: art-to-nameplate seam is still evident and the integrated visual differs from user-approved DINO-20 reference concept; DINO-21 remains a *digital proof*, not yet approved for visual composition. The wide scenic original was vertically stretched to close the gap, which merits explicit user review.
+- **DINO-21: NOT VISUALLY APPROVED / NOT HISTORICALLY EXACT-CERTIFIED / NO COMMERCIAL PRINT / NO DISPATCH.**
