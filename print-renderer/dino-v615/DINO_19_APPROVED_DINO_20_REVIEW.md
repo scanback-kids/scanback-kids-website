@@ -17,3 +17,11 @@ This approval explicitly resolves **which image to use in the new DINO-19 visual
 
 ## Production gates
 Editable production name/item/QR layers, real allocated QR, supplier cutter/bleed and physical print QA pending. Paid checkout, commercial printing and dispatch remain BLOCKED; do not merge review branch into `main`.
+
+## DINO-20 rendered QA and unresolved illustration identity
+
+- Registered 3D source `assets/print-masters/dino/20.webp` SHA256 `5e3363b3316766fd498533b4c61e94288ea9bde2e6081357de47c1f3a38571c8` passed, 1199×1312px. Historic original V6.15 integrated reference `.../dino/20.webp` SHA256 `33f535d0378a47221902f6c5412b81f429b6839cbc6568582e9d701e2e6ad3f0` is also verified and locked.
+- User-requested original 3D folder art renders an **orange, spotted LONG-NECK dinosaur**. It is **NOT the same character as the original V6.15 design title Sunset Styracosaurus** (horned dinosaur). Treat this as an unresolved source-to-catalog identity mismatch, do not certify historic composition exact-match or claim the artwork is visually identical.
+- Initial no-crop portrait source centered poorly (large blank white space); refined `dino20_3d_master_compact_v615.py` centers the full portrait dinosaur with gently blurred side fill from the same source, no animal crop. A mild horizontal transition above the label remains consistent with compact approach.
+- [GitHub workflow 46469980564](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46469980564) passed registered 3D SHA, four name/item fit and sample QR cases, sample QR from A4 PDF, 97×110.832 mm digital dimensions, one connected alpha component, provisional 1.5mm offset cutline (158 vertices). Follow-up fail-closed historic SHA run [46470202075](https://github.com/scanback-kids/scanback-kids-website/actions/runs/46470202075).
+- **DINO-20 visual approval PENDING**; mapped registered 3D candidate only. No historic exact-match certificate, no supplier die-cut certification, no allocated production QR, no dispatch.
