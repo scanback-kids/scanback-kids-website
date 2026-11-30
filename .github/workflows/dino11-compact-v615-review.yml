@@ -1,0 +1,35 @@
+name: DINO-11 blue Ankylosaurus compact V6.15 QA
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - print-renderer/dino-v615/dino11_match_approved_v615_style.py
+      - print-renderer/dino-v615/compact_source_locked_v615.py
+      - .github/workflows/dino11-compact-v615-review.yml
+permissions:
+  contents: read
+jobs:
+  render-dino11:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install QA requirements
+        run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - name: Render DINO-11 with validated source artwork and proof QR
+        run: python print-renderer/dino-v615/compact_source_locked_v615.py --design DINO-11
+      - name: Upload review-only DINO-11 proof and provisional SVG
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_11_V615_COMPACT_REVIEW_ONLY
+          path: print-renderer/dino-v615/dino11-compact-v615-review/
+          if-no-files-found: warn
+          retention-days: 30
