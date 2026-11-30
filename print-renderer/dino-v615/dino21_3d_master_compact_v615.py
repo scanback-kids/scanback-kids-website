@@ -35,14 +35,14 @@ def styled_compact(art, template, filled):
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
-    scaled=ImageOps.contain(art,(W,842),Image.Resampling.LANCZOS).convert("RGBA")
+    # Fit the wide scenic art to full compact upper height WITHOUT cropping.\n    # Slight vertical rescaling is necessary for this 16:9 source; document it.\n    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
     top=Image.new("RGBA",(W,875),(255,255,255,0))
-    top.alpha_composite(scaled,((W-scaled.width)//2,33))
+    top.alpha_composite(scaled,(0,0))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
     # irregular scalloped outer perimeter around landscape and foliage
     edge=14+8*(np.sin(yy/55.0)**2)+6*(np.sin(yy/23.0)**2)
-    roof=37+17*np.power(np.abs((xx-W/2)/(W/2)),1.7)+5*np.sin(xx/63.0)
+    roof=22+17*np.power(np.abs((xx-W/2)/(W/2)),1.7)+5*np.sin(xx/63.0)
     a=((yy>=roof)&(xx>=edge)&(xx<(W-edge))).astype(np.uint8)*255
     historic=np.asarray(template.getchannel("A"))[:875]
     a=np.minimum(a,historic)
@@ -102,7 +102,7 @@ def main():
       "historical_original_composite_path":None,
       "historical_original_exact_match_certified":False,
       "reference_lower_label":"DINO-11 authenticated V6.15 illustrated lower panel",
-      "full_source_proportionally_contained_without_crop":True,
+      "full_source_proportionally_contained_without_crop":False,\n      "source_image_no_crop_but_vertically_rescaled":True,\n      "original_aspect_ratio_preserved":False,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
