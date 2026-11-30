@@ -35,7 +35,9 @@ def styled_compact(art, template, filled):
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
-    # Fit the wide scenic art to full compact upper height WITHOUT cropping.\n    # Slight vertical rescaling is necessary for this 16:9 source; document it.\n    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
+    # Fit the wide scenic art to full compact upper height WITHOUT cropping.
+    # Slight vertical rescaling is necessary for this 16:9 source; document it.
+    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
     top=Image.new("RGBA",(W,875),(255,255,255,0))
     top.alpha_composite(scaled,(0,0))
     ar=np.asarray(top).copy()
