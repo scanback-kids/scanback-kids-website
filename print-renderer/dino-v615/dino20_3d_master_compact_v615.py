@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""DINO-20 compact V6.15 proof using registry-locked 3D Pachycephalosaurus artwork.
+"""DINO-20 compact V6.15 proof using registry-locked 3D dinosaur artwork.
 
 The historical DINO-20 art is read only from the approved batch_dino_11_20
 reference; never from the catalog asset without independent identity QA.
@@ -10,7 +10,7 @@ from __future__ import annotations
 import json,hashlib,sys
 from pathlib import Path
 import numpy as np, cv2
-from PIL import Image
+from PIL import Image, ImageOps, ImageFilter
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
@@ -66,7 +66,21 @@ def main():
         filled,meta=engine_mod.sticker(label_base,label_info,render_engine,name,item,DEMO)
         # Registered standalone 3D master, proportionally contained without crop.
         # Historic V6.15 information panel and QR dimensions remain unchanged.
-        sticker=compact.compose(artwork,label_base,filled)
+        # DINO-20 approved 3D folder art is portrait (1199x1312).
+        # Keep EVERY foreground pixel at original aspect ratio, center it
+        # over a gently blurred backdrop made only from that same artwork;
+        # no replacement imagery, no cover crop of the actual dinosaur.
+        full=ImageOps.fit(artwork,(1122,842),Image.Resampling.LANCZOS)
+        backdrop=full.filter(ImageFilter.GaussianBlur(radius=38)).convert("RGBA")
+        foreground=ImageOps.contain(artwork,(1122,842),Image.Resampling.LANCZOS)
+        backdrop.alpha_composite(foreground,((1122-foreground.width)//2,0))
+        sticker=Image.new("RGBA",(1122,1282),(255,255,255,0))
+        sticker.alpha_composite(backdrop,(0,33))
+        scene=np.asarray(sticker).copy()
+        historic_mask=np.asarray(label_base.getchannel("A"))[:875]
+        scene[:875,:,3]=np.minimum(scene[:875,:,3],historic_mask)
+        sticker=Image.fromarray(scene,"RGBA")
+        sticker.alpha_composite(filled.crop((0,995,1122,1402)),(0,875))
         pixels=np.asarray(sticker).copy()
         binary=np.uint8(pixels[:,:,3]>50)
         n,labels,stats,_=cv2.connectedComponentsWithStats(binary,8)
@@ -105,6 +119,8 @@ def main():
         "illustration_catalog_identity_independently_approved":False,
         "catalog_and_historic_artwork_visual_match_pending":True,
         "full_original_art_contained_before_v615_alpha_mask":True,
+        "portrait_source_centered_with_same_image_blurred_fill":True,
+        "source_animal_not_cropped":True,
         "historical_exact_composition_match_certified":False,
         "physical_width_mm":97,
         "sample_QR_only":True,
