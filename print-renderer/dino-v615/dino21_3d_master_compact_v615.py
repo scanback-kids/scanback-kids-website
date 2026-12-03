@@ -38,7 +38,8 @@ def styled_compact(art, template, filled):
     # Natural-aspect fit: keep every pixel in the registered 16:9 artwork.
     # The scenic image sits below an unillustrated sky-colored headroom,
     # so the organic die-cut roof cannot clip the dinosaur horns.
-    scene_h=round(art.height*W/art.width)
+    # Restrict stretch to 25% (not the former 38%); retain all image edges.
+    scene_h=round(art.height*W/art.width*1.25)
     scaled=art.convert("RGBA").resize((W,scene_h),Image.Resampling.LANCZOS)
     scene_y=875-scene_h
     # Build headroom from the actual TOP EDGE colors of the source art,
@@ -131,14 +132,15 @@ def main():
       "historical_original_composite_path":None,
       "historical_original_exact_match_certified":False,
       "reference_lower_label":"DINO-11 authenticated V6.15 illustrated lower panel",
-      "full_source_proportionally_contained_without_crop":True,
-      "source_image_no_crop_but_vertically_rescaled":False,
-      "original_aspect_ratio_preserved":True,
+      "full_source_proportionally_contained_without_crop":False,
+      "source_image_no_crop_but_vertically_rescaled":True,
+      "original_aspect_ratio_preserved":False,
       "sky_extension_is_reflected_artwork":False,
       "duplicated_artwork_fragment_removed":True,
       "heading_opaque_white_backing":True,
       "sky_headroom_without_reflection_or_dinosaur_duplication":True,
       "sky_headroom_edge_color_continuation":True,
+      "vertical_scale_limit":1.25,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
