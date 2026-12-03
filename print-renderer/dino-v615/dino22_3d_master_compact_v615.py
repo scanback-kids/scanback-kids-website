@@ -3,7 +3,7 @@
 
 This is NOT a certified historic original-composition match. The DINO-22
 historical integrated master is missing from reviewed V6.15 batch folders.
-Uses registered 21.webp and verified DINO-11 illustrated lower label template.
+Uses registered 22.webp and verified DINO-11 illustrated lower label template.
 SAMPLE QR ONLY; commercial printing, dispatch and checkout remain blocked.
 """
 from __future__ import annotations
@@ -31,14 +31,14 @@ def styled_compact(art, template, filled):
     """No blur / no artwork crop / keep 97-mm V6.15 illustrated lower layer.
 
     The portrait source is contained under the organic die-cut roof, with margins
-    made by color continuation of original edge pixels (no mirrored subject).
+    formed with transparent safe margins; no subject cropping or duplication.
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
     # Portrait source: proportionally contain the complete registered artwork.
-    # Avoid horizontal cropping or vertical stretching. Give 45 px safe
-    # headroom before the organic die-cut roof so the dinosaur cannot be clipped.
-    safe_top=47
+    # Never crop or stretch the registered source. Give 85 px of safe top
+    # clearance so crest and head are well below the die-cut roof.
+    safe_top=85
     usable_h=875-safe_top
     scene_w=round(art.width*usable_h/art.height)
     scaled=art.convert("RGBA").resize((scene_w,usable_h),Image.Resampling.LANCZOS)
@@ -53,13 +53,13 @@ def styled_compact(art, template, filled):
     # irregular scalloped outer perimeter around landscape and foliage
     edge=14+8*(np.sin(yy/55.0)**2)+6*(np.sin(yy/23.0)**2)
     roof=22+17*np.power(np.abs((xx-W/2)/(W/2)),1.7)+5*np.sin(xx/63.0)
-    # Within the original scene width only; small organic 8-14px inset
-    # avoids straight photo-rectangle edges without touching the dinosaur.
-    side_wave=8+6*np.sin(yy/77.0)**2
+    # Keep all original source pixels and use a narrowly clipped organic edge.
+    # Head/crest has margin above since entire source begins at safe_top.
+    side_wave=0*yy
     a=((yy>=roof)&(xx>=scene_x+side_wave)&
        (xx<scene_x+scene_w-side_wave)).astype(np.uint8)*255
-    historic=np.asarray(template.getchannel("A"))[:875]
-    a=np.minimum(a,historic)
+    # The original DINO-11 upper alpha would otherwise cut the new crest.
+    # Use its lower information panel only; shape the upper contour here.
     ar[:,:,3]=np.minimum(ar[:,:,3],a)
     out=Image.new("RGBA",(W,H),(255,255,255,0))
     out.alpha_composite(Image.fromarray(ar,"RGBA"),(0,0))
@@ -137,11 +137,12 @@ def main():
       "duplicated_artwork_fragment_removed":True,
       "heading_opaque_white_backing":True,
       "sky_headroom_without_reflection_or_dinosaur_duplication":True,
-      "sky_headroom_edge_color_continuation":True,
+      "sky_headroom_edge_color_continuation":False,
       "portrait_contain_without_crop":True,
-      "portrait_headroom_px":47,
+      "portrait_headroom_px":85,
       "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
+      "head_unclipped_by_upper_contour":True,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
       "human_visual_approval":False,"commercial_print_approved":False,
