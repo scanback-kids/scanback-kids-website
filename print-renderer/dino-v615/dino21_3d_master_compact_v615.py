@@ -35,11 +35,19 @@ def styled_compact(art, template, filled):
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
-    # Fit the wide scenic art to full compact upper height WITHOUT cropping.
-    # Slight vertical rescaling is necessary for this 16:9 source; document it.
-    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
+    # Preserve the SHA-locked 16:9 illustration's native proportions.
+    # Extend only its upper sky with an exact (unblurred) reflected strip;
+    # all original scene pixels remain visible without side crop or stretching.
+    source_w,source_h=art.size
+    scene_h=round(source_h*W/source_w)
+    scaled=art.convert("RGBA").resize((W,scene_h),Image.Resampling.LANCZOS)
+    sky_h=875-scene_h
+    if sky_h<0 or sky_h>scene_h:
+        raise RuntimeError("DINO21_SKY_EXTENSION_OUT_OF_RANGE")
     top=Image.new("RGBA",(W,875),(255,255,255,0))
-    top.alpha_composite(scaled,(0,0))
+    sky=ImageOps.flip(scaled.crop((0,0,W,sky_h)))
+    top.alpha_composite(sky,(0,0))
+    top.alpha_composite(scaled,(0,sky_h))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
     # irregular scalloped outer perimeter around landscape and foliage
@@ -104,9 +112,10 @@ def main():
       "historical_original_composite_path":None,
       "historical_original_exact_match_certified":False,
       "reference_lower_label":"DINO-11 authenticated V6.15 illustrated lower panel",
-      "full_source_proportionally_contained_without_crop":False,
-      "source_image_no_crop_but_vertically_rescaled":True,
-      "original_aspect_ratio_preserved":False,
+      "full_source_proportionally_contained_without_crop":True,
+      "source_image_no_crop_but_vertically_rescaled":False,
+      "original_aspect_ratio_preserved":True,
+      "sky_extension_is_reflected_artwork":True,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
