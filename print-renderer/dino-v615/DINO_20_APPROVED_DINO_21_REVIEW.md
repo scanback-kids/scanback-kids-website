@@ -31,3 +31,13 @@ Never enable production checkout, real customer QR allocation, manufacturing, or
 - Visual inspection: registered artwork depicts orange Triceratops-like horned baby dinosaur with eggs, waterfall and volcano. Full figure visible. Nameplate, School Bag item panel, star badge, white QR scanning region and footer visible.
 - **Remaining visual limitation**: art-to-nameplate seam is still evident and the integrated visual differs from user-approved DINO-20 reference concept; DINO-21 remains a *digital proof*, not yet approved for visual composition. The wide scenic original was vertically stretched to close the gap, which merits explicit user review.
 - **DINO-21: NOT VISUALLY APPROVED / NOT HISTORICALLY EXACT-CERTIFIED / NO COMMERCIAL PRINT / NO DISPATCH.**
+
+## DINO-21 correction retry — 2026-12-03
+
+- Commit: `39dfbb8ae39a188dc04ff66c9cf5e7991fa87128` on review branch only.
+- [QA run 47039684457](https://github.com/scanback-kids/scanback-kids-website/actions/runs/47039684457): SUCCESS; artifact `DINO21_3D_MASTER_V615_QA_ONLY`.
+- Visual inspection of the newly downloaded `DINO_21_MIRA_QA.png`: previously mirrored duplicate dinosaur/horn in upper sky **removed**. Header `This item belongs to` now displays clearly over an opaque white capsule and does not overlap the foliage. Character, blue nameplate, yellow item label, white QR region and footer visible.
+- QA report: all four name/item cases passed; SAMPLE QR decodes from sticker and A4 PDF; cutline one connected component with 182 vertices and nominal 1.5 mm review offset.
+- **Caveat:** full scenic source was vertically adapted to 1122x875; original 1672x941 aspect ratio is not preserved. Top of 3D illustration meets organic trim closely. Historical composite still missing, exact identity/layout certification not claimed.
+- Status: **CORRECTION COMPLETED / DIGITAL QA PASSED / AWAITING USER VISUAL APPROVAL / SAMPLE QR ONLY / COMMERCIAL PRINT AND DISPATCH BLOCKED**.
+- Do not advance DINO-21 to commercial approval or treat DINO-22 as approved without separate review.
