@@ -43,28 +43,21 @@ def styled_compact(art, template, filled):
     scene_w=round(art.width*usable_h/art.height)
     scaled=art.convert("RGBA").resize((scene_w,usable_h),Image.Resampling.LANCZOS)
     scene_x=(W-scene_w)//2
-    # Add genuine edge-color continuation, never mirror/clone dinosaur features.
-    # Smooth only sampled background edge columns, not the foreground artwork.
-    left_rgb=np.asarray(scaled.convert("RGB"))[:,0,:]
-    right_rgb=np.asarray(scaled.convert("RGB"))[:,-1,:]
-    top_rgb=np.asarray(scaled.convert("RGB"))[0,:,:]
-    top_color=tuple(np.median(top_rgb,axis=0).astype(np.uint8).tolist())
-    background=np.empty((875,W,3),dtype=np.uint8)
-    background[:]=top_color
-    for y in range(safe_top,875):
-        sy=y-safe_top
-        l=left_rgb[sy];r=right_rgb[sy]
-        # Use per-row sampled boundary colors to minimize the visible join.
-        if scene_x: background[y,:scene_x,:]=l
-        if scene_x+scene_w<W:background[y,scene_x+scene_w:,:]=r
-    top=Image.fromarray(background,"RGB").convert("RGBA")
+    # Transparent side wings: portrait artwork remains proportionate.
+    # Side-fill with repeated per-row colors produced unacceptable stripes.
+    # A narrower organic upper die-cut is preferable to duplicated scenery.
+    top=Image.new("RGBA",(W,875),(255,255,255,0))
     top.alpha_composite(scaled,(scene_x,safe_top))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
     # irregular scalloped outer perimeter around landscape and foliage
     edge=14+8*(np.sin(yy/55.0)**2)+6*(np.sin(yy/23.0)**2)
     roof=22+17*np.power(np.abs((xx-W/2)/(W/2)),1.7)+5*np.sin(xx/63.0)
-    a=((yy>=roof)&(xx>=edge)&(xx<(W-edge))).astype(np.uint8)*255
+    # Within the original scene width only; small organic 8-14px inset
+    # avoids straight photo-rectangle edges without touching the dinosaur.
+    side_wave=8+6*np.sin(yy/77.0)**2
+    a=((yy>=roof)&(xx>=scene_x+side_wave)&
+       (xx<scene_x+scene_w-side_wave)).astype(np.uint8)*255
     historic=np.asarray(template.getchannel("A"))[:875]
     a=np.minimum(a,historic)
     ar[:,:,3]=np.minimum(ar[:,:,3],a)
@@ -147,6 +140,7 @@ def main():
       "sky_headroom_edge_color_continuation":True,
       "portrait_contain_without_crop":True,
       "portrait_headroom_px":47,
+      "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
