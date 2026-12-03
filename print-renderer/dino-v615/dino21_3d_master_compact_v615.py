@@ -11,7 +11,7 @@ import sys,json,hashlib
 from pathlib import Path
 import numpy as np
 import cv2
-from PIL import Image,ImageOps
+from PIL import Image,ImageDraw,ImageFont
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(HERE))
@@ -35,19 +35,13 @@ def styled_compact(art, template, filled):
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
-    # Preserve the SHA-locked 16:9 illustration's native proportions.
-    # Extend only its upper sky with an exact (unblurred) reflected strip;
-    # all original scene pixels remain visible without side crop or stretching.
-    source_w,source_h=art.size
-    scene_h=round(source_h*W/source_w)
-    scaled=art.convert("RGBA").resize((W,scene_h),Image.Resampling.LANCZOS)
-    sky_h=875-scene_h
-    if sky_h<0 or sky_h>scene_h:
-        raise RuntimeError("DINO21_SKY_EXTENSION_OUT_OF_RANGE")
+    # A single, continuous full-scene artwork layer eliminates the doubled
+    # horn/head caused by vertical reflection. No source pixels are mirrored.
+    # This review fit is vertically adapted to the locked compact composition;
+    # exact historical source-proportion certification is NOT claimed.
+    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
     top=Image.new("RGBA",(W,875),(255,255,255,0))
-    sky=ImageOps.flip(scaled.crop((0,0,W,sky_h)))
-    top.alpha_composite(sky,(0,0))
-    top.alpha_composite(scaled,(0,sky_h))
+    top.alpha_composite(scaled,(0,0))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
     # irregular scalloped outer perimeter around landscape and foliage
@@ -60,6 +54,20 @@ def styled_compact(art, template, filled):
     out=Image.new("RGBA",(W,H),(255,255,255,0))
     out.alpha_composite(Image.fromarray(ar,"RGBA"),(0,0))
     out.alpha_composite(filled.crop((0,995,W,1402)),(0,875))
+    # The authenticated 11-style lower panel contains foliage immediately
+    # behind its heading. Give the heading its own opaque white pill so jungle
+    # artwork cannot cross, obscure or touch the lettering. Repaint only this
+    # static heading: name, item, QR, badge, footer remain original dynamic layers.
+    draw=ImageDraw.Draw(out)
+    draw.rounded_rectangle((350,865,773,915),radius=19,
+                           fill=(255,255,255,255))
+    heading="This item belongs to"
+    font=ImageFont.truetype("DejaVuSans-Bold.ttf",32)
+    bounds=draw.textbbox((0,0),heading,font=font)
+    tw=bounds[2]-bounds[0]
+    draw.text(((W-tw)//2,874),heading,font=font,
+              fill=(19,53,110,255))
+
     px=np.asarray(out).copy()
     n,labels,stats,_=cv2.connectedComponentsWithStats(np.uint8(px[:,:,3]>50),8)
     for k in range(1,n):
@@ -112,10 +120,12 @@ def main():
       "historical_original_composite_path":None,
       "historical_original_exact_match_certified":False,
       "reference_lower_label":"DINO-11 authenticated V6.15 illustrated lower panel",
-      "full_source_proportionally_contained_without_crop":True,
-      "source_image_no_crop_but_vertically_rescaled":False,
-      "original_aspect_ratio_preserved":True,
-      "sky_extension_is_reflected_artwork":True,
+      "full_source_proportionally_contained_without_crop":False,
+      "source_image_no_crop_but_vertically_rescaled":True,
+      "original_aspect_ratio_preserved":False,
+      "sky_extension_is_reflected_artwork":False,
+      "duplicated_artwork_fragment_removed":True,
+      "heading_opaque_white_backing":True,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
