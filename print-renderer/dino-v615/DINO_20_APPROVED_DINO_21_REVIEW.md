@@ -50,3 +50,11 @@ Never enable production checkout, real customer QR allocation, manufacturing, or
 - The rendered MIRA image was visually inspected: triceratops head and both large horns visible within the upper irregular contour, clearer seamless upper blue sky, restored illustrated nameplate/item/QR/footer. Horns approach the organic die-cut edge and require final human approval.
 - Automated proof QA passed; SAMPLE QR ONLY and provisional 1.5mm cutter outline.
 - Status: **NEW BALANCED VISUAL CANDIDATE / USER APPROVAL PENDING / HISTORICAL EXACT MATCH NOT CERTIFIED / PRINT & DISPATCH BLOCKED**. DINO-22 may be prepared but is not approved.
+
+## DINO-21 user visual approval — 2026-12-03
+
+**EXPLICIT USER APPROVAL RECEIVED:** "I approve the latest balanced DINO-21 V6.15 visual composition." Approval applies **only** to the balanced 25%-height-adapted candidate rendered at commit `2796747b6d30fc5ff398652ed1087548f9392640`, GitHub Actions run `47040863433`, QA artifact `DINO21_3D_MASTER_V615_QA_ONLY`. No further visual substitutions or alterations are approved.
+
+Status: **USER VISUAL APPROVED (DINO-21) / QA PASSED / HISTORICAL EXACT-MATCH NOT CERTIFIED / COMMERCIAL PRINT BLOCKED / REAL QR ALLOCATION BLOCKED / PAID CHECKOUT BLOCKED / DISPATCH BLOCKED**.
+
+User explicitly authorizes beginning **DINO-22** with registered approved-folder 3D artwork and locked V6.15 composition, subject to separate identity validation, visual proof and approval.
