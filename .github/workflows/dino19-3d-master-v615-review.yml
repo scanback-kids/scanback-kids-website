@@ -1,0 +1,32 @@
+name: DINO-19 approved 3D master visual source comparison QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/v615-96-production-integration]
+    paths:
+      - print-renderer/dino-v615/dino19_3d_master_compact_v615.py
+      - .github/workflows/dino19-3d-master-v615-review.yml
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - name: Render SHA-locked 3D master artwork with V6.15 information panels
+        run: python print-renderer/dino-v615/dino19_3d_master_compact_v615.py
+      - name: Export sample QR proof only - NOT FOR DISPATCH
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_19_REGISTERED_3D_MASTER_V615_QA_ONLY
+          path: print-renderer/dino-v615/dino19-3d-master-v615-review/
+          if-no-files-found: warn
+          retention-days: 30

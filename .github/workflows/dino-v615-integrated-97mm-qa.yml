@@ -1,0 +1,39 @@
+name: Dinosaur V6.15 01-10 97mm integrated QA (review only)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - .github/workflows/dino-v615-integrated-97mm-qa.yml
+      - print-renderer/dino-v615/build_integrated_97mm_qa.py
+
+permissions:
+  contents: read
+
+jobs:
+  render-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install QA dependencies
+        run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - name: Source-locked integrated 97mm Dinosaur artwork proof and QA
+        run: python print-renderer/dino-v615/build_integrated_97mm_qa.py
+      - name: Upload 10 designs, A4 proofs and QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_01_10_97mm_integrated_QA_NOT_APPROVED
+          path: print-renderer/dino-v615/integrated-97mm-qa-output/
+          if-no-files-found: warn
+          retention-days: 30
