@@ -56,7 +56,13 @@ def styled_compact(art, template, filled):
     # Keep all original source pixels and use a narrowly clipped organic edge.
     # Head/crest has margin above since entire source begins at safe_top.
     side_wave=0*yy
-    a=((yy>=roof)&(xx>=scene_x+side_wave)&
+    # Curve only the background sky at the top of the artwork.
+    # The dinosaur crest is substantially below this sky-only boundary;
+    # retain the complete subject, native proportions and transparent sides.
+    rel=(xx-(scene_x+scene_w/2))/(scene_w/2)
+    sky_arch=safe_top+9+22*np.minimum(1.0,rel*rel)
+    a=((yy>=np.maximum(roof,sky_arch))&
+       (xx>=scene_x+side_wave)&
        (xx<scene_x+scene_w-side_wave)).astype(np.uint8)*255
     # The original DINO-11 upper alpha would otherwise cut the new crest.
     # Use its lower information panel only; shape the upper contour here.
@@ -143,6 +149,7 @@ def main():
       "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
       "head_unclipped_by_upper_contour":True,
+      "organic_sky_arch_no_character_crop":True,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
       "human_visual_approval":False,"commercial_print_approved":False,
