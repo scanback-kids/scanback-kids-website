@@ -17,3 +17,11 @@ On 2026-12-03, user explicitly approved the *latest balanced DINO-21 V6.15 visua
 - **DINO-22: DIGITAL QA PASSED / USER VISUAL APPROVAL PENDING / HISTORICAL EXACT-MATCH NOT CERTIFIED / SAMPLE QR ONLY / NO COMMERCIAL PRINT / NO PAID CHECKOUT / NO DISPATCH**.
 
 All customer QR allocation and checkout remain blocked; no production main branch changes.
+
+## DINO-22 — USER VISUAL APPROVAL, 2026-12-03
+
+User explicitly approved the revised image with the entire dinosaur head and crest visible and requested code update and progression to DINO-23. The approved in-conversation corrected illustration is **a rendered concept only**; its pixels have NOT been established as an exact replacement for the SHA-registered 22.webp binary. Do NOT claim the original master or updated renderer pixel-exactly reproduces that generated image.
+
+Review-branch renderer commit `f1d62cd118831eeb01dcc96a7917a30cb4fd4d1e` increases top-clearance to 85px and prevents the historic DINO-11 upper-alpha mask clipping the head. Renderer QA and human same-image comparison remain pending until the updated workflow artifact is inspected.
+
+**DINO-22 status:** USER VISUAL CONCEPT APPROVED / UPDATED IMPLEMENTATION REQUIRES EXACT VISUAL COMPARISON / PRINT MASTER NOT CERTIFIED / SAMPLE QR ONLY / NOT FOR DISPATCH. This approval does not authorize real QR allocation, checkout, commercial printing, or dispatch. User authorizes development of DINO-23 separately.
