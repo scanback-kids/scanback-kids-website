@@ -41,10 +41,17 @@ def styled_compact(art, template, filled):
     scene_h=round(art.height*W/art.width)
     scaled=art.convert("RGBA").resize((W,scene_h),Image.Resampling.LANCZOS)
     scene_y=875-scene_h
-    # Sky-only backdrop; no reflection, repetition, duplicate horn or blur.
-    # Color is sampled from the clear sky region of the authenticated artwork.
-    sky_color=scaled.getpixel((round(W*0.65),round(scene_h*0.08)))[:3]
-    top=Image.new("RGBA",(W,875),(*sky_color,255))
+    # Build headroom from the actual TOP EDGE colors of the source art,
+    # rather than an unrelated flat-blue rectangle. Smooth ONLY the new
+    # synthesized sky extension, never dinosaur pixels or the original art.
+    sky_color=np.array(scaled.getpixel((round(W*0.65),round(scene_h*0.08)))[:3],dtype=np.float32)
+    edge_rgb=np.asarray(scaled.convert("RGB"),dtype=np.uint8)[0:1,:,:]
+    edge_soft=cv2.GaussianBlur(edge_rgb,(81,1),0).astype(np.float32)[0]
+    yweights=np.linspace(0,1,scene_y,dtype=np.float32)[:,None,None]
+    extension=(sky_color[None,None,:]*(1-yweights)+edge_soft[None,:,:]*yweights)
+    extension=np.broadcast_to(extension,(scene_y,W,3)).clip(0,255).astype(np.uint8)
+    top=Image.new("RGBA",(W,875),(255,255,255,0))
+    top.alpha_composite(Image.fromarray(extension,"RGB").convert("RGBA"),(0,0))
     top.alpha_composite(scaled,(0,scene_y))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
@@ -131,6 +138,7 @@ def main():
       "duplicated_artwork_fragment_removed":True,
       "heading_opaque_white_backing":True,
       "sky_headroom_without_reflection_or_dinosaur_duplication":True,
+      "sky_headroom_edge_color_continuation":True,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
