@@ -41,3 +41,12 @@ Never enable production checkout, real customer QR allocation, manufacturing, or
 - **Caveat:** full scenic source was vertically adapted to 1122x875; original 1672x941 aspect ratio is not preserved. Top of 3D illustration meets organic trim closely. Historical composite still missing, exact identity/layout certification not claimed.
 - Status: **CORRECTION COMPLETED / DIGITAL QA PASSED / AWAITING USER VISUAL APPROVAL / SAMPLE QR ONLY / COMMERCIAL PRINT AND DISPATCH BLOCKED**.
 - Do not advance DINO-21 to commercial approval or treat DINO-22 as approved without separate review.
+
+## DINO-21 user-requested reduced stretch and uncropped top — 2026-12-03
+
+- User rejected previous tall/stretch appearance and requested keeping the dinosaur head fully visible before DINO-22.
+- Current candidate renderer: commit `2796747b6d30fc5ff398652ed1087548f9392640`; [workflow run 47040863433](https://github.com/scanback-kids/scanback-kids-website/actions/runs/47040863433) completed successfully.
+- This candidate uses a **1.25x vertical adaptation relative to proportional fit**, down from approximately 1.38x; it draws the complete scene with the original top row visible and a small source-edge-colored headroom, no mirrored horn. Artwork is still vertically rescaled; **do not call it exact aspect preserved**.
+- The rendered MIRA image was visually inspected: triceratops head and both large horns visible within the upper irregular contour, clearer seamless upper blue sky, restored illustrated nameplate/item/QR/footer. Horns approach the organic die-cut edge and require final human approval.
+- Automated proof QA passed; SAMPLE QR ONLY and provisional 1.5mm cutter outline.
+- Status: **NEW BALANCED VISUAL CANDIDATE / USER APPROVAL PENDING / HISTORICAL EXACT MATCH NOT CERTIFIED / PRINT & DISPATCH BLOCKED**. DINO-22 may be prepared but is not approved.
