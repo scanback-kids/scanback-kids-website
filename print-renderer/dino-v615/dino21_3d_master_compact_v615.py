@@ -35,13 +35,17 @@ def styled_compact(art, template, filled):
     This is a preliminary die-cut aesthetic, not a historical exact match.
     """
     W=1122; H=1282
-    # A single, continuous full-scene artwork layer eliminates the doubled
-    # horn/head caused by vertical reflection. No source pixels are mirrored.
-    # This review fit is vertically adapted to the locked compact composition;
-    # exact historical source-proportion certification is NOT claimed.
-    scaled=art.convert("RGBA").resize((W,875),Image.Resampling.LANCZOS)
-    top=Image.new("RGBA",(W,875),(255,255,255,0))
-    top.alpha_composite(scaled,(0,0))
+    # Natural-aspect fit: keep every pixel in the registered 16:9 artwork.
+    # The scenic image sits below an unillustrated sky-colored headroom,
+    # so the organic die-cut roof cannot clip the dinosaur horns.
+    scene_h=round(art.height*W/art.width)
+    scaled=art.convert("RGBA").resize((W,scene_h),Image.Resampling.LANCZOS)
+    scene_y=875-scene_h
+    # Sky-only backdrop; no reflection, repetition, duplicate horn or blur.
+    # Color is sampled from the clear sky region of the authenticated artwork.
+    sky_color=scaled.getpixel((round(W*0.65),round(scene_h*0.08)))[:3]
+    top=Image.new("RGBA",(W,875),(*sky_color,255))
+    top.alpha_composite(scaled,(0,scene_y))
     ar=np.asarray(top).copy()
     yy,xx=np.ogrid[:875,:W]
     # irregular scalloped outer perimeter around landscape and foliage
@@ -120,12 +124,13 @@ def main():
       "historical_original_composite_path":None,
       "historical_original_exact_match_certified":False,
       "reference_lower_label":"DINO-11 authenticated V6.15 illustrated lower panel",
-      "full_source_proportionally_contained_without_crop":False,
-      "source_image_no_crop_but_vertically_rescaled":True,
-      "original_aspect_ratio_preserved":False,
+      "full_source_proportionally_contained_without_crop":True,
+      "source_image_no_crop_but_vertically_rescaled":False,
+      "original_aspect_ratio_preserved":True,
       "sky_extension_is_reflected_artwork":False,
       "duplicated_artwork_fragment_removed":True,
       "heading_opaque_white_backing":True,
+      "sky_headroom_without_reflection_or_dinosaur_duplication":True,
       "visual_reference_match":False,
       "qr_mode":"SAMPLE QR ONLY","qr_scanned_from_a4_pdf":proof_qr,
       "name_item_cases":records,"cutline_review":outline,
