@@ -51,7 +51,11 @@ def render_scene(original,filled,meta):
     scene=scene.resize(size,Image.Resampling.LANCZOS)
     sx=(WIDTH-size[0])//2
     sy=64
+    # One dark space-themed silhouette physically bridges landscape and lower
+    # information panel; the prior gap read as two separate stickers.
     top=Image.new("RGBA",(WIDTH,HEIGHT),(0,0,0,0))
+    td=ImageDraw.Draw(top)
+    td.rounded_rectangle((29,760,1093,1020),radius=75,fill=(22,46,130,255))
     top.alpha_composite(scene,(sx,sy))
     raw=np.asarray(top).copy()
     yy,xx=np.ogrid[:HEIGHT,:WIDTH]
@@ -68,6 +72,14 @@ def render_scene(original,filled,meta):
     t=np.clip((ly-phase)/20,0,1)
     lower[:,:,3]=(lower[:,:,3]*(t*t*(3-2*t))).astype(np.uint8)
     out.alpha_composite(Image.fromarray(lower,"RGBA"),(0,JOIN))
+    # Draw the heading LAST: never permit the bridging scenery or partially
+    # transparent feather to cut through any lettering.
+    hd=ImageDraw.Draw(out)
+    hd.rounded_rectangle((338,847,784,923),radius=28,fill=(255,255,255,255))
+    title="This item belongs to"
+    hfont=ImageFont.truetype(FONT,32)
+    hb=hd.textbbox((0,0),title,font=hfont)
+    hd.text(((WIDTH-(hb[2]-hb[0]))//2,865),title,font=hfont,fill=(19,53,110,255))
     # Build a white exterior keyline around one closed silhouette.
     ar=np.array(out)
     alpha=(ar[:,:,3]>32).astype(np.uint8)*255
