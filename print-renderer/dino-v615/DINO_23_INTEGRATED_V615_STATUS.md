@@ -11,3 +11,9 @@
 - **Visual caveat:** the generated user-approved integrated concept image is **not pixel-identical** to the programmatically rendered proof. A somewhat visible horizontal scene-to-label transition remains. Registered source is a standalone original, not a clean layered composite; no design-specific approved historical composite is available.
 - Therefore **DINO-23 implementation QA passed, but exact approved visual appearance and commercial print master certification remain pending**. Do not mark as exact-match or printer-approved.
 - **SAMPLE QR ONLY / no real customer QR issuance / no paid checkout / no commercial printing / no dispatch / production main unchanged**.
+
+## DINO-23 — explicit user visual approval (2026-12-06)
+
+User approved **the actual DINO-23 compact V6.15 proof** presented from GitHub Actions run [47619540000](https://github.com/scanback-kids/scanback-kids-website/actions/runs/47619540000), head renderer commit `8f2a109e9e7948c31be9264e74f411e6287a66ec`. This approval applies to the revised shallow organic-feathered integrated composition visible in `DINO_23_MIRA_QA.png`, not the earlier unfeathered output or a newly generated image. The user explicitly authorized moving to DINO-24 using the registered 3D design source and the same layout.
+
+**DINO-23 status:** USER VISUAL COMPOSITION APPROVED / AUTOMATED QA PASSED / HISTORICAL ORIGINAL-COMPOSITE EXACT-MATCH NOT CERTIFIED / PRINT MASTER NOT CERTIFIED. The approved proof has **SAMPLE QR ONLY**; real customer QR issuance, paid checkout, commercial printing, dispatch and production main deployment all remain **BLOCKED**. Do not change the approved DINO-23 renderer without a new visual review.
