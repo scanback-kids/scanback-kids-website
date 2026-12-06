@@ -50,7 +50,10 @@ def styled_compact(art, template, filled):
     # Curved top shape clips background sky only, not head/crest.
     top_curve=safe_top+6+58*np.minimum(1.0,np.abs(rel)**2.1)
     # Organic left/right taper; no source crop near subject center.
-    side_taper=8+5*np.sin(yy/61.0)**2
+    # Upper contour follows a varied leaf-like silhouette instead of
+    # rectangular photo edges, with gradual outward flare near nameplate.
+    side_taper=12+18*np.sin(yy/63.0)**2+12*np.sin(yy/23.0)**2
+    side_taper=np.maximum(4,side_taper-23*np.maximum(0,yy-690)/185)
     mask=((yy>=top_curve)&
           (xx>=scene_x+side_taper)&
           (xx<scene_x+scene_w-side_taper)&
@@ -59,28 +62,30 @@ def styled_compact(art, template, filled):
     rgba[:,:,3]=np.minimum(rgba[:,:,3],mask)
     upper=Image.fromarray(rgba,"RGBA")
 
-    # Seam integration uses foliage and ground pixels from the same
-    # registered source, not vector blobs or synthetic repetitive borders.
-    # Transparent feathering affects patch alpha ONLY, not QR or name text.
+    # Seam bridge: extract ONLY authentic leafy greens from the actual 3D
+    # source using alpha color segmentation, avoiding fossil/ground repetition.
     bridge=Image.new("RGBA",(W,H),(0,0,0,0))
+    art_rgb=np.asarray(scaled.convert("RGB"))
+    art_hsv=cv2.cvtColor(art_rgb,cv2.COLOR_RGB2HSV)
+    leafmask=np.uint8((art_hsv[:,:,0]>30)&(art_hsv[:,:,0]<96)&
+                      (art_hsv[:,:,1]>65)&(art_hsv[:,:,2]>35))*255
+    # Natural foliage source at the outer left and outer right scene margins.
     for side in ("left","right"):
-        # Select original foliage/ground at each bottom corner.
-        pw=min(220,scaled.width//3)
-        ph=min(190,scaled.height//3)
-        sx=0 if side=="left" else scaled.width-pw
-        sy=max(0,scaled.height-ph)
-        patch=scaled.crop((sx,sy,sx+pw,sy+ph))
-        patch=patch.resize((290,170),Image.Resampling.LANCZOS)
-        alpha=np.zeros((170,290),dtype=np.uint8)
-        gy,gx=np.ogrid[:170,:290]
-        # Organic, soft-edged lobe bridges into the footer foliage.
-        x0=180 if side=="left" else 110
-        ellipse=((gx-x0)/155.0)**2+((gy-95)/102.0)**2
-        alpha[ellipse<1]=255
-        alpha=cv2.GaussianBlur(alpha,(31,31),0)
-        patch.putalpha(Image.fromarray(alpha,"L"))
-        bx=scene_x-108 if side=="left" else scene_x+scene_w-182
-        bridge.alpha_composite(patch,(bx,757))
+        pw=min(160,scene_w//4)
+        sy=int(usable_h*0.41)
+        ph=int(usable_h*0.44)
+        sx=0 if side=="left" else scene_w-pw
+        src=scaled.crop((sx,sy,sx+pw,sy+ph))
+        greens=leafmask[sy:sy+ph,sx:sx+pw].copy()
+        greens=cv2.morphologyEx(greens,cv2.MORPH_CLOSE,
+                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+        greens=cv2.GaussianBlur(greens,(11,11),0)
+        src.putalpha(Image.fromarray(greens,"L"))
+        # Position greenery behind the existing illustrated V6.15 leaves,
+        # naturally widening scene silhouette toward the lower nameplate.
+        bx=scene_x-125 if side=="left" else scene_x+scene_w-35
+        by=JOIN-ph+20
+        bridge.alpha_composite(src,(bx,by))
     out=Image.new("RGBA",(W,H),(0,0,0,0))
     out.alpha_composite(upper)
     out.alpha_composite(bridge)
@@ -177,6 +182,8 @@ def main():
       "visual_reference_match":False,
       "integrated_single_outer_keyline":True,
       "source_derived_foliage_bridge":True,
+      "green_only_source_foliage_bridge":True,
+      "organic_nonrectangular_side_contour":True,
       "editable_name_item_qr_from_v615_engine":True,
       "concept_pixel_exact_match":False,
       "head_unclipped_by_upper_contour":True,
