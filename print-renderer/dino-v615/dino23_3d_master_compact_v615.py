@@ -59,23 +59,28 @@ def styled_compact(art, template, filled):
     rgba[:,:,3]=np.minimum(rgba[:,:,3],mask)
     upper=Image.fromarray(rgba,"RGBA")
 
-    # Connect the scenery to the nameplate with landscape-colored foliage
-    # visible at the left/right of the heading. These are editable vector-
-    # style ornaments, not copies of the customer's printed QR or name.
+    # Seam integration uses foliage and ground pixels from the same
+    # registered source, not vector blobs or synthetic repetitive borders.
+    # Transparent feathering affects patch alpha ONLY, not QR or name text.
     bridge=Image.new("RGBA",(W,H),(0,0,0,0))
-    foliage=ImageDraw.Draw(bridge)
-    greens=((29,144,64,255),(46,170,64,255),(16,111,58,255))
-    for side in (-1,1):
-        for i in range(5):
-            cx=int(W/2+side*(236+i*43))
-            cy=842+i*15
-            rx=52-i*4
-            foliage.ellipse((cx-rx,cy-23,cx+rx,cy+35),
-                            fill=greens[i%3])
-            # Small gold leaf veins stay outside name and QR safe panels.
-            if side==-1 or cx<880:
-                foliage.line((cx-side*26,cy+8,cx+side*27,cy-5),
-                             fill=(125,188,69,255),width=3)
+    for side in ("left","right"):
+        # Select original foliage/ground at each bottom corner.
+        pw=min(220,scaled.width//3)
+        ph=min(190,scaled.height//3)
+        sx=0 if side=="left" else scaled.width-pw
+        sy=max(0,scaled.height-ph)
+        patch=scaled.crop((sx,sy,sx+pw,sy+ph))
+        patch=patch.resize((290,170),Image.Resampling.LANCZOS)
+        alpha=np.zeros((170,290),dtype=np.uint8)
+        gy,gx=np.ogrid[:170,:290]
+        # Organic, soft-edged lobe bridges into the footer foliage.
+        x0=180 if side=="left" else 110
+        ellipse=((gx-x0)/155.0)**2+((gy-95)/102.0)**2
+        alpha[ellipse<1]=255
+        alpha=cv2.GaussianBlur(alpha,(31,31),0)
+        patch.putalpha(Image.fromarray(alpha,"L"))
+        bx=scene_x-108 if side=="left" else scene_x+scene_w-182
+        bridge.alpha_composite(patch,(bx,757))
     out=Image.new("RGBA",(W,H),(0,0,0,0))
     out.alpha_composite(upper)
     out.alpha_composite(bridge)
@@ -171,6 +176,7 @@ def main():
       "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
       "integrated_single_outer_keyline":True,
+      "source_derived_foliage_bridge":True,
       "editable_name_item_qr_from_v615_engine":True,
       "concept_pixel_exact_match":False,
       "head_unclipped_by_upper_contour":True,
