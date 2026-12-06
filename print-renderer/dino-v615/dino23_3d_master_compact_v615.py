@@ -62,33 +62,11 @@ def styled_compact(art, template, filled):
     rgba[:,:,3]=np.minimum(rgba[:,:,3],mask)
     upper=Image.fromarray(rgba,"RGBA")
 
-    # Seam bridge: extract ONLY authentic leafy greens from the actual 3D
-    # source using alpha color segmentation, avoiding fossil/ground repetition.
-    bridge=Image.new("RGBA",(W,H),(0,0,0,0))
-    art_rgb=np.asarray(scaled.convert("RGB"))
-    art_hsv=cv2.cvtColor(art_rgb,cv2.COLOR_RGB2HSV)
-    leafmask=np.uint8((art_hsv[:,:,0]>30)&(art_hsv[:,:,0]<96)&
-                      (art_hsv[:,:,1]>65)&(art_hsv[:,:,2]>35))*255
-    # Natural foliage source at the outer left and outer right scene margins.
-    for side in ("left","right"):
-        pw=min(160,scene_w//4)
-        sy=int(usable_h*0.41)
-        ph=int(usable_h*0.44)
-        sx=0 if side=="left" else scene_w-pw
-        src=scaled.crop((sx,sy,sx+pw,sy+ph))
-        greens=leafmask[sy:sy+ph,sx:sx+pw].copy()
-        greens=cv2.morphologyEx(greens,cv2.MORPH_CLOSE,
-                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
-        greens=cv2.GaussianBlur(greens,(11,11),0)
-        src.putalpha(Image.fromarray(greens,"L"))
-        # Position greenery behind the existing illustrated V6.15 leaves,
-        # naturally widening scene silhouette toward the lower nameplate.
-        bx=scene_x-125 if side=="left" else scene_x+scene_w-35
-        by=JOIN-ph+20
-        bridge.alpha_composite(src,(bx,by))
+    # The approved V6.15 lower leaf cluster already connects visually to
+    # the scene. Extra foliage patches created detached die-cut islands and
+    # are explicitly forbidden. Keep the original scenery and panel intact.
     out=Image.new("RGBA",(W,H),(0,0,0,0))
     out.alpha_composite(upper)
-    out.alpha_composite(bridge)
     # The lower V6.15 layer always wins: dynamic text and real QR geometry
     # are protected from decorations. Its original 995:1402 template region
     # is aligned to y=875 as in the 97-mm locked proof.
@@ -102,25 +80,31 @@ def styled_compact(art, template, filled):
     draw.text(((W-tw)//2,874),heading,font=font,
               fill=(19,53,110,255))
 
-    # ONE shared outer die-cut keyline: unite upper scenery, bridge and lower
-    # utility cluster first, then stroke their exterior as one shape.
+    # Build one exterior contour around the actual connected scene and
+    # utility panel. No floating foliage islands. Keep the QR quiet zone.
     base=np.asarray(out).copy()
     alpha=np.uint8(base[:,:,3]>50)*255
-    alpha=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,
-             cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(23,23)))
-    count,labels,stats,_=cv2.connectedComponentsWithStats(alpha,8)
+    # Connect any small seam gap between source landscape and V6.15 artwork
+    # using a white underlay only. The underlying subject is never stretched.
+    merged=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,
+              cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27)))
+    count,labels,stats,_=cv2.connectedComponentsWithStats(merged,8)
+    if count<2:raise RuntimeError("DINO23_EMPTY_CUTLINE")
     primary=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
-    if count<2 or stats[primary,cv2.CC_STAT_AREA]<250000:
-        raise RuntimeError("DINO23_INTEGRATED_SILHOUETTE_INVALID")
-    # A few tiny decorative islands are attached with a gentle dilation
-    # of the silhouette; they are not separately dispatched sticker pieces.
     coherent=np.uint8(labels==primary)*255
-    outer=cv2.dilate(coherent,cv2.getStructuringElement(
+    # Explicitly eliminate isolated shapes from the preview and cutter path.
+    base[:,:,3]=np.minimum(base[:,:,3],coherent)
+    clean=Image.fromarray(base,"RGBA")
+    border=cv2.dilate(coherent,cv2.getStructuringElement(
                       cv2.MORPH_ELLIPSE,(23,23)))
-    keyline=np.zeros((H,W,4),np.uint8)
-    keyline[outer>0]=[255,255,255,255]
-    unified=Image.fromarray(keyline,"RGBA")
-    unified.alpha_composite(out)
+    foundation=np.zeros((H,W,4),np.uint8)
+    foundation[border>0]=[255,255,255,255]
+    unified=Image.fromarray(foundation,"RGBA")
+    unified.alpha_composite(clean)
+    final_alpha=np.uint8(np.asarray(unified.getchannel("A"))>50)
+    components=cv2.connectedComponents(final_alpha,8)[0]-1
+    if components!=1:raise RuntimeError(
+        f"DINO23_CUTLINE_NOT_SINGLE_COMPONENT:{components}")
     return unified
 
 def main():
@@ -162,6 +146,8 @@ def main():
             compact.pdf_proof(sticker,pdf)
             proof_qr=compact.verify_a4_qr(pdf,qr,DEMO)
             outline=compact.qa_outline(sticker,OUT)
+            if outline["connected_components"]!=1:
+                raise RuntimeError("DINO23_PROOF_CUTLINE_MULTIPLE_COMPONENTS")
     report={
       "design":"DINO-23","registered_3d_source":str(ART.relative_to(ROOT)),
       "registered_3d_source_sha256":actual,"3d_source_dimensions":[1199,1312],
@@ -181,8 +167,9 @@ def main():
       "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
       "integrated_single_outer_keyline":True,
-      "source_derived_foliage_bridge":True,
-      "green_only_source_foliage_bridge":True,
+      "source_derived_foliage_bridge":False,
+      "green_only_source_foliage_bridge":False,
+      "single_component_enforced":True,
       "organic_nonrectangular_side_contour":True,
       "editable_name_item_qr_from_v615_engine":True,
       "concept_pixel_exact_match":False,
