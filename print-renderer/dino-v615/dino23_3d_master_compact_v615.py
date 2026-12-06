@@ -67,10 +67,23 @@ def styled_compact(art, template, filled):
     # are explicitly forbidden. Keep the original scenery and panel intact.
     out=Image.new("RGBA",(W,H),(0,0,0,0))
     out.alpha_composite(upper)
-    # The lower V6.15 layer always wins: dynamic text and real QR geometry
-    # are protected from decorations. Its original 995:1402 template region
-    # is aligned to y=875 as in the 97-mm locked proof.
-    out.alpha_composite(filled.crop((0,995,W,1402)),(0,JOIN))
+    # Replace the old straight y=875 source-to-nameplate seam with an
+    # irregular *feathered* overlap. The panel is preserved pixel-for-pixel
+    # below y=916, including the editable V6.15 name, item, QR and footer.
+    # No generated foliage, duplicated dinosaur, or flattened text layer.
+    lower=np.asarray(filled.crop((0,995,W,1402))).copy()
+    ly,lx=np.indices((lower.shape[0],W),dtype=np.float32)
+    # Begin at y=875 with transparent panel pixels, then follow a shallow
+    # organic wave across the full design instead of a horizontal rectangle.
+    seam_start=4.0+5.0*(1.0+np.sin(lx/72.0))+3.0*(1.0+np.sin(lx/29.0))
+    seam_finish=seam_start+22.0
+    t=np.clip((ly-seam_start)/(seam_finish-seam_start),0.0,1.0)
+    feather=t*t*(3.0-2.0*t)
+    lower[:,:,3]=np.rint(lower[:,:,3].astype(np.float32)*feather).astype(np.uint8)
+    # Guard against lower artwork overlap ever affecting the text or QR.
+    assert np.all(lower[41:,:,3]==
+                  np.asarray(filled.crop((0,995+41,W,1402)).getchannel("A")))
+    out.alpha_composite(Image.fromarray(lower,"RGBA"),(0,JOIN))
     draw=ImageDraw.Draw(out)
     draw.rounded_rectangle((350,865,773,915),radius=19,
                            fill=(255,255,255,255))
@@ -168,6 +181,9 @@ def main():
       "visual_reference_match":False,
       "integrated_single_outer_keyline":True,
       "source_derived_foliage_bridge":False,
+      "lower_panel_seam":"shallow organic feathered alpha transition",
+      "seam_transition_start_y_px":[879,898],
+      "lower_panel_unmodified_from_y_px":916,
       "green_only_source_foliage_bridge":False,
       "single_component_enforced":True,
       "organic_nonrectangular_side_contour":True,
