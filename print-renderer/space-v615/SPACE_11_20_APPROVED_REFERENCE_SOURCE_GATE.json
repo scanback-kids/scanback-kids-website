@@ -1,0 +1,140 @@
+{
+  "batch": "SPACE-11..20",
+  "reference_style": "User-approved uploaded November 12 integrated Space-01..10 stickers",
+  "source_note": "Registered WebP art is NOT equivalent to user-approved full-sticker visual or its missing layered master. Never fall back to generic renderer.",
+  "renderer_policy": "FAIL_CLOSED_UNTIL_EXACT_REFERENCE_EXISTS",
+  "commercial_printing": false,
+  "dispatch": false,
+  "designs": [
+    {
+      "id": "SPACE-11",
+      "registered_standalone_artwork": "assets/print-masters/space/11.webp",
+      "registered_sha256": "040fcbe819c7fc455e9dec189c19bfbde0c6a4e2ed5d6cdc3a53526784ad0974",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-12",
+      "registered_standalone_artwork": "assets/print-masters/space/12.webp",
+      "registered_sha256": "8299f85d21699c7ad86d5c8ab3a6f94642714b2db8dee3155495b34fcd5c8688",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-13",
+      "registered_standalone_artwork": "assets/print-masters/space/13.webp",
+      "registered_sha256": "a5e0b5db732929c1bc918cf0edc9f59bf650515e1b57b0716ead07658d722483",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-14",
+      "registered_standalone_artwork": "assets/print-masters/space/14.webp",
+      "registered_sha256": "82ea37fce22f97363b30830c73d04946c87246b8073fca596021fa44784b783c",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-15",
+      "registered_standalone_artwork": "assets/print-masters/space/15.webp",
+      "registered_sha256": "20c87a9f84ecca6f79e0e05ec3f69e78847c9bc58c3b6eb003df056285dfb8d8",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-16",
+      "registered_standalone_artwork": "assets/print-masters/space/16.webp",
+      "registered_sha256": "a93fd542904a02414b5d7b514a0f25ea16d18f593ca2c38b78cb3648d769ca0e",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-17",
+      "registered_standalone_artwork": "assets/print-masters/space/17.webp",
+      "registered_sha256": "529516afd7323a3a546adce72a2c669ce7eb1909673913985326a064b7eb02a1",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-18",
+      "registered_standalone_artwork": "assets/print-masters/space/18.webp",
+      "registered_sha256": "7e41efd33717139b23a056b442709e3d1c20694c5dd3a6ec495da72c108d8797",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-19",
+      "registered_standalone_artwork": "assets/print-masters/space/19.webp",
+      "registered_sha256": "899cf0f6bdac172c69f4701322841301431358bf94023a2946f38bde4da67272",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-20",
+      "registered_standalone_artwork": "assets/print-masters/space/20.webp",
+      "registered_sha256": "9157a3cf999b2f36f1bf97055d560050c51f6e927df936fab7410853bb7433cc",
+      "registered_dimensions": [
+        1501,
+        1048
+      ],
+      "approved_integrated_visual_path": null,
+      "approved_integrated_visual_sha256": null,
+      "status": "WAITING_FOR_VERIFIED_APPROVED_INTEGRATED_COMPOSITE",
+      "commercial_print_approved": false
+    }
+  ]
+}
