@@ -19,3 +19,14 @@ NO approved design-specific standalone integrated PNGs for SPACE-11–20 have be
 ## Commercial safety
 
 Review branch only. SAMPLE QR ONLY. No real item QR, payment enablement, printer-approved die-cut, commercial printing or dispatch. Never merge this change to production main without explicit user approval.
+
+## Original PNG recovery and byte verification — 2026-12-06 follow-up
+
+- Reopened the exact ten Nov 12 user-uploaded original PNG binaries; each is 1254×1254.
+- Verified each original PNG byte-for-byte against the exact SHA256 recorded in `approved-space-01-10-reference-manifest.json`: **10/10 PASS**.
+- Uploaded the 10 original unchanged PNG binaries into a private ChatGPT Space staging Page with persistent file access, retaining all original SHA256 receipts.
+- Prepared a repository-ready ZIP preserving target paths `print-renderer/space-v615/approved-visual-references/SPACE-01_APPROVED_VISUAL_REFERENCE.png` through `SPACE-10_APPROVED_VISUAL_REFERENCE.png`, with manifest and verification record.
+- **GitHub binary upload NOT yet completed:** the connected GitHub writer only accepts inline UTF-8/base64 content, not local container file paths or private file references, and the container's network has no GitHub DNS access. A locally checked ZIP or private file upload does not mean the binaries are on this review branch.
+- The fail-closed GitHub reference workflow remains blocked pending actual binary presence. Keep the source hashes and gates unchanged until a real GitHub commit containing all ten original PNGs is verifiably present.
+- The transfer ZIP is a conversation artifact, not a public download URL. Do not commit a URL token or private Page locator to the repository.
+- **PRODUCTION MAIN UNCHANGED / SAMPLE QR ONLY / NO PAID CHECKOUT / NO REAL QR / NO COMMERCIAL PRINT / NO DISPATCH**.
