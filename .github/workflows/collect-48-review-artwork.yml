@@ -1,0 +1,29 @@
+name: Collect approved artwork-source archives - protected review only
+on:
+  push:
+    branches: [review/v615-96-production-integration]
+    paths:
+      - 'print-renderer/archive-tools/collect_approved_source_art.py'
+      - '.github/workflows/collect-48-review-artwork.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect-review-artwork:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify every source against pinned SHA256 and create separate ZIP files
+        run: python print-renderer/archive-tools/collect_approved_source_art.py
+      - name: Upload archive files - review only
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScanBack_48_Source_Artwork_Archives_REVIEW_ONLY
+          path: qa-output/visual-archives/
+          retention-days: 30
