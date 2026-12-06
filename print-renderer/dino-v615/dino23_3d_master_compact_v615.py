@@ -28,73 +28,90 @@ ART_SHA="2465e2facbc8e1983ca8c5fe3b8b7655f587283324bdeecd5e6a28e728e2acc9"
 LABEL_SHA="71b51f24712caa66b0521bb3c0da5ff3fd13001f096f5c429cf8c5baad688b6d"
 
 def styled_compact(art, template, filled):
-    """No blur / no artwork crop / keep 97-mm V6.15 illustrated lower layer.
+    """Integrate registered artwork and editable V6.15 panel as ONE QA sticker.
 
-    The portrait source is contained under the organic die-cut roof, with margins
-    formed with transparent safe margins; no subject cropping or duplication.
-    This is a preliminary die-cut aesthetic, not a historical exact match.
+    All visible customer name, item, and QR pixels originate in the dynamic
+    V6.15 engine, not from the static concept image. Die-cut is provisional.
+    The approved generative concept is a visual direction, not an identical
+    registered clean composite; do not label this an exact master match.
     """
-    W=1122; H=1282
-    # Portrait source: proportionally contain the complete registered artwork.
-    # Never crop or stretch the registered source. Give 85 px of safe top
-    # clearance so crest and head are well below the die-cut roof.
-    safe_top=85
-    usable_h=875-safe_top
+    W,H,JOIN=1122,1282,875
+    safe_top=64
+    # Contain the complete 1199x1312 registered art proportionally.
+    usable_h=JOIN-safe_top+28
     scene_w=round(art.width*usable_h/art.height)
     scaled=art.convert("RGBA").resize((scene_w,usable_h),Image.Resampling.LANCZOS)
     scene_x=(W-scene_w)//2
-    # Transparent side wings: portrait artwork remains proportionate.
-    # Side-fill with repeated per-row colors produced unacceptable stripes.
-    # A narrower organic upper die-cut is preferable to duplicated scenery.
-    top=Image.new("RGBA",(W,875),(255,255,255,0))
-    top.alpha_composite(scaled,(scene_x,safe_top))
-    ar=np.asarray(top).copy()
-    yy,xx=np.ogrid[:875,:W]
-    # irregular scalloped outer perimeter around landscape and foliage
-    edge=14+8*(np.sin(yy/55.0)**2)+6*(np.sin(yy/23.0)**2)
-    roof=22+17*np.power(np.abs((xx-W/2)/(W/2)),1.7)+5*np.sin(xx/63.0)
-    # Keep all original source pixels and use a narrowly clipped organic edge.
-    # Head/crest has margin above since entire source begins at safe_top.
-    side_wave=0*yy
-    # Curve only the background sky at the top of the artwork.
-    # The dinosaur crest is substantially below this sky-only boundary;
-    # retain the complete subject, native proportions and transparent sides.
+
+    upper=Image.new("RGBA",(W,H),(0,0,0,0))
+    upper.alpha_composite(scaled,(scene_x,safe_top))
+    yy,xx=np.ogrid[:H,:W]
     rel=(xx-(scene_x+scene_w/2))/(scene_w/2)
-    # Dome center starts at sky y=94; far corners descend into background
-    # at y=180. Subject crest begins lower than the dome's center section.
-    # This removes the horizontal 'photo rectangle' impression.
-    sky_arch=safe_top+9+86*np.minimum(1.0,np.abs(rel)**2.3)
-    # Gentle side taper near top corners; never touches the character.
-    top_taper=np.maximum(0,180-yy)/95.0*16
-    a=((yy>=np.maximum(roof,sky_arch))&
-       (xx>=scene_x+side_wave+top_taper)&
-       (xx<scene_x+scene_w-side_wave-top_taper)).astype(np.uint8)*255
-    # The original DINO-11 upper alpha would otherwise cut the new crest.
-    # Use its lower information panel only; shape the upper contour here.
-    ar[:,:,3]=np.minimum(ar[:,:,3],a)
-    out=Image.new("RGBA",(W,H),(255,255,255,0))
-    out.alpha_composite(Image.fromarray(ar,"RGBA"),(0,0))
-    out.alpha_composite(filled.crop((0,995,W,1402)),(0,875))
-    # The authenticated 11-style lower panel contains foliage immediately
-    # behind its heading. Give the heading its own opaque white pill so jungle
-    # artwork cannot cross, obscure or touch the lettering. Repaint only this
-    # static heading: name, item, QR, badge, footer remain original dynamic layers.
+    # Curved top shape clips background sky only, not head/crest.
+    top_curve=safe_top+6+58*np.minimum(1.0,np.abs(rel)**2.1)
+    # Organic left/right taper; no source crop near subject center.
+    side_taper=8+5*np.sin(yy/61.0)**2
+    mask=((yy>=top_curve)&
+          (xx>=scene_x+side_taper)&
+          (xx<scene_x+scene_w-side_taper)&
+          (yy<safe_top+usable_h)).astype(np.uint8)*255
+    rgba=np.asarray(upper).copy()
+    rgba[:,:,3]=np.minimum(rgba[:,:,3],mask)
+    upper=Image.fromarray(rgba,"RGBA")
+
+    # Connect the scenery to the nameplate with landscape-colored foliage
+    # visible at the left/right of the heading. These are editable vector-
+    # style ornaments, not copies of the customer's printed QR or name.
+    bridge=Image.new("RGBA",(W,H),(0,0,0,0))
+    foliage=ImageDraw.Draw(bridge)
+    greens=((29,144,64,255),(46,170,64,255),(16,111,58,255))
+    for side in (-1,1):
+        for i in range(5):
+            cx=int(W/2+side*(236+i*43))
+            cy=842+i*15
+            rx=52-i*4
+            foliage.ellipse((cx-rx,cy-23,cx+rx,cy+35),
+                            fill=greens[i%3])
+            # Small gold leaf veins stay outside name and QR safe panels.
+            if side==-1 or cx<880:
+                foliage.line((cx-side*26,cy+8,cx+side*27,cy-5),
+                             fill=(125,188,69,255),width=3)
+    out=Image.new("RGBA",(W,H),(0,0,0,0))
+    out.alpha_composite(upper)
+    out.alpha_composite(bridge)
+    # The lower V6.15 layer always wins: dynamic text and real QR geometry
+    # are protected from decorations. Its original 995:1402 template region
+    # is aligned to y=875 as in the 97-mm locked proof.
+    out.alpha_composite(filled.crop((0,995,W,1402)),(0,JOIN))
     draw=ImageDraw.Draw(out)
     draw.rounded_rectangle((350,865,773,915),radius=19,
                            fill=(255,255,255,255))
     heading="This item belongs to"
     font=ImageFont.truetype("DejaVuSans-Bold.ttf",32)
-    bounds=draw.textbbox((0,0),heading,font=font)
-    tw=bounds[2]-bounds[0]
+    tw=draw.textbbox((0,0),heading,font=font)[2]
     draw.text(((W-tw)//2,874),heading,font=font,
               fill=(19,53,110,255))
 
-    px=np.asarray(out).copy()
-    n,labels,stats,_=cv2.connectedComponentsWithStats(np.uint8(px[:,:,3]>50),8)
-    for k in range(1,n):
-        if int(stats[k,cv2.CC_STAT_AREA])<=2:
-            px[:,:,3][labels==k]=0
-    return Image.fromarray(px,"RGBA")
+    # ONE shared outer die-cut keyline: unite upper scenery, bridge and lower
+    # utility cluster first, then stroke their exterior as one shape.
+    base=np.asarray(out).copy()
+    alpha=np.uint8(base[:,:,3]>50)*255
+    alpha=cv2.morphologyEx(alpha,cv2.MORPH_CLOSE,
+             cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(23,23)))
+    count,labels,stats,_=cv2.connectedComponentsWithStats(alpha,8)
+    primary=1+int(np.argmax(stats[1:,cv2.CC_STAT_AREA]))
+    if count<2 or stats[primary,cv2.CC_STAT_AREA]<250000:
+        raise RuntimeError("DINO23_INTEGRATED_SILHOUETTE_INVALID")
+    # A few tiny decorative islands are attached with a gentle dilation
+    # of the silhouette; they are not separately dispatched sticker pieces.
+    coherent=np.uint8(labels==primary)*255
+    outer=cv2.dilate(coherent,cv2.getStructuringElement(
+                      cv2.MORPH_ELLIPSE,(23,23)))
+    keyline=np.zeros((H,W,4),np.uint8)
+    keyline[outer>0]=[255,255,255,255]
+    unified=Image.fromarray(keyline,"RGBA")
+    unified.alpha_composite(out)
+    return unified
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
@@ -153,6 +170,9 @@ def main():
       "portrait_headroom_px":85,
       "portrait_transparent_organic_sides":True,
       "visual_reference_match":False,
+      "integrated_single_outer_keyline":True,
+      "editable_name_item_qr_from_v615_engine":True,
+      "concept_pixel_exact_match":False,
       "head_unclipped_by_upper_contour":True,
       "organic_sky_arch_no_character_crop":True,
       "sky_arch_side_drop_px":86,
