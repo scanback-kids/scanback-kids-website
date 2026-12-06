@@ -75,8 +75,8 @@ def styled_compact(art, template, filled):
     ly,lx=np.indices((lower.shape[0],W),dtype=np.float32)
     # Begin at y=875 with transparent panel pixels, then follow a shallow
     # organic wave across the full design instead of a horizontal rectangle.
-    seam_start=4.0+5.0*(1.0+np.sin(lx/72.0))+3.0*(1.0+np.sin(lx/29.0))
-    seam_finish=seam_start+22.0
+    seam_start=2.0*(1.0+np.sin(lx/72.0))+1.5*(1.0+np.sin(lx/29.0))
+    seam_finish=seam_start+17.0
     t=np.clip((ly-seam_start)/(seam_finish-seam_start),0.0,1.0)
     feather=t*t*(3.0-2.0*t)
     lower[:,:,3]=np.rint(lower[:,:,3].astype(np.float32)*feather).astype(np.uint8)
@@ -182,7 +182,7 @@ def main():
       "integrated_single_outer_keyline":True,
       "source_derived_foliage_bridge":False,
       "lower_panel_seam":"shallow organic feathered alpha transition",
-      "seam_transition_start_y_px":[879,898],
+      "seam_transition_start_y_px":[875,882],
       "lower_panel_unmodified_from_y_px":916,
       "green_only_source_foliage_bridge":False,
       "single_component_enforced":True,
