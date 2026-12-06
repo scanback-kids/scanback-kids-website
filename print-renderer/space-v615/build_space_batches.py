@@ -114,7 +114,11 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--start",type=int,default=1)
     ap.add_argument("--end",type=int,default=10)
+    ap.add_argument("--allow-deprecated-generic-research",action="store_true",
+                    help="Run historical non-approved generic composition only for isolated research")
     args=ap.parse_args()
+    if not args.allow_deprecated_generic_research:
+        raise SystemExit("BLOCKED: Deprecated Space generic renderer does not match approved Nov 12 integrated stickers. Use render_approved_space_01_10.py with exact PNG reference SHA files.")
     assert (args.start,args.end) in ((1,10),(11,20))
     registry={r["id"]:r for r in json.loads(REGISTER.read_text())["designs"]}
     cfg=json.loads(CFG.read_text())
