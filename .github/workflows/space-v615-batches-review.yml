@@ -1,16 +1,14 @@
 name: SPACE V6.15 batches 01-10 and 11-20 - review QA only
 on:
-  push:
-    branches:
-      - review/v615-96-production-integration
-    paths:
-      - 'print-renderer/space-v615/build_space_batches.py'
-      - '.github/workflows/space-v615-batches-review.yml'
+  # DEPRECATED: generic panorama + newly drawn lower panel is not the user's
+  # approved integrated Nov 12 SPACE 01-10 visual. No automatic push trigger.
+  # Retained only as historical QA evidence. See space-approved-reference-01-10.yml.
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   space-batch-01-10:
+    if: ${{ false }} # STOP: superseded visual appearance; do not generate approvals
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
