@@ -80,6 +80,15 @@ def render_scene(original,filled,meta):
     hfont=ImageFont.truetype(FONT,32)
     hb=hd.textbbox((0,0),title,font=hfont)
     hd.text(((WIDTH-(hb[2]-hb[0]))//2,865),title,font=hfont,fill=(19,53,110,255))
+    # Legacy V6.15 dark-blue footer ink is not legible over the Space
+    # midnight-blue base. Replace it with higher-contrast white branding.
+    # This area stays beneath item and QR bounds; all dynamic fields protected.
+    hd.rounded_rectangle((333,1145,782,1180),radius=9,fill=(43,75,163,255))
+    brand="♥ ScanBack Kids"
+    bfont=ImageFont.truetype(FONT,27)
+    bb=hd.textbbox((0,0),brand,font=bfont)
+    hd.text(((WIDTH-(bb[2]-bb[0]))//2,1183),brand,font=bfont,
+            fill=(255,255,255,255))
     # Build a white exterior keyline around one closed silhouette.
     ar=np.array(out)
     alpha=(ar[:,:,3]>32).astype(np.uint8)*255
