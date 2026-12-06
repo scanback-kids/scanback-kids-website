@@ -10,3 +10,9 @@
 - Visual observation: source depicts bright green smiling baby dinosaur with orange/red neck frill by river and volcano. Dinosaur face, crest, feet and tail remain in view; nameplate, yellow item capsule, QR zone, star badge and footer visible. The upper source still transitions visibly into the illustrated lower base, so do not claim pixel-exact match to DINO-23 or approved historical master.
 
 **Status: DIGITAL QA PASSED / NEW DINO-24 VISUAL PROOF FOR USER REVIEW / HISTORICAL ORIGINAL ART IDENTITY NOT CERTIFIED / PRINT-MASTER APPROVAL PENDING / REAL QR ALLOCATION BLOCKED / PAID CHECKOUT BLOCKED / COMMERCIAL PRINTING BLOCKED / DISPATCH BLOCKED / PRODUCTION MAIN UNCHANGED.**
+
+## DINO-24 — explicit user visual approval (2026-12-06)
+
+User explicitly approved **the DINO-24 compact V6.15 visual composition** displayed from the successful GitHub Actions proof [run 47620092466](https://github.com/scanback-kids/scanback-kids-website/actions/runs/47620092466), head commit `fa8f2ed79429407608ee036ba62c6c8a805edf46`, artifact `DINO24_3D_MASTER_V615_QA_ONLY`, proof `DINO_24_MIRA_QA.png`. The approval is for this exact rendered visual and layout, not for an unverified historical composite or a generic replacement. The user authorizes assembling the 24 Dinosaur and 24 Sports **approved visual** files into separately labeled ZIP packages, with traceability and without substitutions.
+
+**DINO-24 status: USER VISUAL COMPOSITION APPROVED / AUTOMATED QA PASSED / HISTORICAL ORIGINAL-COMPOSITE MATCH NOT CERTIFIED / COMMERCIAL PRINT APPROVAL NOT GRANTED.** SAMPLE QR ONLY. Real customer QR allocation, paid checkout, commercial printing, deployment of review changes to production `main`, and dispatch remain **BLOCKED**.
