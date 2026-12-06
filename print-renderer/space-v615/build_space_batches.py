@@ -83,7 +83,9 @@ def render_scene(original,filled,meta):
     # Legacy V6.15 dark-blue footer ink is not legible over the Space
     # midnight-blue base. Replace it with higher-contrast white branding.
     # This area stays beneath item and QR bounds; all dynamic fields protected.
-    hd.rounded_rectangle((333,1145,782,1180),radius=9,fill=(43,75,163,255))
+    # Cover the pre-existing dark V6.15 footer ink completely first.
+    # The item field ends at y=1133 in compact coordinates.
+    hd.rounded_rectangle((311,1136,811,1178),radius=8,fill=(43,75,163,255))
     brand="♥ ScanBack Kids"
     bfont=ImageFont.truetype(FONT,27)
     bb=hd.textbbox((0,0),brand,font=bfont)
