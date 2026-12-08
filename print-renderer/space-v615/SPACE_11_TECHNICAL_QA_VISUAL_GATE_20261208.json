@@ -1,0 +1,76 @@
+{
+  "design_id": "SPACE-11",
+  "review_date": "2026-12-08",
+  "source": {
+    "uploaded_filename": "Joyful Astronaut Hugs a Star space 11(2).png",
+    "sha256": "b889dbb7de348318d8da64970ad7c66d04b0e845a70aea9b0a0c07b6416a2813",
+    "dimensions": [
+      1501,
+      1048
+    ],
+    "subject": "Girl astronaut in pink suit winking while hugging happy yellow star",
+    "identity_verified_against_uploaded_file": true
+  },
+  "design_title": "STAR HUGGER",
+  "V615_layout": {
+    "output_pixels": [
+      1300,
+      1400
+    ],
+    "name_bounds": [
+      196,
+      1048,
+      815,
+      1148
+    ],
+    "item_bounds": [
+      263,
+      1191,
+      777,
+      1271
+    ],
+    "qr_bounds": [
+      902,
+      1001,
+      1187,
+      1286
+    ],
+    "physical_proof_max_edge_mm": 97
+  },
+  "digital_qa": {
+    "name_item_fit_cases": [
+      "MIRA / School Bag",
+      "KRISHNAANSH / School Water Bottle",
+      "ZOE / blank item",
+      "AARAV / Toy Box"
+    ],
+    "name_item_fit_passed": 4,
+    "png_demo_qr_decodes": 4,
+    "pdf_demo_qr_decodes": 1,
+    "connected_contour_components": 1
+  },
+  "gates": {
+    "source_identity": "PASSED",
+    "technical_layout": "GENERATED",
+    "full_integrated_3d_v615_visual_match": "FAILED_PENDING_REFINEMENT",
+    "historical_exact_match": "NOT_CERTIFIED",
+    "proposed_cutline": "REVIEW_ONLY",
+    "user_final_approval": "PENDING",
+    "next_space12": "BLOCKED_UNTIL_SPACE11_VISUAL_GATE"
+  },
+  "reason": "Image-generation service failed on requested visual edit. Programmatic technical proof is not the same integrated 3D artwork as approved SPACE-01–10. Do not promote this layout to approved master.",
+  "files_local_only": [
+    "SPACE_11_MIRA_QA.png",
+    "SPACE_11_KRISHNAANSH_QA.png",
+    "SPACE_11_ZOE_QA.png",
+    "SPACE_11_AARAV_QA.png",
+    "SPACE_11_97MM_A4_QA.pdf",
+    "SPACE_11_DIECUT_REVIEW_ONLY.svg",
+    "SPACE_11_QA_REPORT.json"
+  ],
+  "review_source_binaries_committed_to_github": false,
+  "commercial_printing": false,
+  "paid_checkout": false,
+  "real_qr_allocation": false,
+  "dispatch": false
+}
