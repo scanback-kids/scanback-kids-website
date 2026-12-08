@@ -52,11 +52,12 @@
   "gates": {
     "source_identity": "PASSED",
     "technical_layout": "GENERATED",
-    "full_integrated_3d_v615_visual_match": "FAILED_PENDING_REFINEMENT",
+    "full_integrated_3d_v615_visual_match": "USER_APPROVED_COMPACT_VISUAL_COMPOSITION",
     "historical_exact_match": "NOT_CERTIFIED",
     "proposed_cutline": "REVIEW_ONLY",
-    "user_final_approval": "PENDING",
-    "next_space12": "BLOCKED_UNTIL_SPACE11_VISUAL_GATE"
+    "user_final_approval": "APPROVED_VISUAL_ONLY",
+    "next_space12": "AUTHORIZED_SOURCE_VERIFICATION_AND_DIGITAL_PROOF",
+    "printer_commercial_release": "BLOCKED"
   },
   "reason": "Image-generation service failed on requested visual edit. Programmatic technical proof is not the same integrated 3D artwork as approved SPACE-01–10. Do not promote this layout to approved master.",
   "files_local_only": [
@@ -72,5 +73,12 @@
   "commercial_printing": false,
   "paid_checkout": false,
   "real_qr_allocation": false,
-  "dispatch": false
+  "dispatch": false,
+  "user_visual_approval": {
+    "approved": true,
+    "approved_date": "2026-12-08",
+    "scope": "User explicitly approves SPACE-11 compact V6.15 visual composition shown as SPACE_11_MIRA_QA.png using girl's yellow-star source, including nameplate, item area and sample QR. This supersedes only the previous visual-review pending flag; does not mean historical exact match or commercial print certification.",
+    "approved_proof": "SPACE_11_MIRA_QA.png",
+    "local_artifact": "SPACE_11_V615_TECHNICAL_REVIEW_ONLY.zip"
+  }
 }
