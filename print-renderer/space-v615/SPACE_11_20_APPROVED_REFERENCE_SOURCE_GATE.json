@@ -59,17 +59,18 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_SHA_VERIFIED_4_PNG_QR_A4_QR_CONTOUR_QA_PASS_VISUAL_APPROVAL_PENDING",
+      "status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY_SOURCE_BINARY_GITHUB_PENDING",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "5423297909e3e8c31150a2b00f5897c98c481557",
       "alternate_theme_asset": "assets/themes/space/13.webp",
       "alternate_theme_git_sha1": "a51338bf138d1239017407aae6cd617d92e3b339",
       "source_inventory_present": true,
-      "visual_composite_approved": false,
+      "visual_composite_approved": true,
       "visual_source_path": "Winking Astronaut on a Cosmic Adventure space 13(2).png",
       "visual_source_sha256": "1c766a58c8b69e6315a2f25b54f04c56d99a9232a2b489ce41e7b62186875b2f",
       "design_title": "STAR COMMANDER",
-      "user_visual_approval": "PENDING"
+      "user_visual_approval": "APPROVED_2026-12-08",
+      "approved_visual_proof": "SPACE_13_MIRA_QA.png"
     },
     {
       "id": "SPACE-14",
@@ -201,5 +202,5 @@
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-12 compact V6.15 composition explicitly approved by user 2026-12-08. SPACE-13 user-uploaded boy astronaut with blue star flag verified by SHA-256; 4 name/item PNG and QR tests, actual A4 QR scan, connected contour passed locally; awaiting user visual review. Original image binaries and final proof files not committed. SAMPLE QR ONLY; printing, paid checkout, real QR allocation and dispatch blocked."
+  "review_note": "SPACE-13 Star Commander compact V6.15 composition explicitly approved by user on 2026-12-08; retain SHA-locked source and editable printed elements. Proceed SPACE-14 with user-supplied astronaut-and-puppy campfire reference and same layout. Source binaries and proofs not yet committed; production gates BLOCKED."
 }
