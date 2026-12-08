@@ -16,13 +16,16 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_VERIFIED_FULL_COMPOSITE_PENDING_APPROVAL",
+      "status": "USER_APPROVED_COMPACT_V615_LAYOUT_SOURCE_BINARY_GITHUB_PENDING",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "82ca7568abe22f48503aed7a11b91722f8f71521",
       "alternate_theme_asset": "assets/themes/space/11.webp",
       "alternate_theme_git_sha1": "26d282c3aa042b8bf607b208b9dec8e62e89e24e",
       "source_inventory_present": true,
-      "visual_composite_approved": false
+      "visual_composite_approved": true,
+      "user_visual_approval": "APPROVED_2026-12-08",
+      "visual_source_path": "Joyful Astronaut Hugs a Star space 11(2).png",
+      "visual_source_sha256": "b889dbb7de348318d8da64970ad7c66d04b0e845a70aea9b0a0c07b6416a2813"
     },
     {
       "id": "SPACE-12",
@@ -34,13 +37,16 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_VERIFIED_FULL_COMPOSITE_PENDING_APPROVAL",
+      "status": "SOURCE_VERIFIED_LOCAL_DIGITAL_QA_PASSED_VISUAL_APPROVAL_PENDING",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "70d8e3bfef1f946f239ce21df193ee7150f3ba00",
       "alternate_theme_asset": "assets/themes/space/12.webp",
       "alternate_theme_git_sha1": "f7c424a58f636961b8abaea7622d96b84049c31d",
       "source_inventory_present": true,
-      "visual_composite_approved": false
+      "visual_composite_approved": false,
+      "user_visual_approval": "PENDING",
+      "visual_source_path": "Cosmic Kitten’s Starry Adventure space 12(2).png",
+      "visual_source_sha256": "2272df60e92958fa6727ac3260e9355f30fb3f11ec429d8776f00f9fabbe6e68"
     },
     {
       "id": "SPACE-13",
@@ -189,5 +195,6 @@
   ],
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
-  "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects."
+  "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
+  "review_note": "SPACE-11 explicitly visually approved by user in 2026-12-08 conversation. SPACE-12 original user-uploaded cosmic kitten SHA verified and compact source-based QA (4 PNG QR + PDF QR + contour) generated locally. Both source PNG binaries and generated proofs remain outside GitHub until binary transfer; committed text renderer is reproducible only when matching SHA sources installed. All commercial gates remain BLOCKED."
 }
