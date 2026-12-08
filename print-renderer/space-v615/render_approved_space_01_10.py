@@ -18,19 +18,19 @@ REF=HERE/"approved-visual-references"
 OUT=HERE/"approved-reference-qa"
 MANIFEST=HERE/"approved-space-01-10-reference-manifest.json"
 FONT="DejaVuSans-Bold.ttf"
-# Coordinates are plate INTERIORS, original 1254px artwork; borders retained.
+# Corrected per-design name/item placeholder ink interiors and full old QR ink cleaning.\n# Guard against stray old QR modules and lettering outside the new QR/label plates.\n# The organic outer cutline/art remain the original approved raster and are NOT newly redrawn.\n# Visual proof candidates require an additional human inspection before any print certification.
 # The coordinates apply only to the ten exact SHA-locked visual references.
 BOXES={
- 1:((335,927,845,1028),(413,1049,812,1118),(933,869,1146,1073)),
- 2:((390,901,866,995),(413,1031,831,1101),(930,816,1157,1031)),
- 3:((415,943,900,1040),(458,1057,838,1126),(952,803,1140,1007)),
- 4:((300,954,835,1038),(382,1064,744,1129),(930,817,1135,1028)),
- 5:((326,923,822,1017),(408,1045,784,1108),(940,809,1120,1000)),
- 6:((408,886,851,963),(486,979,851,1047),(933,877,1127,1062)),
- 7:((315,950,824,1030),(389,1054,754,1122),(936,844,1126,1053)),
- 8:((343,950,866,1037),(411,1060,786,1127),(946,858,1131,1034)),
- 9:((418,942,900,1033),(492,1061,882,1131),(956,717,1133,909)),
-10:((320,934,808,1018),(394,1044,771,1120),(939,801,1139,1001))
+ 1:((470,927,829,1011),(505,1048,821,1107),(935,875,1140,1111)),
+ 2:((478,904,827,985),(479,1015,769,1075),(926,811,1138,1024)),
+ 3:((508,939,876,1022),(503,1049,827,1122),(942,785,1147,1014)),
+ 4:((431,940,828,1037),(414,1063,740,1131),(924,798,1146,1059)),
+ 5:((442,930,800,1017),(460,1044,749,1109),(915,788,1137,1018)),
+ 6:((396,880,841,968),(480,980,844,1059),(923,865,1132,1074)),
+ 7:((284,940,844,1019),(438,1043,735,1107),(908,822,1151,1072)),
+ 8:((435,940,851,1027),(454,1056,795,1122),(942,844,1149,1065)),
+ 9:((494,947,925,1024),(560,1048,864,1106),(931,711,1153,927)),
+10:((418,932,824,1013),(438,1043,777,1114),(926,782,1147,1016))
 }
 def text(draw,value,box,color):
     value=value.strip().upper()
@@ -45,17 +45,17 @@ def text(draw,value,box,color):
 def compose(source,num,name,item):
     im=source.convert("RGB").copy();d=ImageDraw.Draw(im)
     namebox,itembox,qbox=BOXES[num]
-    d.rounded_rectangle(namebox,radius=23,fill=(250,252,255))
-    d.rounded_rectangle(itembox,radius=18,fill=(255,218,74))
+    d.rounded_rectangle(namebox,radius=12,fill=(250,251,255))
+    d.rounded_rectangle(itembox,radius=10,fill=(255,218,69))
     text(d,name,namebox,(17,46,115))
     text(d,item,itembox,(17,46,115))
     L,T,R,B=qbox; url=f"https://example.com/scanback-qa/SPACE-{num:02d}"
     qr=qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_M,border=4,box_size=1)
     qr.add_data(url);qr.make(fit=True)
     m=np.asarray(qr.get_matrix(),dtype=np.uint8)
-    s=min(R-L,B-T)-8
+    s=min(R-L,B-T)-10
     qi=Image.fromarray(np.where(m,0,255).astype("uint8"),"L").resize((s,s),Image.Resampling.NEAREST).convert("RGB")
-    d.rounded_rectangle(qbox,radius=5,fill=(255,255,255))
+    d.rounded_rectangle(qbox,radius=7,fill=(255,255,255))
     x=L+(R-L-s)//2;y=T+(B-T-s)//2
     im.paste(qi,(x,y))
     decoded,_,_=cv2.QRCodeDetector().detectAndDecode(np.asarray(im.crop((x,y,x+s,y+s))))
