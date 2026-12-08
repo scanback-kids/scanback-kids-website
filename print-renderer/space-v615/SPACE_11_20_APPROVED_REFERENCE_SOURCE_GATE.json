@@ -82,13 +82,18 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_VERIFIED_FULL_COMPOSITE_PENDING_APPROVAL",
+      "status": "SOURCE_SHA_VERIFIED_LOCAL_QA_PASSED_VISUAL_REVIEW_PENDING",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "92e79a49c62065082cb1cc8ebb08ca48bc6066ff",
       "alternate_theme_asset": "assets/themes/space/14.webp",
       "alternate_theme_git_sha1": "4d6a66bedbb418356d60af635dccd89c4e93b4c4",
       "source_inventory_present": true,
-      "visual_composite_approved": false
+      "visual_composite_approved": false,
+      "user_visual_approval": "PENDING",
+      "visual_source_path": "Cosmic Campfire with Astronaut Pals space 14(2).png",
+      "visual_source_sha256": "434c8e437a3c97390a3caaf310cd0aa9fbf88dc8c1653de9e2724c8de47ba846",
+      "design_title": "COSMIC CAMPFIRE",
+      "proof_files_in_github": false
     },
     {
       "id": "SPACE-15",
@@ -202,5 +207,5 @@
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-13 Star Commander compact V6.15 composition explicitly approved by user on 2026-12-08; retain SHA-locked source and editable printed elements. Proceed SPACE-14 with user-supplied astronaut-and-puppy campfire reference and same layout. Source binaries and proofs not yet committed; production gates BLOCKED."
+  "review_note": "SPACE-13 visual composition approved on 2026-12-08. SPACE-14 astronaut girl and puppy campfire exact uploaded source SHA verified (1501 x 1048); 4/4 editable text/PNG QR, A4 PDF QR and connected contour passed locally. Renderer text committed but source and proof binaries not yet committed to review branch. SPACE-14 visual approval pending; real QR allocation, checkout, commercial printing, dispatch remain blocked."
 }
