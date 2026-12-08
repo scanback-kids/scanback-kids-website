@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""ScanBack Kids locked compact V6.15 technical proof for SPACE-11 through SPACE-13.
-USER VISUAL APPROVAL: 11 and 12 only. 13 is a QA candidate. Source binaries are not
+"""ScanBack Kids locked compact V6.15 technical proof for SPACE-11 through SPACE-14.
+USER VISUAL APPROVAL: 11, 12, and 13 only. 14 is a QA candidate. Source binaries are not
 contained in this text commit; they must match exact recorded SHA-256.
 Never allocate customer QR, permit printing, payments, or dispatch.
 """
@@ -18,7 +18,8 @@ FONTPATH='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 EXPECTED={
 11:('b889dbb7de348318d8da64970ad7c66d04b0e845a70aea9b0a0c07b6416a2813','STAR HUGGER'),
 12:('2272df60e92958fa6727ac3260e9355f30fb3f11ec429d8776f00f9fabbe6e68','COSMIC KITTEN'),
-13:('1c766a58c8b69e6315a2f25b54f04c56d99a9232a2b489ce41e7b62186875b2f','STAR COMMANDER')}
+13:('1c766a58c8b69e6315a2f25b54f04c56d99a9232a2b489ce41e7b62186875b2f','STAR COMMANDER'),
+14:('434c8e437a3c97390a3caaf310cd0aa9fbf88dc8c1653de9e2724c8de47ba846','COSMIC CAMPFIRE')}
 NAMEBOX=(196,1048,815,1148)
 ITEMBOX=(263,1191,777,1271)
 QRBOX=(902,1001,1187,1286)
@@ -121,7 +122,7 @@ def render_pdf(img,path,qr_bounds,url,design):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--design',type=int,choices=(11,12,13),required=True)
+    ap.add_argument('--design',type=int,choices=(11,12,13,14),required=True)
     ap.add_argument('--source',type=Path,required=True)
     ap.add_argument('--out',type=Path,required=True)
     args=ap.parse_args()
@@ -147,7 +148,7 @@ def main():
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}"><path d="{svg}" fill="none" stroke="magenta" stroke-width="3"/></svg>')
     report={'id':f'SPACE-{args.design:02d}','source_sha256':sha,'source_identity_verified':True,
        'cases':tests,'png_qr_passed':4,'a4_qr_passed':True,'connected_contour_components':count,
-       'user_visual_approval':args.design in (11,12), 'space13_user_visual_approval':'PENDING' if args.design==13 else 'NOT_APPLICABLE',
+       'user_visual_approval':args.design in (11,12,13), 'space14_user_visual_approval':'PENDING' if args.design==14 else 'NOT_APPLICABLE',
        'exact_historical_composite_certified':False,'diecut_printer_approved':False,
        'sample_qr_only':True,'paid_checkout':False,'commercial_printing':False,'dispatch':False}
     (args.out/f'SPACE_{args.design:02d}_QA_REPORT.json').write_text(json.dumps(report,indent=2)+'\n')
