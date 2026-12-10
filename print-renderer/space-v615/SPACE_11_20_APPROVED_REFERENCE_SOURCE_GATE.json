@@ -107,19 +107,19 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_SHA_VERIFIED_NEW_3D_INTEGRATED_CANDIDATE_DIGITAL_QA_PASSED_VISUAL_APPROVAL_PENDING",
+      "status": "USER_APPROVED_INTEGRATED_V615_VISUAL_ONLY",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "1284ba3f83f35ced6cca800c90f85c818e707531",
       "alternate_theme_asset": "assets/themes/space/15.webp",
       "alternate_theme_git_sha1": "4748963c83d82d25728b85ce8a65ea41dc128224",
       "source_inventory_present": true,
-      "visual_composite_approved": false,
+      "visual_composite_approved": true,
       "visual_source_path": "Rocket Racing Towards a Cosmic Vortex space 15(2).png",
       "visual_source_sha256": "e2bbe4e109992b1d16116da980e96c55944634d107e1f1cb127a7e32c2bf2a45",
       "derived_integrated_visual_sha256": "f2d8b6ef702377b2dc0818a91fe1e23414f026409b54a8499a13d2ff88bbbb99",
       "derived_integrated_visual_path": "SPACE_15_INTEGRATED_3D_VISUAL_CANDIDATE.png (generated locally; binary not yet in GitHub)",
       "design_title": "VORTEX ROCKET",
-      "user_visual_approval": "PENDING",
+      "user_visual_approval": "APPROVED_2026-12-10",
       "source_binary_committed_to_github": false,
       "rendered_artwork_committed_to_github": false,
       "qa": {
@@ -128,7 +128,8 @@
         "a4_pdf_sample_qr_decodes": 1,
         "diecut_connected_components": 1
       },
-      "dispatch_allowed": false
+      "dispatch_allowed": false,
+      "approved_visual_proof": "SPACE_15_MIRA_QA.png"
     },
     {
       "id": "SPACE-16",
@@ -224,5 +225,5 @@
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-14 explicitly user-approved visual composition (Dec 10 2026). SPACE-15 original rocket/vortex SHA verified, newly 3D integrated candidate created (derived image SHA recorded), 4/4 editable name/item + PNG sample QR, 1/1 actual A4 sample QR, one connected candidate diecut. Visual approval pending; binary files not yet committed. Commercial print, paid checkout, real QR allocation, dispatch remain blocked."
+  "review_note": "SPACE-15 Vortex Rocket approved by user on 2026-12-10 for the exact displayed compact V6.15 visual. SPACE-16 new supplied original Whale Riders Among the Stars space 16.webp source SHA b4afed4daf525aa2250b92fbdbc89caa9eb7272ed49e3ee7dc1f5ea02a134f51. Commercial printing, paid checkout, real customer QR, dispatch are all BLOCKED."
 }
