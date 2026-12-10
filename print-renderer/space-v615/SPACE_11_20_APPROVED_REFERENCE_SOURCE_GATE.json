@@ -277,19 +277,19 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SHA_VERIFIED_DERIVED_3D_VISUAL_QA_PASSED_VISUAL_APPROVAL_PENDING",
+      "status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY_PRODUCTION_BLOCKED",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "55c7fefdc7e3c94270a62bb4fe4a705d5ff242f3",
       "alternate_theme_asset": "assets/themes/space/20.webp",
       "alternate_theme_git_sha1": "e0807e3331aee2e7841cb26076ef7d455a870bad",
       "source_inventory_present": true,
-      "visual_composite_approved": false,
+      "visual_composite_approved": true,
       "visual_source_path": "Joyful Astronaut Meets the Smiling Sun space 20.webp",
       "visual_source_sha256": "476e1b06a628c5797470e2494b912babea727eda7acd9f7d029efd5db682f854",
       "derived_integrated_visual_sha256": "737223c64f5a28cef7c2518c864d8452412e6722b38d747c6d465f873093a663",
       "derived_integrated_visual_path": "SPACE_20_INTEGRATED_3D_VISUAL_CANDIDATE.png (local review artifact)",
       "design_title": "SPACE EXPLORER",
-      "user_visual_approval": "PENDING",
+      "user_visual_approval": "APPROVED_2026-12-10",
       "source_binary_committed_to_github": false,
       "rendered_artwork_committed_to_github": false,
       "qa": {
@@ -298,11 +298,12 @@
         "a4_pdf_sample_qr_decodes": 1,
         "connected_cutline_candidates": 1
       },
-      "dispatch_allowed": false
+      "dispatch_allowed": false,
+      "approved_visual_proof": "SPACE_20_MIRA_QA.png"
     }
   ],
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-19 Alien Friends visual approval recorded 2026-12-10. SPACE-20 original boy astronaut reaching toward smiling sun SHA verified; derived integrated composition with Space Explorer title SHA recorded. Four personalized PNG QR checks, actual A4 PDF QR, connected contour passed locally. User visual approval pending; source and proof binaries local only. Commercial printing, paid checkout, real customer QR allocation and dispatch blocked."
+  "review_note": "User explicitly approved SPACE-20 Space Explorer compact V6.15 composition on 2026-12-10. Approval is visual only; no printer-certified die-cut, production QR, commercial printing, paid checkout or dispatch. SPACE-21 next batch independent review register."
 }
