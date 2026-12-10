@@ -1,0 +1,66 @@
+{
+  "design": "SPACE-22",
+  "name": "STAR BUDDIES",
+  "date": "2026-12-10",
+  "original_source": {
+    "file": "Stargazing Astronauts Beneath a Glowing Earth space 22(1).webp",
+    "sha256": "12df630193733021c3f1010e8278bd1d549d955cd2e8ebd04f634d0d7fa2b649",
+    "dimensions": [
+      1501,
+      1048
+    ]
+  },
+  "integrated_art": {
+    "file": "star_buddies_moonlight_adventure.png",
+    "sha256": "440ce61f16b7b8163fce9082f14b22e064146ef95e843876bf5b7129bf5696b5",
+    "dimensions": [
+      1254,
+      1254
+    ],
+    "relationship": "Derived, not exact same binary"
+  },
+  "digital_qa": {
+    "status": "PASS",
+    "source_sha_verified": true,
+    "integrated_sha_verified": true,
+    "name_item_fit_cases": 4,
+    "personalization_cases": [
+      [
+        "MIRA",
+        "School Bag"
+      ],
+      [
+        "KRISHNAANSH",
+        "School Water Bottle"
+      ],
+      [
+        "ZOE",
+        ""
+      ],
+      [
+        "AARAV",
+        "Toy Box"
+      ]
+    ],
+    "png_sample_qr_decodes": 4,
+    "pdf_sample_qr_decodes": 1,
+    "connected_exterior_contour": 1,
+    "a4_nominal_size_mm": 97,
+    "pdf_render_pages": 1,
+    "nameplate_ghost_text_corrected": true,
+    "visual_inspection": "PASSED_LOCAL_INSPECTION"
+  },
+  "approval": {
+    "user_visual_approval": "PENDING",
+    "historical_exact_match_certification": false,
+    "commercial_print_cutline_certified": false
+  },
+  "production_protection": {
+    "sample_qr_only": true,
+    "real_qr": false,
+    "checkout": false,
+    "printing": false,
+    "dispatch": false
+  },
+  "artifacts": "Only local sandbox proof package; source, generated proof PNG/PDF are not yet GitHub-committed."
+}
