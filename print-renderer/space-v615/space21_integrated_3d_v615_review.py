@@ -13,8 +13,8 @@ from reportlab.lib.utils import ImageReader
 SOURCE_SHA="531ae123d5ac9502f724703b4ed0e1b681e08fca0671e7de3a22334a6a35b13c"
 VISUAL_SHA="c1b993f340562c1a697d1b902f323b4946582262ad880124fb2635a3e947972f"
 NAME=(215,866,814,973)
-ITEM=(291,1002,769,1067)
-QR=(896,802,1140,1035)
+ITEM=(278,987,782,1082)
+QR=(875,778,1150,1051)
 FONT="DejaVuSans-Bold.ttf"
 URL="https://example.com/scanback-qa/SPACE-21"
 def check(path,sha):
@@ -54,8 +54,8 @@ def main():
         d.rounded_rectangle(ITEM,radius=22,fill=(255,219,50))
         nf=fitted(d,name.upper(),NAME,59)
         it=fitted(d,item.upper(),ITEM,43)
-        d.rounded_rectangle(QR,radius=6,fill="white")
-        x,y=QR[0]+11,QR[1]+8
+        d.rounded_rectangle(QR,radius=30,fill="white")
+        x,y=QR[0]+25,QR[1]+25
         img.paste(qimage,(x,y))
         decoded,_,_=cv2.QRCodeDetector().detectAndDecode(
                 np.asarray(img.crop((x,y,x+220,y+220))))
