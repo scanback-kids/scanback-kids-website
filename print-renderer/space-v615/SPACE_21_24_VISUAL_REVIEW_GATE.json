@@ -67,7 +67,7 @@
     },
     {
       "id": "SPACE-24",
-      "visual_status": "SOURCE_VERIFIED_DERIVED_3D_VISUAL_DIGITAL_QA_PASS_USER_APPROVAL_PENDING",
+      "visual_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
       "title": "SPACE MONSTER",
       "original_artwork_filename": "Joyful One-Eyed Alien in Space 24.webp",
       "original_sha256": "6adff8e330df64a703627fe1c2a5229d253e53242368ac86814b8cf22a1a541a",
@@ -81,7 +81,7 @@
         1501,
         1048
       ],
-      "user_visual_approval": "PENDING",
+      "user_visual_approval": "APPROVED_2026-12-10",
       "quality_assurance": {
         "name_item_fit_cases": 4,
         "png_sample_qr_decodes": 4,
@@ -91,10 +91,13 @@
       },
       "source_and_derived_artwork_binaries_in_github": false,
       "commercial_print_certified": false,
-      "dispatch_allowed": false
+      "dispatch_allowed": false,
+      "printer_approved_cutline": false,
+      "approved_visual_proof": "SPACE_24_MIRA_QA.png",
+      "approval_scope": "Visual composition only, no commercial print release"
     }
   ],
-  "approval_record": "SPACE-23 SPACE PUPPY visual approved by user 2026-12-10. SPACE-24 SPACE MONSTER final digital proof is ready for user review, not yet approved.",
+  "approval_record": "SPACE-24 Space Monster visual approved 2026-12-10; Space Adventure 24/24 user visual approvals now recorded, not production master certifications.",
   "safeguards": {
     "printer_certified_cutline": false,
     "real_qr_allocation": false,
@@ -102,5 +105,5 @@
     "commercial_printing": false,
     "dispatch": false
   },
-  "notes": "SPACE-24 source and derived visual binaries SHA-verified locally; sample QR passes 4 personalized PNG and 1 A4 PDF. Proposed single contour remains for digital review only. Source and proof binary files not committed to GitHub. No commercial print, real customer QR, checkout or dispatch."
+  "notes": "All 24 Space compositions have user visual approval per current project history; commercial master validation, exact uploaded approved PNG binary transfer to GitHub, printer cutline and A4 dispatch proof remain pending. Production blocked."
 }
