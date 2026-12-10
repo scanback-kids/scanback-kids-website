@@ -51,9 +51,10 @@
     "visual_inspection": "PASSED_LOCAL_INSPECTION"
   },
   "approval": {
-    "user_visual_approval": "PENDING",
+    "user_visual_approval": "APPROVED_2026-12-10",
     "historical_exact_match_certification": false,
-    "commercial_print_cutline_certified": false
+    "commercial_print_cutline_certified": false,
+    "scope": "User-approved compact V6.15 visual composition; NOT printer certification"
   },
   "production_protection": {
     "sample_qr_only": true,
