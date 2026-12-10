@@ -29,18 +29,46 @@
     },
     {
       "id": "SPACE-22",
-      "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
+      "visual_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+      "title": "STAR BUDDIES",
+      "user_visual_approval": "APPROVED_2026-12-10",
+      "digital_qa": "PASSED",
+      "digital_qa_record": "print-renderer/space-v615/SPACE_22_FINAL_DIGITAL_QA_20261210.json",
+      "commercial_print_certified": false
     },
     {
       "id": "SPACE-23",
-      "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
+      "visual_status": "SOURCE_VERIFIED_DERIVED_3D_PROOF_DIGITAL_QA_PASSED_USER_VISUAL_APPROVAL_PENDING",
+      "title": "SPACE PUPPY",
+      "original_artwork_filename": "Puppy Astronaut Among the Stars space 23.webp",
+      "original_sha256": "771a848545101a1bf614c688ea37649f4e579e7e61b53740d423c183ee0ad415",
+      "original_dimensions": [
+        1501,
+        1048
+      ],
+      "derived_integrated_artwork_filename": "a_vibrant_high_detail_cartoon_sticker_illustratio.png",
+      "derived_integrated_sha256": "54d2a998c85e54bccec04b119a03451054c6927a339f09e2ae1a483ecacc21be",
+      "derived_dimensions": [
+        1312,
+        1199
+      ],
+      "user_visual_approval": "PENDING",
+      "quality_assurance": {
+        "name_item_fit_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_provisional_contour": 1
+      },
+      "renderer": "print-renderer/space-v615/space23_integrated_3d_v615_review.py",
+      "source_and_derived_artwork_binaries_in_github": false,
+      "commercial_print_certified": false
     },
     {
       "id": "SPACE-24",
       "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
     }
   ],
-  "approval_record": "SPACE-20 visual composition approved 2026-12-10 in SPACE_11_20_APPROVED_REFERENCE_SOURCE_GATE.json",
+  "approval_record": "SPACE-22 STAR BUDDIES visual approved by user 2026-12-10 and logged at SPACE_22_FINAL_DIGITAL_QA_20261210.json",
   "safeguards": {
     "printer_certified_cutline": false,
     "real_qr_allocation": false,
@@ -48,5 +76,5 @@
     "commercial_printing": false,
     "dispatch": false
   },
-  "notes": "Exact SPACE-21 robot-on-Saturn source and integrated visual SHA-verified locally. Generated four personalized PNG QA proofs and one A4 97mm PDF; all sample QR decode tests passed, and a single external contour candidate was detected. Human visual approval pending. Original and derived image binary files not yet committed to GitHub. Do not merge to main or release production."
+  "notes": "SPACE-23 original puppy-astronaut and derived integrated sticker have SHA-verified local source/proof files. Final layout uses SPACE PUPPY banner, 4 fit/QR cases, decoded QR from actual A4 PDF, one connected provisional contour. Await user visual approval. Original image and final PNG/PDF binaries local only; neither GitHub binary upload nor commercial release is claimed. Print, checkout, real QR allocation and dispatch remain blocked."
 }
