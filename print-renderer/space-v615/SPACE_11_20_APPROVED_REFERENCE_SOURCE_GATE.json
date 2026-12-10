@@ -141,19 +141,19 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_VERIFIED_INTEGRATED_3D_CANDIDATE_DIGITAL_QA_PASSED_VISUAL_APPROVAL_PENDING",
+      "status": "USER_APPROVED_INTEGRATED_V615_VISUAL_ONLY",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "7a2213717b62fe459fc741e8de13d604365395a7",
       "alternate_theme_asset": "assets/themes/space/16.webp",
       "alternate_theme_git_sha1": "5c4a5349bb2b32a5bd8fb295cf7f1468bcb60bb5",
       "source_inventory_present": true,
-      "visual_composite_approved": false,
+      "visual_composite_approved": true,
       "visual_source_path": "Whale Riders Among the Stars space 16.webp",
       "visual_source_sha256": "b4afed4daf525aa2250b92fbdbc89caa9eb7272ed49e3ee7dc1f5ea02a134f51",
       "derived_integrated_visual_sha256": "452851c72a78c4c4a4f92ff664c8c1e4df0a596f5f771b7f3ac4a052ad438a16",
       "derived_integrated_visual_path": "SPACE_16_INTEGRATED_3D_VISUAL_CANDIDATE.png (local review artifact)",
       "design_title": "STAR WHALE",
-      "user_visual_approval": "PENDING",
+      "user_visual_approval": "APPROVED_2026-12-10",
       "source_binary_committed_to_github": false,
       "rendered_artwork_committed_to_github": false,
       "qa": {
@@ -162,7 +162,8 @@
         "a4_pdf_sample_qr_decodes": 1,
         "diecut_connected_components": 1
       },
-      "dispatch_allowed": false
+      "dispatch_allowed": false,
+      "approved_visual_proof": "SPACE_16_MIRA_QA.png"
     },
     {
       "id": "SPACE-17",
@@ -240,5 +241,5 @@
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-15 Vortex Rocket compact V6.15 visual explicitly approved Dec 10 2026. SPACE-16 original whale-riders SHA verified and newly derived integrated 3D visual (STAR WHALE) SHA locked. Four personalized label/PNG QR tests, actual A4 PDF QR, one connected contour passed locally. User visual approval pending. Source/proof binaries still local only. Print, paid checkout, real QR and dispatch BLOCKED."
+  "review_note": "User explicitly approves SPACE-16 Star Whale compact V6.15 visual on December 10, 2026. Continue SPACE-17 using newly uploaded boy astronaut reaching toward glowing yellow star, SHA 50aad95cfb14f4ca4e7ccc143b53aef84827abd93fb8e36ee4d2b8ed32403d7f. Commercial printing/checkout/live QR/dispatch remain blocked."
 }
