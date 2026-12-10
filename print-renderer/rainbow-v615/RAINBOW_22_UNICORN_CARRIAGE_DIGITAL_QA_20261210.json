@@ -1,0 +1,51 @@
+{
+  "design_id": "RAINBOW-22",
+  "display_title": "UNICORN CARRIAGE",
+  "review_date": "2026-12-10",
+  "source_artwork": {
+    "filename": "Rainbow 22 Unicorn Princess Carriage.webp",
+    "sha256": "7c9d5771978d18b92fb2d0789f1b38ce2364bc9bf77bb88eed56b11c6276f232",
+    "dimensions_px": [
+      1520,
+      1034
+    ]
+  },
+  "derived_visual": {
+    "filename": "a_vibrant_glossy_high_saturation_cartoon_sticker.png",
+    "sha256": "39013a373cce1e2574eacf2c8db0e37b884442583897c9c851a9617568f26cbe",
+    "dimensions_px": [
+      1501,
+      1048
+    ]
+  },
+  "results": {
+    "source_sha_check": "PASS",
+    "title_readability": "PASS",
+    "personalization_fit_cases": "4/4 PASS",
+    "sample_qr_png_decode": "4/4 PASS",
+    "sample_qr_a4_pdf_decode": "1/1 PASS",
+    "outer_contour_candidate_connected": "PASS",
+    "a4_nominal_width_mm": 97,
+    "qr_nominal_size_mm": 10.28
+  },
+  "visual_qa": {
+    "status": "NEEDS_CORRECTION",
+    "defects": [
+      "Residual old QR-panel pixels visible beneath the replaced QR mask",
+      "Name and item field overlays are flat relative to original integrated 3D artwork"
+    ],
+    "physical_scan_validation": "NOT RUN",
+    "printer_diecut_certification": "NOT RUN",
+    "human_visual_approval": "PENDING"
+  },
+  "delivery": {
+    "local_zip": "RAINBOW_22_UNICORN_CARRIAGE_FINAL_DIGITAL_QA.zip",
+    "original_and_generated_binaries_in_github": false
+  },
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr_allocation": false,
+    "dispatch": false
+  }
+}
