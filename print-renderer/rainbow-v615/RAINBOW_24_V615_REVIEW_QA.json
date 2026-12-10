@@ -19,7 +19,7 @@
     "a4_pdf_sample_qr": "1/1",
     "one_connected_contour_candidate": true
   },
-  "status": "SOURCE_LOCKED_DIGITAL_QA_PASS_VISUAL_APPROVAL_PENDING",
+  "status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
   "visual_limitations": "Name, item and QR masks remain technical overlays and need final aesthetic QA; auto-extracted contour is not printer-certified. Source visual is derived and is not a pixel-identical original.",
   "binary_assets_committed_to_github": false,
   "commercial_release": {
@@ -29,5 +29,10 @@
     "printing": false,
     "dispatch": false
   },
-  "space24_visual_approval_record": "print-renderer/space-v615/SPACE_21_24_VISUAL_REVIEW_GATE.json"
+  "space24_visual_approval_record": "print-renderer/space-v615/SPACE_21_24_VISUAL_REVIEW_GATE.json",
+  "visual_approval": {
+    "approved": true,
+    "date": "2026-12-10",
+    "scope": "Rainbow-24 compact V6.15 visual composition only; user-provided approval does not certify printer die-cut or authorize commercial release"
+  }
 }
