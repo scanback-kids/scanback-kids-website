@@ -1,0 +1,52 @@
+{
+  "batch": "SPACE-21–24",
+  "designs": [
+    {
+      "id": "SPACE-21",
+      "title": "ROBOT EXPLORER",
+      "original_artwork_filename": "Joyful Robot Astronomer on Saturn space 21.webp",
+      "original_sha256": "531ae123d5ac9502f724703b4ed0e1b681e08fca0671e7de3a22334a6a35b13c",
+      "original_dimensions": [
+        1501,
+        1048
+      ],
+      "derived_integrated_artwork_filename": "a_vibrant_glossy_cartoon_sticker_style_illustrati.png",
+      "derived_integrated_sha256": "c1b993f340562c1a697d1b902f323b4946582262ad880124fb2635a3e947972f",
+      "derived_dimensions": [
+        1312,
+        1199
+      ],
+      "visual_status": "DIGITAL_CANDIDATE_USER_APPROVAL_PENDING",
+      "quality_assurance": {
+        "editable_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_provisional_contour": 1
+      },
+      "renderer": "print-renderer/space-v615/space21_integrated_3d_v615_review.py",
+      "source_and_derived_artwork_binaries_in_github": false,
+      "commercial_print_certified": false
+    },
+    {
+      "id": "SPACE-22",
+      "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
+    },
+    {
+      "id": "SPACE-23",
+      "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
+    },
+    {
+      "id": "SPACE-24",
+      "visual_status": "PENDING_SOURCE_AND_VISUAL_REVIEW"
+    }
+  ],
+  "approval_record": "SPACE-20 visual composition approved 2026-12-10 in SPACE_11_20_APPROVED_REFERENCE_SOURCE_GATE.json",
+  "safeguards": {
+    "printer_certified_cutline": false,
+    "real_qr_allocation": false,
+    "paid_checkout": false,
+    "commercial_printing": false,
+    "dispatch": false
+  },
+  "notes": "Exact SPACE-21 robot-on-Saturn source and integrated visual SHA-verified locally. Generated four personalized PNG QA proofs and one A4 97mm PDF; all sample QR decode tests passed, and a single external contour candidate was detected. Human visual approval pending. Original and derived image binary files not yet committed to GitHub. Do not merge to main or release production."
+}
