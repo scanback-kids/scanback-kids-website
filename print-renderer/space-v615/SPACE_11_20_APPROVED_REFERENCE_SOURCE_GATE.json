@@ -243,13 +243,28 @@
       ],
       "approved_integrated_visual_path": null,
       "approved_integrated_visual_sha256": null,
-      "status": "SOURCE_VERIFIED_FULL_COMPOSITE_PENDING_APPROVAL",
+      "status": "SOURCE_SHA_VERIFIED_3D_INTEGRATED_VISUAL_DIGITAL_QA_PASS_AWAITING_USER_APPROVAL",
       "commercial_print_approved": false,
       "standalone_master_git_sha1": "2624c6a398ef51ee3018be466c256fe8cdb03a6b",
       "alternate_theme_asset": "assets/themes/space/19.webp",
       "alternate_theme_git_sha1": "eeca2da5b2be5f24b86b5b907d28e7688c222f28",
       "source_inventory_present": true,
-      "visual_composite_approved": false
+      "visual_composite_approved": false,
+      "visual_source_path": "Cheerful Alien Trio on a Cosmic Moon space 19.webp",
+      "visual_source_sha256": "bc5f1fc13dccd5deb14ee5f591cce826e596e9fbd3a3e2201bdb8d5ab62d01b0",
+      "derived_integrated_visual_sha256": "e8c1a551fa231fb1e3286dd74728aac9b1b7e6f0c08107ebbab2243562eab587",
+      "derived_integrated_visual_path": "SPACE_19_INTEGRATED_3D_VISUAL_CANDIDATE.png (local review artifact)",
+      "design_title": "ALIEN FRIENDS",
+      "user_visual_approval": "PENDING",
+      "source_binary_committed_to_github": false,
+      "rendered_artwork_committed_to_github": false,
+      "qa": {
+        "personalized_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_cutline_candidates": 1
+      },
+      "dispatch_allowed": false
     },
     {
       "id": "SPACE-20",
@@ -273,5 +288,5 @@
   "source_inventory_verified_in_review_branch": true,
   "stage": "SOURCE_ASSETS_LOCATED_AND_GIT_SHA_LOCKED_COMPOSITE_DESIGN_PENDING",
   "note": "20 binaries available across 2 source families; no approved integrated sticker source for 11–20. No assumption that themes and print masters are identical; differences recorded as distinct Git objects.",
-  "review_note": "SPACE-17 Star Chaser user visual approval recorded 2026-12-10. SPACE-18 uploaded girl telescope scene original source sha verified, generated integrated Star Gazer V6.15 visual and four personalized PNG plus A4 scannable SAMPLE QR proofs passed local QA; user visual approval pending. Integrated 3D binary and source are NOT in GitHub. Printer cutline, commercial printing, checkout, real QR allocation, dispatch BLOCKED."
+  "review_note": "SPACE-18 Star Gazer user-approved compact V6.15 visual composition on 2026-12-10. SPACE-19 blue green pink alien trio user-uploaded source SHA verified and derived integrated 3D composition generated. QA 4 personalized PNG scans, 1 A4 PDF sample QR, connected exterior candidate contour. Await user visual approval; source and derived binaries local, not committed to GitHub. Commercial print, checkout, customer QR, dispatch blocked."
 }
