@@ -12,7 +12,7 @@
     "connected_contour_candidate": 1,
     "qr_physical_side_mm": 17.02
   },
-  "approval_status": "DIGITAL_QA_PASSED_VISUAL_APPROVAL_PENDING",
+  "approval_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
   "limitations": [
     "Illustrated QR replaced by scannable demonstration QR, not a customer real QR",
     "Digital cutline connectivity does not establish printer-ready die-cut",
@@ -23,5 +23,10 @@
   "commercial_printing": false,
   "checkout": false,
   "real_customer_qr": false,
-  "dispatch": false
+  "dispatch": false,
+  "user_visual_approval": {
+    "status": "APPROVED",
+    "date": "2026-12-11",
+    "scope": "Rainbow-21 Fairy Princess compact V6.15 visual composition only; no commercial print authorization"
+  }
 }
