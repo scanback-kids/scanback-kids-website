@@ -21,7 +21,7 @@
     "qr_mm_on_97mm_proof": 14.23,
     "visual_cleanup": "item label placeholder ink overwritten"
   },
-  "user_visual_approval": "PENDING",
+  "user_visual_approval": "APPROVED_2026-12-11",
   "render_code": "print-renderer/rainbow-v615/rainbow20_integrated_3d_v615_review.py",
   "source_and_derived_image_binaries_in_github": false,
   "production": {
@@ -31,5 +31,6 @@
     "dispatch": false,
     "printer_diecut_certified": false
   },
-  "rainbow21_visual_approval": "APPROVED_2026-12-11"
+  "rainbow21_visual_approval": "APPROVED_2026-12-11",
+  "approval_scope": "User approved RAINBOW-20 compact V6.15 visual composition only. Not printer certification or real QR activation."
 }
