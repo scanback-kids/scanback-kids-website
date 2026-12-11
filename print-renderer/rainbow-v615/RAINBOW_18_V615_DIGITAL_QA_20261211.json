@@ -1,0 +1,36 @@
+{
+  "design_id": "RAINBOW-18",
+  "title": "MOONLIGHT FAIRY",
+  "date": "2026-12-11",
+  "source_file": "rainbow 18 Fairy Princess on the Moon Swing.webp",
+  "source_sha256": "e3944f6ee6ce5a256af2909e88ed43057187518407d02c2bc81cbb71f97a8af2",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_bright_glossy_highly_detailed_cartoon_3d_stick.png",
+  "derived_visual_sha256": "adb8595a6d639fb0967b0d905a5d257227945db406ede914c64905e0a10a74f1",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "connected_candidate_contour": 1,
+    "physical_print_and_scan": false
+  },
+  "user_visual_approval": "PENDING",
+  "visual_notes": "Programmatic fields readable but flatter than original dimensional layout; await visual approval.",
+  "commercial_status": "NOT_FOR_DISPATCH",
+  "source_and_derived_art_binaries_in_github": false,
+  "locks": {
+    "commercial_printing": false,
+    "real_customer_qr": false,
+    "checkout": false,
+    "dispatch": false,
+    "printer_cutline_certified": false
+  },
+  "prior_approval": "Rainbow-19 visual approved Dec 11 2026"
+}
