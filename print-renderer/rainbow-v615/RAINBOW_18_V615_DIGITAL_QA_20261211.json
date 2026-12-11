@@ -21,7 +21,7 @@
     "connected_candidate_contour": 1,
     "physical_print_and_scan": false
   },
-  "user_visual_approval": "PENDING",
+  "user_visual_approval": "APPROVED_2026-12-11",
   "visual_notes": "Programmatic fields readable but flatter than original dimensional layout; await visual approval.",
   "commercial_status": "NOT_FOR_DISPATCH",
   "source_and_derived_art_binaries_in_github": false,
@@ -32,5 +32,6 @@
     "dispatch": false,
     "printer_cutline_certified": false
   },
-  "prior_approval": "Rainbow-19 visual approved Dec 11 2026"
+  "prior_approval": "Rainbow-19 visual approved Dec 11 2026",
+  "approval_scope": "Compact V6.15 visual composition approved by user. Printer cutline, paid checkout, real customer QR and dispatch remain blocked."
 }
