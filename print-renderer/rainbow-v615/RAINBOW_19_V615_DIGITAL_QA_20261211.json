@@ -23,7 +23,7 @@
     "visual_review": "PENDING",
     "visual_note": "Flat programmatic editable field overlays need visual harmonization with 3D border before commercial approval"
   },
-  "visual_approval": "PENDING",
+  "visual_approval": "APPROVED_2026-12-11",
   "github_renderer": "print-renderer/rainbow-v615/rainbow19_integrated_3d_v615_review.py",
   "source_and_derived_image_binaries_in_github": false,
   "production": {
@@ -33,5 +33,6 @@
     "dispatch": false,
     "printer_diecut_certified": false
   },
-  "prior_approval": "Rainbow-20 user visually approved on 2026-12-11"
+  "prior_approval": "Rainbow-20 user visually approved on 2026-12-11",
+  "approval_scope": "Compact V6.15 visual composition only, not commercial cutline, real QR, checkout or dispatch"
 }
