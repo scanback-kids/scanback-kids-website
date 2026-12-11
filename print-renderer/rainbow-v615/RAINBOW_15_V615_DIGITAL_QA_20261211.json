@@ -1,0 +1,33 @@
+{
+  "design_id": "RAINBOW-15",
+  "title": "SWAN PRINCESS",
+  "date": "2026-12-11",
+  "original_source": "Rainbow 15 Swan Princess by the Rainbow Castle.webp",
+  "source_sha256": "224165317ec05e62ea471f74e6ffcf971910cf8eb4ce76d614498137bdf12fc8",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual": "a_bright_colorful_glossy_cartoon_sticker_design.png",
+  "derived_sha256": "1af5ad8ec216fda7d423f914f24f74e355440d898a57952b16410cb2c3944fe3",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "name_item_fit_cases": 4,
+    "png_demonstration_qr_scans": 4,
+    "a4_pdf_demonstration_qr_scans": 1,
+    "connected_contour_candidate": 1
+  },
+  "visual_approval": "PENDING",
+  "notes": "Source identity locked, digital checks passed, but flat editable overlays require visual approval and cutline is not printer-certified. Derived image is not pixel-identical original. Image binaries remain local review artifacts.",
+  "renderer": "print-renderer/rainbow-v615/rainbow15_integrated_3d_v615_review.py",
+  "production": {
+    "real_customer_qr": false,
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "dispatch": false,
+    "printer_cutline_certified": false
+  }
+}
