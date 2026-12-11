@@ -23,7 +23,8 @@
   },
   "approval": {
     "rainbow18": "APPROVED_VISUAL_2026-12-11",
-    "rainbow17": "PENDING_VISUAL"
+    "rainbow17": "APPROVED_VISUAL_2026-12-11",
+    "scope": "Compact V6.15 visual composition only, not printer cutline, commercial output, or dispatch"
   },
   "renderer": "print-renderer/rainbow-v615/rainbow17_integrated_3d_v615_review.py",
   "binary_assets_committed_to_github": false,
