@@ -23,7 +23,8 @@
   },
   "approval": {
     "rainbow17": "APPROVED_VISUAL_2026-12-11",
-    "rainbow16": "PENDING_VISUAL"
+    "rainbow16": "APPROVED_VISUAL_2026-12-11",
+    "scope": "Only compact V6.15 visual composition; printer cutline, real QR, commercial printing and dispatch not authorized"
   },
   "note": "Replaced overlay panels read correctly, but flattened programmatic name/item/QR fills require aesthetic visual approval. Not the exact historical printer master. Scannable DEMO QR only. Source and derived PNG binaries local, not yet committed to GitHub.",
   "renderer": "print-renderer/rainbow-v615/rainbow16_integrated_3d_v615_review.py",
