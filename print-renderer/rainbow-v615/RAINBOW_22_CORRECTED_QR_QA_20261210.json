@@ -1,0 +1,29 @@
+{
+  "design_id": "RAINBOW-22",
+  "title": "UNICORN CARRIAGE",
+  "qa_date": "2026-12-10",
+  "latest_art_sha256": "a344c412f8d666780e2517d0e206630cf9abfb12b877ba01925035990b1a885e",
+  "image_generation_qr_scan": "FAIL",
+  "replaced_qr": "SCANNABLE_DEMONSTRATION_QR",
+  "url": "https://example.com/scanback-review/RAINBOW-22",
+  "tests": {
+    "replacement_png_qr_scan": "PASS",
+    "a4_pdf_qr_scan": "PASS",
+    "qr_quiet_zone": "PASS",
+    "qr_render_dimensions_px": 204,
+    "qr_side_on_97mm_proof_mm": 13.18,
+    "title_and_sample_personalization_visually_readable": true,
+    "personalization_variants_on_latest_visual": "NOT_RETESTED",
+    "physical_qr_scan": "NOT_TESTED",
+    "diecut_printer_certification": "PENDING"
+  },
+  "review_files": "RAINBOW_22_LATEST_QR_CORRECTED_QA.zip (local; not a GitHub binary)",
+  "user_approval_of_corrected_visual": "PENDING",
+  "production": {
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "commercial_printing": false,
+    "dispatch": false
+  },
+  "note": "Replaced non-decodable illustrated QR with machine-generated demonstration QR. Automated PNG and PDF scans passed, but final physical printing, real URL assignment, customer personalization variants and cutter certification remain pending."
+}

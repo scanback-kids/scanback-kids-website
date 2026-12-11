@@ -1,0 +1,38 @@
+{
+  "design_id": "RAINBOW-16",
+  "title": "PRINCESS GARDEN",
+  "date": "2026-12-11",
+  "source_file": "rainbow 16 Sparkling Princess in a Magical Garden.webp",
+  "source_sha256": "8220634fc265c0da9cb3c99b9e67e16cb7936197b5166e088146c1050e627760",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_vibrant_glossy_cartoon_sticker_illustration_wit.png",
+  "derived_sha256": "5ba7b0c9f4b5058c1ce71c8a43b26ae6fc06ff77b67682c991f3b640e7140378",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "connected_provisional_contour": 1,
+    "a4_width_mm": 97
+  },
+  "approval": {
+    "rainbow17": "APPROVED_VISUAL_2026-12-11",
+    "rainbow16": "APPROVED_VISUAL_2026-12-11",
+    "scope": "Only compact V6.15 visual composition; printer cutline, real QR, commercial printing and dispatch not authorized"
+  },
+  "note": "Replaced overlay panels read correctly, but flattened programmatic name/item/QR fills require aesthetic visual approval. Not the exact historical printer master. Scannable DEMO QR only. Source and derived PNG binaries local, not yet committed to GitHub.",
+  "renderer": "print-renderer/rainbow-v615/rainbow16_integrated_3d_v615_review.py",
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr_allocation": false,
+    "dispatch": false,
+    "printer_diecut_certified": false
+  }
+}

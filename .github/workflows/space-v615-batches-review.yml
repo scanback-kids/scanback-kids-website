@@ -1,0 +1,47 @@
+name: SPACE V6.15 batches 01-10 and 11-20 - review QA only
+on:
+  # DEPRECATED: generic panorama + newly drawn lower panel is not the user's
+  # approved integrated Nov 12 SPACE 01-10 visual. No automatic push trigger.
+  # Retained only as historical QA evidence. See space-approved-reference-01-10.yml.
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  space-batch-01-10:
+    if: ${{ false }} # STOP: superseded visual appearance; do not generate approvals
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - run: python print-renderer/space-v615/build_space_batches.py --start 1 --end 10
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPACE_01_10_V615_QA_ONLY
+          path: print-renderer/space-v615/review-output/
+          retention-days: 30
+  space-batch-11-20:
+    needs: space-batch-01-10
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - run: python print-renderer/space-v615/build_space_batches.py --start 11 --end 20
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SPACE_11_20_V615_QA_ONLY
+          path: print-renderer/space-v615/review-output/
+          retention-days: 30

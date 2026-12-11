@@ -1,0 +1,109 @@
+{
+  "batch": "SPACE-21–24",
+  "designs": [
+    {
+      "id": "SPACE-21",
+      "title": "ROBOT EXPLORER",
+      "original_artwork_filename": "Joyful Robot Astronomer on Saturn space 21.webp",
+      "original_sha256": "531ae123d5ac9502f724703b4ed0e1b681e08fca0671e7de3a22334a6a35b13c",
+      "original_dimensions": [
+        1501,
+        1048
+      ],
+      "derived_integrated_artwork_filename": "a_vibrant_glossy_cartoon_sticker_style_illustrati.png",
+      "derived_integrated_sha256": "c1b993f340562c1a697d1b902f323b4946582262ad880124fb2635a3e947972f",
+      "derived_dimensions": [
+        1312,
+        1199
+      ],
+      "visual_status": "DIGITAL_CANDIDATE_USER_APPROVAL_PENDING",
+      "quality_assurance": {
+        "editable_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_provisional_contour": 1
+      },
+      "renderer": "print-renderer/space-v615/space21_integrated_3d_v615_review.py",
+      "source_and_derived_artwork_binaries_in_github": false,
+      "commercial_print_certified": false
+    },
+    {
+      "id": "SPACE-22",
+      "visual_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+      "title": "STAR BUDDIES",
+      "user_visual_approval": "APPROVED_2026-12-10",
+      "digital_qa": "PASSED",
+      "digital_qa_record": "print-renderer/space-v615/SPACE_22_FINAL_DIGITAL_QA_20261210.json",
+      "commercial_print_certified": false
+    },
+    {
+      "id": "SPACE-23",
+      "visual_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+      "title": "SPACE PUPPY",
+      "original_artwork_filename": "Puppy Astronaut Among the Stars space 23.webp",
+      "original_sha256": "771a848545101a1bf614c688ea37649f4e579e7e61b53740d423c183ee0ad415",
+      "original_dimensions": [
+        1501,
+        1048
+      ],
+      "derived_integrated_artwork_filename": "a_vibrant_high_detail_cartoon_sticker_illustratio.png",
+      "derived_integrated_sha256": "54d2a998c85e54bccec04b119a03451054c6927a339f09e2ae1a483ecacc21be",
+      "derived_dimensions": [
+        1312,
+        1199
+      ],
+      "user_visual_approval": "APPROVED_2026-12-10",
+      "quality_assurance": {
+        "name_item_fit_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_provisional_contour": 1
+      },
+      "renderer": "print-renderer/space-v615/space23_integrated_3d_v615_review.py",
+      "source_and_derived_artwork_binaries_in_github": false,
+      "commercial_print_certified": false,
+      "printer_approved_cutline": false,
+      "dispatch_allowed": false
+    },
+    {
+      "id": "SPACE-24",
+      "visual_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+      "title": "SPACE MONSTER",
+      "original_artwork_filename": "Joyful One-Eyed Alien in Space 24.webp",
+      "original_sha256": "6adff8e330df64a703627fe1c2a5229d253e53242368ac86814b8cf22a1a541a",
+      "original_dimensions": [
+        1501,
+        1048
+      ],
+      "derived_integrated_artwork_filename": "a_vibrant_glossy_3d_cartoon_sticker_with_a_thick.png",
+      "derived_integrated_sha256": "85b7a20d40d00c5399f6c8ac76ff26ba4efd94301aa03f2f4929d709b782962a",
+      "derived_dimensions": [
+        1501,
+        1048
+      ],
+      "user_visual_approval": "APPROVED_2026-12-10",
+      "quality_assurance": {
+        "name_item_fit_cases": 4,
+        "png_sample_qr_decodes": 4,
+        "a4_pdf_sample_qr_decodes": 1,
+        "connected_provisional_contour": 1,
+        "placeholder_ghost_ink_correction": "COMPLETED"
+      },
+      "source_and_derived_artwork_binaries_in_github": false,
+      "commercial_print_certified": false,
+      "dispatch_allowed": false,
+      "printer_approved_cutline": false,
+      "approved_visual_proof": "SPACE_24_MIRA_QA.png",
+      "approval_scope": "Visual composition only, no commercial print release"
+    }
+  ],
+  "approval_record": "SPACE-24 Space Monster visual approved 2026-12-10; Space Adventure 24/24 user visual approvals now recorded, not production master certifications.",
+  "safeguards": {
+    "printer_certified_cutline": false,
+    "real_qr_allocation": false,
+    "paid_checkout": false,
+    "commercial_printing": false,
+    "dispatch": false
+  },
+  "notes": "All 24 Space compositions have user visual approval per current project history; commercial master validation, exact uploaded approved PNG binary transfer to GitHub, printer cutline and A4 dispatch proof remain pending. Production blocked."
+}

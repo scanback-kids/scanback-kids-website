@@ -1,0 +1,38 @@
+{
+  "design": "RAINBOW-24",
+  "title": "MAGIC TREEHOUSE",
+  "source_file": "rainbow 24 Enchanted Treehouse Village at Twilight.webp",
+  "source_sha256": "bb50619f85842fbefd70f141d72de9cfab7f1c1bc3a045f1245673ecd40ae544",
+  "source_dimensions": [
+    1520,
+    1034
+  ],
+  "derived_visual_sha256": "8e8d258bb278eca02b961688af00b945bf0be6d13dc7775fe8c5850f177595a7",
+  "derived_visual_dimensions": [
+    1501,
+    1048
+  ],
+  "render_code": "print-renderer/rainbow-v615/rainbow24_integrated_3d_v615_review.py",
+  "digital_qa": {
+    "personalization_fit": "4/4",
+    "png_sample_qr": "4/4",
+    "a4_pdf_sample_qr": "1/1",
+    "one_connected_contour_candidate": true
+  },
+  "status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+  "visual_limitations": "Name, item and QR masks remain technical overlays and need final aesthetic QA; auto-extracted contour is not printer-certified. Source visual is derived and is not a pixel-identical original.",
+  "binary_assets_committed_to_github": false,
+  "commercial_release": {
+    "printer_cutline_certified": false,
+    "real_qr_allocation": false,
+    "paid_checkout": false,
+    "printing": false,
+    "dispatch": false
+  },
+  "space24_visual_approval_record": "print-renderer/space-v615/SPACE_21_24_VISUAL_REVIEW_GATE.json",
+  "visual_approval": {
+    "approved": true,
+    "date": "2026-12-10",
+    "scope": "Rainbow-24 compact V6.15 visual composition only; user-provided approval does not certify printer die-cut or authorize commercial release"
+  }
+}

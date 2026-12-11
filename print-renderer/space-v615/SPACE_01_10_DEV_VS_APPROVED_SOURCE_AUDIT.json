@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-06",
+  "development_branch": "development/v615-96-master-integration",
+  "review_branch": "review/v615-96-production-integration",
+  "method": "Visual side-by-side subject assessment of repository WebP rasters against user-supplied approved integrated 1254x1254 PNGs; Git blob SHA-1 compared across both branches. Subject match DOES NOT constitute pixel-exact or print-master certification.",
+  "summary": {
+    "both_branches_have_all_ten_standalone_and_theme_images": true,
+    "identical_git_blobs_across_branches": 20,
+    "print_master_subject_match_count": 9,
+    "print_master_subject_conflict_count": 1,
+    "theme_subject_match_count": 10,
+    "verified_exact_integrated_composite_from_repo": 0
+  },
+  "unresolved": "All 10 exact approved integrated PNGs are still absent from GitHub; they must be installed. Do not substitute theme thumbnails or standalone print masters. PNG approved visual is an illustration composition with placeholder text and non-live QR.",
+  "designs": [
+    {
+      "id": "SPACE-01",
+      "approved_visual_name": "SPACE EXPLORER",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-01_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "ddd75e6b9afbb987a43298fda3d039a18d9cf35302488fedfa3f3cf0bd54c0cb",
+      "standalone_master_path": "assets/print-masters/space/01.webp",
+      "standalone_master_git_blob_sha1": "eff5a3e02d6ac4e4d8b09c3546c6984b7eb75c33",
+      "theme_asset_path": "assets/themes/space/01.webp",
+      "theme_asset_git_blob_sha1": "957cdee18a7afb149cbffb4c287ec0a1c803f6c5",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/01.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-02",
+      "approved_visual_name": "SPACE GIRL",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-02_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "8f2ce157062e6eeecd4b2b51836439af0bddc4d00252fbeb5e526d8d92d86881",
+      "standalone_master_path": "assets/print-masters/space/02.webp",
+      "standalone_master_git_blob_sha1": "47c7ab568fb1158effe6ef7becc72202e2d5162f",
+      "theme_asset_path": "assets/themes/space/02.webp",
+      "theme_asset_git_blob_sha1": "48532dcaedd416f8252a84119afe64092dcd4559",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MISMATCH_BOY_INSTEAD_OF_APPROVED_GIRL",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/02.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "BLOCK_PRINT_MASTER_SPACE_02_INCORRECT_CHARACTER",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-03",
+      "approved_visual_name": "SPACE PUPPY",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-03_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "c9453bbc9acf688a65d5a7fbe305dece20b4a6d0b8c1e3ab247a939431bd5a15",
+      "standalone_master_path": "assets/print-masters/space/03.webp",
+      "standalone_master_git_blob_sha1": "b393ced5e2294fb3a1c082ed19ac9e980f142df4",
+      "theme_asset_path": "assets/themes/space/03.webp",
+      "theme_asset_git_blob_sha1": "2ac113ec4b076c9c30039fe06a13516c82170202",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/03.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-04",
+      "approved_visual_name": "SPACE ROBOT",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-04_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "039e31862c94a1306142361f4eb976eb411f480677a82793cdd4061c18540e30",
+      "standalone_master_path": "assets/print-masters/space/04.webp",
+      "standalone_master_git_blob_sha1": "5ece2c8679c3658c4cd6c4a4839b37e7688af829",
+      "theme_asset_path": "assets/themes/space/04.webp",
+      "theme_asset_git_blob_sha1": "1ffcd3895ffd7a5e4e1772ff34034437a8864ed9",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/04.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-05",
+      "approved_visual_name": "SPACE ALIEN",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-05_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "6934f7d0250cb889e95cec58455cf64573d2406b03289c94705f0d18b4449ba4",
+      "standalone_master_path": "assets/print-masters/space/05.webp",
+      "standalone_master_git_blob_sha1": "58e8c0d9834cfee66351af6a7a6d0255e8fecbcd",
+      "theme_asset_path": "assets/themes/space/05.webp",
+      "theme_asset_git_blob_sha1": "61e380fcaf40e633ec8af04ad8239a41c8da010c",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/05.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-06",
+      "approved_visual_name": "SPACE ROCKET",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-06_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "dd9be55efbb8a1a34e18f40ec3c7bfc823b0f2269a04799d02d141666cd72447",
+      "standalone_master_path": "assets/print-masters/space/06.webp",
+      "standalone_master_git_blob_sha1": "48a3537e0f5e91321cb31703c37d14114e1974d8",
+      "theme_asset_path": "assets/themes/space/06.webp",
+      "theme_asset_git_blob_sha1": "429fa415a83c88287d0ffbd991e672cccad303a1",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/06.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-07",
+      "approved_visual_name": "MOON ROVER",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-07_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "c21dca42a26e518be492341a4c3c65547caee29d02651dae528f6667767929cb",
+      "standalone_master_path": "assets/print-masters/space/07.webp",
+      "standalone_master_git_blob_sha1": "670257d74b6e52366fbe8fcef97634e437abc6a1",
+      "theme_asset_path": "assets/themes/space/07.webp",
+      "theme_asset_git_blob_sha1": "3e15545e1a763c4583e84f9d1325d87c2dc0523e",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/07.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-08",
+      "approved_visual_name": "JETPACK HERO",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-08_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "008909d6d87e5ed762205ce36568846cc32c9add9e052a14139517bb25de9057",
+      "standalone_master_path": "assets/print-masters/space/08.webp",
+      "standalone_master_git_blob_sha1": "1e233d6badafe1f48c6cc621dad62093ff2378b4",
+      "theme_asset_path": "assets/themes/space/08.webp",
+      "theme_asset_git_blob_sha1": "d75c1652a578d8e1371863739ca99cdc8bf17eb4",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/08.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-09",
+      "approved_visual_name": "SPACE SURFER",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-09_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "7b1a47521b9280124b5c9d7def27a016eb69d0a21b86a002a06924aa0d1b8833",
+      "standalone_master_path": "assets/print-masters/space/09.webp",
+      "standalone_master_git_blob_sha1": "1588bcedf0b671edcab85b3c2362ecebacd1e524",
+      "theme_asset_path": "assets/themes/space/09.webp",
+      "theme_asset_git_blob_sha1": "4dbdf05ad1a446b153270c4815c119082de012af",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/09.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    },
+    {
+      "id": "SPACE-10",
+      "approved_visual_name": "SPACE PILOT",
+      "approved_png": "print-renderer/space-v615/approved-visual-references/SPACE-10_APPROVED_VISUAL_REFERENCE.png",
+      "approved_png_sha256": "e9136a46f0b2d6898a78c488b22b225bced4c79363390d2caf1de3f18cd3764b",
+      "standalone_master_path": "assets/print-masters/space/10.webp",
+      "standalone_master_git_blob_sha1": "741740fc49bbf3f6ca3074546cc09f6fda183cde",
+      "theme_asset_path": "assets/themes/space/10.webp",
+      "theme_asset_git_blob_sha1": "e1898d1eb121daa71e958d6c0c117523c150079a",
+      "visual_subject_assessment": {
+        "standalone_master": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE",
+        "theme_asset": "SUBJECT_MATCH_ONLY_NOT_IDENTICAL_IMAGE"
+      },
+      "preferred_subject_reference": "assets/themes/space/10.webp",
+      "preferred_integrated_composite": "approved_png_only",
+      "status": "STANDALONE_SUBJECT_RELATED_NOT_APPROVED_COMPOSITE",
+      "flags": {
+        "commercial_print_approved": false,
+        "exact_composite_verified": false,
+        "approved_png_in_git": false
+      }
+    }
+  ],
+  "production": {
+    "real_qr": false,
+    "paid_checkout": false,
+    "commercial_printing": false,
+    "dispatch": false
+  }
+}

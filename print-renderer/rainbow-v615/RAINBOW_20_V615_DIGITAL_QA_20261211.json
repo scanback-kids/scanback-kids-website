@@ -1,0 +1,36 @@
+{
+  "design": "RAINBOW-20",
+  "title": "RAINBOW DREAM",
+  "original_file": "rainbow 20 Sparkling Rainbow Cloud Dream.webp",
+  "source_sha256": "2263262592f0e7ca9d34f54388da61d7d045d77300ba6bd9215496a8ba831a43",
+  "source_dimensions": [
+    1520,
+    1034
+  ],
+  "derived_visual_file": "a_vibrant_glossy_kawaii_3d_cartoon_sticker_design.png",
+  "derived_visual_sha256": "21174bce22d055e04229656ed53caf6c908f59abc7be1d045679f521763ed1ad",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_cases": 4,
+    "png_sample_qr_passes": 4,
+    "a4_pdf_sample_qr_passes": 1,
+    "connected_candidate_contour": 1,
+    "qr_mm_on_97mm_proof": 14.23,
+    "visual_cleanup": "item label placeholder ink overwritten"
+  },
+  "user_visual_approval": "APPROVED_2026-12-11",
+  "render_code": "print-renderer/rainbow-v615/rainbow20_integrated_3d_v615_review.py",
+  "source_and_derived_image_binaries_in_github": false,
+  "production": {
+    "commercial_printing": false,
+    "checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false,
+    "printer_diecut_certified": false
+  },
+  "rainbow21_visual_approval": "APPROVED_2026-12-11",
+  "approval_scope": "User approved RAINBOW-20 compact V6.15 visual composition only. Not printer certification or real QR activation."
+}
