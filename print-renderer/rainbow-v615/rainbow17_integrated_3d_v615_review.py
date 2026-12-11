@@ -53,7 +53,8 @@ def generate(source,visual,out):
     for name,item in CASES:
         im=base.copy();d=ImageDraw.Draw(im)
         d.rounded_rectangle(NAME,radius=42,fill="white")
-        d.rounded_rectangle(ITEM,radius=40,fill=(255,224,45))\n        d.rectangle((292,1216,375,1239),fill=(255,224,45))
+        d.rounded_rectangle(ITEM,radius=40,fill=(255,224,45))
+        d.rectangle((292,1216,375,1239),fill=(255,224,45))
         n=fit(d,name.upper(),NAME,63)
         i=fit(d,item.upper(),ITEM,43)
         d.rounded_rectangle(QR_PANEL,radius=12,fill="white")
