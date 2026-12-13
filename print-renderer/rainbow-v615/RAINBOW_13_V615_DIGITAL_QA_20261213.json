@@ -1,0 +1,36 @@
+{
+  "design_id": "RAINBOW-13",
+  "title": "FAIRY SWING",
+  "review_date": "2026-12-13",
+  "source_file": "Rainbow 13 Fairy Swing Adventure-2 (1).webp",
+  "source_sha256": "560f58e8ad671939ca66fff76d23f50965b63c2b8381e540b3b6dc9ed4669d38",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_highly_detailed_colorful_glossy_3d_cartoon_sti.png",
+  "derived_visual_sha256": "d31a006c32de3f73097778a1891896eb870bf9c9232637d865ed89ada140f9f4",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "renderer": "print-renderer/rainbow-v615/rainbow13_integrated_3d_v615_review.py",
+  "digital_qa": {
+    "personalization_cases": 4,
+    "png_demo_qr_scans": 4,
+    "a4_pdf_demo_qr_scans": 1,
+    "connected_provisional_contour": 1,
+    "qr_size_at_97mm_mm": 14.23,
+    "physical_print_scan": false
+  },
+  "visual_approval": "PENDING",
+  "note": "Integrated Fairy Swing sticker is derived from source, not pixel identical original. Editable label panel styling and diecut contour must be user/printer reviewed. QR is demo-only. Source and proof binaries local, not committed to GitHub.",
+  "prior_approval": "Rainbow-14 Mermaid Magic visually approved by user 2026-12-13",
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false,
+    "printer_cutline_certified": false
+  }
+}
