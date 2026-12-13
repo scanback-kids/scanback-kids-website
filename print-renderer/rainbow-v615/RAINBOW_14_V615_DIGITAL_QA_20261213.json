@@ -1,0 +1,37 @@
+{
+  "design_id": "RAINBOW-14",
+  "title": "MERMAID MAGIC",
+  "review_date": "2026-12-13",
+  "source_file": "Rainbow 14 Sparkling Mermaid and Rainbow Reef.webp",
+  "source_sha256": "b3d143ad30096bf53694e5ac0a60211af1b9f138a22c986b48718a4e01677eb7",
+  "source_dimensions": [
+    1024,
+    1536
+  ],
+  "derived_visual_file": "a_vibrant_glossy_high_detail_cartoon_3d_style_st.png",
+  "derived_visual_sha256": "dcaa54f1218a81eacafd76654c434906d5db39dc8ba88653a1e3f19ca37c8ed2",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "name_item_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "connected_candidate_contour": 1,
+    "qr_size_at_97mm_mm": 16.09,
+    "physical_print_and_scan": "NOT_TESTED"
+  },
+  "visual_approval": "PENDING",
+  "renderer": "print-renderer/rainbow-v615/rainbow14_integrated_3d_v615_review.py",
+  "notes": "Digital proof is derived from original artwork, not pixel-identical historical composite. Programmatic panels are readable but their glossy integration remains subject to final visual review. Cutline is a provisional digital silhouette; no printer certification.",
+  "source_and_proof_binaries_committed_to_github": false,
+  "production": {
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "commercial_printing": false,
+    "dispatch": false,
+    "printer_cutline_certified": false
+  },
+  "previous_approval": "Rainbow-15 Swan Princess visual approved on 2026-12-13."
+}
