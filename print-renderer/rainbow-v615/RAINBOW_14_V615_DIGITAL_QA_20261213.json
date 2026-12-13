@@ -22,7 +22,7 @@
     "qr_size_at_97mm_mm": 16.09,
     "physical_print_and_scan": "NOT_TESTED"
   },
-  "visual_approval": "PENDING",
+  "visual_approval": "APPROVED_2026-12-13",
   "renderer": "print-renderer/rainbow-v615/rainbow14_integrated_3d_v615_review.py",
   "notes": "Digital proof is derived from original artwork, not pixel-identical historical composite. Programmatic panels are readable but their glossy integration remains subject to final visual review. Cutline is a provisional digital silhouette; no printer certification.",
   "source_and_proof_binaries_committed_to_github": false,
@@ -33,5 +33,6 @@
     "dispatch": false,
     "printer_cutline_certified": false
   },
-  "previous_approval": "Rainbow-15 Swan Princess visual approved on 2026-12-13."
+  "previous_approval": "Rainbow-15 Swan Princess visual approved on 2026-12-13.",
+  "approval_scope": "User-approved compact V6.15 visual composition only, not commercial printing, cutter certification, real QR allocation or dispatch"
 }
