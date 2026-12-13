@@ -23,7 +23,7 @@
     "qr_size_at_97mm_mm": 14.23,
     "physical_print_scan": false
   },
-  "visual_approval": "PENDING",
+  "visual_approval": "APPROVED_2026-12-13",
   "note": "Integrated Fairy Swing sticker is derived from source, not pixel identical original. Editable label panel styling and diecut contour must be user/printer reviewed. QR is demo-only. Source and proof binaries local, not committed to GitHub.",
   "prior_approval": "Rainbow-14 Mermaid Magic visually approved by user 2026-12-13",
   "production": {
@@ -32,5 +32,6 @@
     "real_customer_qr": false,
     "dispatch": false,
     "printer_cutline_certified": false
-  }
+  },
+  "approval_scope": "Compact V6.15 visual composition only; does not authorize production printing, live customer QR, paid checkout or dispatch."
 }
