@@ -23,7 +23,7 @@
     "pdf_rendered_for_inspection": true,
     "physical_print_scan": false
   },
-  "user_visual_approval": "PENDING",
+  "user_visual_approval": "APPROVED_2026-12-13",
   "renderer": "print-renderer/rainbow-v615/rainbow12_integrated_3d_v615_review.py",
   "notes": "Derived integrated illustration is not an exact historical original composite. Programmatic opaque white/yellow name/item masks and QR panel are verified digitally but require visual review of glossy integration. Provisional contour not certified as commercial cutter path. Source and generated PNG/PDF binaries are in a local ZIP, not in GitHub.",
   "source_and_proof_binaries_committed_to_github": false,
@@ -34,5 +34,6 @@
     "real_customer_qr": false,
     "dispatch": false,
     "printer_cutline_certified": false
-  }
+  },
+  "approval_scope": "RAINBOW-12 Unicorn Hug compact V6.15 visual composition only; no commercial master certification"
 }
