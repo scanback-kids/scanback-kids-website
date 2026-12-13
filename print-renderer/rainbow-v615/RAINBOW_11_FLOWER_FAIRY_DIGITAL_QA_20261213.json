@@ -20,12 +20,13 @@
     "status": "NEEDS_REVIEW",
     "note": "Current replacement white QR and flat name/item masks do not fully preserve embossed glossy V6.15 integration; source-to-derived composite is an artistic adaptation, not pixel-identical historical master."
   },
-  "approval": "PENDING",
+  "approval": "APPROVED_VISUAL_2026-12-13",
   "commercial_release": {
     "real_customer_qr": false,
     "commercial_printing": false,
     "paid_checkout": false,
     "dispatch": false
   },
-  "assets": "Local ZIP with PNG, PDF and QA json; binaries not committed to GitHub"
+  "assets": "Local ZIP with PNG, PDF and QA json; binaries not committed to GitHub",
+  "approval_scope": "User approval of compact V6.15 visual composition only; does not certify printer cutline or production QR"
 }
