@@ -20,7 +20,7 @@
     "a4_pdf_demonstration_qr_scans": 1,
     "connected_contour_candidate": 1
   },
-  "visual_approval": "PENDING",
+  "visual_approval": "APPROVED_2026-12-13",
   "notes": "Source identity locked, digital checks passed, but flat editable overlays require visual approval and cutline is not printer-certified. Derived image is not pixel-identical original. Image binaries remain local review artifacts.",
   "renderer": "print-renderer/rainbow-v615/rainbow15_integrated_3d_v615_review.py",
   "production": {
@@ -29,5 +29,6 @@
     "paid_checkout": false,
     "dispatch": false,
     "printer_cutline_certified": false
-  }
+  },
+  "approval_scope": "User approved RAINBOW-15 compact V6.15 visual only, NOT physical print, real QR or cutter certification."
 }
