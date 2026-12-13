@@ -1,0 +1,31 @@
+{
+  "design_id": "RAINBOW-11",
+  "title": "FLOWER FAIRY",
+  "qa_date": "2026-12-13",
+  "source_file": "rainbow 11 Joyful Fairy Flying Through a Sparkling Sky.webp",
+  "source_sha256": "19f3785d8c8c3f281ff347aeb97728abf367dcc733fd446fae7ca29433996602",
+  "generated_composition_sha256": "ad5bde91ddc77bda7263394217cefcb4813303c55370e1295b7dedd0ab9ffec3",
+  "digital_qa": {
+    "initial_generated_qr_decodes": false,
+    "corrected_demonstration_qr_decodes_in_cropped_pngs": 4,
+    "corrected_demonstration_qr_decodes_in_cropped_rendered_a4_pdf": 1,
+    "personalization_fit_cases": 4,
+    "qr_width_on_97mm_sticker_mm": 15.01,
+    "connected_provisional_foreground_candidate": true,
+    "printer_cutline_certified": false,
+    "full_png_qr_decode": "NOT_CONFIRMED - cropped region passed",
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "visual_review": {
+    "status": "NEEDS_REVIEW",
+    "note": "Current replacement white QR and flat name/item masks do not fully preserve embossed glossy V6.15 integration; source-to-derived composite is an artistic adaptation, not pixel-identical historical master."
+  },
+  "approval": "PENDING",
+  "commercial_release": {
+    "real_customer_qr": false,
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "dispatch": false
+  },
+  "assets": "Local ZIP with PNG, PDF and QA json; binaries not committed to GitHub"
+}
