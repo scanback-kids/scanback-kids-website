@@ -1,0 +1,38 @@
+{
+  "design_id": "RAINBOW-12",
+  "title": "UNICORN HUG",
+  "review_date": "2026-12-13",
+  "original_source": "Rainbow 12 Fairy and Unicorn Meadow Hug-1 (1).webp",
+  "source_sha256": "4a74187be4d6ca1b73b03d28eadd6c9699eeb825cf01ad398b5880f43df1f802",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual": "a_vibrant_glossy_highly_detailed_cartoon_sticker.png",
+  "derived_sha256": "bf0b67d1afe50911e0c5feb00fc59c93487e2b3d3126dcb50de0193130e9fefa",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalized_name_item_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "connected_candidate_contour": 1,
+    "qr_size_at_97mm_mm": 14.23,
+    "pdf_rendered_for_inspection": true,
+    "physical_print_scan": false
+  },
+  "user_visual_approval": "PENDING",
+  "renderer": "print-renderer/rainbow-v615/rainbow12_integrated_3d_v615_review.py",
+  "notes": "Derived integrated illustration is not an exact historical original composite. Programmatic opaque white/yellow name/item masks and QR panel are verified digitally but require visual review of glossy integration. Provisional contour not certified as commercial cutter path. Source and generated PNG/PDF binaries are in a local ZIP, not in GitHub.",
+  "source_and_proof_binaries_committed_to_github": false,
+  "previous_visual_approval": "RAINBOW-13 Fairy Swing APPROVED_2026-12-13",
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false,
+    "printer_cutline_certified": false
+  }
+}
