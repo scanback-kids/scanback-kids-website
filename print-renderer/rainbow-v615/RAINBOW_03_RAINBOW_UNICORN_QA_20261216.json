@@ -25,7 +25,7 @@
     "physical_print_scan": "NOT_TESTED"
   },
   "review_renderer": "print-renderer/rainbow-v615/rainbow03_rainbow_unicorn_v615_review.py",
-  "user_visual_approval": "PENDING",
+  "user_visual_approval": "APPROVED_COMPACT_V615_VISUAL_2026-12-16",
   "prior_approval": "Rainbow-04 Star Fairy visual composition approved on 2026-12-16",
   "original_and_generated_artwork_binaries_committed_to_github": false,
   "note": "Artwork is a derived 3D integration candidate, not pixel-identical to original. Machine-readable QR is DEMONSTRATION ONLY. Review visual layout and labels before final sign-off.",
@@ -34,5 +34,6 @@
     "checkout": false,
     "real_customer_qr": false,
     "dispatch": false
-  }
+  },
+  "approval_scope": "Visual composition only. Commercial printing, real customer QR, checkout, printer die-cut certification and dispatch not authorized."
 }
