@@ -1,0 +1,35 @@
+{
+  "design_id": "RAINBOW-05",
+  "title": "MAGIC BUNNY",
+  "qa_date": "2026-12-16",
+  "original_file": "Rainbow 5 ChatGPT Image Oct 29, 2026, 02_13_27 AM-5.webp",
+  "original_sha256": "e692d6bf4f02ca93fb4d6f294664867581e8a6bb2cb5405f905d62f60f2713af",
+  "original_dimensions": [
+    1122,
+    1402
+  ],
+  "integrated_visual_sha256": "dc200b77c375ec522750c208e7f71d51f62c9d9be97fd3899c7b583e1dee959d",
+  "integrated_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalized_label_cases": 4,
+    "qr_cropped_png_decodes": 4,
+    "qr_a4_pdf_decodes": 1,
+    "qr_width_on_97mm_mm": 16.71,
+    "final_visual_approval": "PENDING",
+    "physical_print_scan": "NOT_TESTED",
+    "printer_cutline": "NOT_CERTIFIED"
+  },
+  "renderer": "print-renderer/rainbow-v615/rainbow05_magic_bunny_v615_review.py",
+  "binary_artwork_committed_to_github": false,
+  "previous_approval": "RAINBOW-06 approved visually by user 2026-12-16",
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "note": "This is a source-derived digital review candidate, not an exact previously certified production master. QR uses example.com demo only. Generated PNG/PDF in downloadable ZIP, not GitHub production artwork."
+}
