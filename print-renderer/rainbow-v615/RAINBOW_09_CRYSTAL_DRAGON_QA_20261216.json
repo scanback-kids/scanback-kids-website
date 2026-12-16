@@ -31,5 +31,7 @@
     "real_qr_allocation": false,
     "dispatch": false
   },
-  "preceding_approval": "RAINBOW-10 Fairy Tea Party approved visually; no physical print release"
+  "preceding_approval": "RAINBOW-10 Fairy Tea Party approved visually; no physical print release",
+  "visual_approval": "APPROVED_2026-12-16",
+  "approval_scope": "User approved Rainbow-09 compact V6.15 visual composition; not physical print, real QR, paid checkout or dispatch."
 }
