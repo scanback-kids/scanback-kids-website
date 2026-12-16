@@ -1,0 +1,35 @@
+{
+  "design_id": "RAINBOW-04",
+  "title": "STAR FAIRY",
+  "qa_date": "2026-12-16",
+  "source_file": "Rainbow 4 ChatGPT Image Oct 29, 2026, 02_13_23 AM-4.webp",
+  "source_sha256": "8daf2033ac4b9ccb612863ebba61114449257b7c2a2f009e1c279141ad4bfd2e",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_vibrant_glossy_highly_detailed_kawaii_cartoon.png",
+  "derived_visual_sha256": "4829e83b3fb45066b4ce908ad4bbfb3280fb9467936ba13d48ff7dfed227bc75",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_fit_cases": 4,
+    "cropped_png_demonstration_qr_decodes": 4,
+    "a4_pdf_demonstration_qr_decodes": 1,
+    "qr_width_at_97mm_mm": 16.71,
+    "physical_print_scan": "NOT_TESTED",
+    "printer_cutline": "NOT_CERTIFIED"
+  },
+  "visual_approval": "PENDING_USER",
+  "renderer": "print-renderer/rainbow-v615/rainbow04_star_fairy_v615_review.py",
+  "original_and_derived_binaries_committed_to_github": false,
+  "previous_approval": "RAINBOW-05 Magic Bunny compact V6.15 visually approved 2026-12-16",
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  }
+}
