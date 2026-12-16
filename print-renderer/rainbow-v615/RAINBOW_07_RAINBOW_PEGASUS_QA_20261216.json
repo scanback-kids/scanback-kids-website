@@ -21,7 +21,7 @@
     "pdf_open_test": "PASS",
     "png_open_test": "PASS"
   },
-  "approval_status": "PENDING_USER_VISUAL_APPROVAL",
+  "approval_status": "USER_APPROVED_COMPACT_V615_VISUAL",
   "prior_approval": "Rainbow-08 Moonlight Owl user visual approved 2026-12-16",
   "print_status": "NOT FOR DISPATCH",
   "physical_scan": "NOT_TESTED",
@@ -33,5 +33,7 @@
     "paid_checkout": false,
     "real_customer_qr": false,
     "dispatch": false
-  }
+  },
+  "visual_approval_date": "2026-12-16",
+  "visual_approval_scope": "Visual composition only; not authorization for printer-certified cutline, real customer QR, checkout or dispatch."
 }
