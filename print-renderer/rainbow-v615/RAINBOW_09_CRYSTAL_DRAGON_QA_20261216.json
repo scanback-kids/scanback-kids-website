@@ -1,0 +1,35 @@
+{
+  "design_id": "RAINBOW-09",
+  "title": "CRYSTAL DRAGON",
+  "date": "2026-12-16",
+  "source_file": "Rainbow 9 ChatGPT Image Oct 29, 2026, 02_13_39 AM-9(1).webp",
+  "source_sha256": "65d7e6974813a5304447ee75356c4c8d1b4901d596d5f20d71e3686e0f05fadf",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_composite_file": "a_colorful_glossy_high_detail_cartoon_sticker_il.png",
+  "derived_sha256": "08f062c35e7acb0406bafefd7ab931777181627881776213febff90f7a6fe888",
+  "derived_dimensions": [
+    1218,
+    1292
+  ],
+  "qa": {
+    "four_personalized_name_item_tests": "PASS",
+    "four_png_demonstration_qr_scans": "PASS",
+    "a4_pdf_demonstration_qr_scan": "PASS",
+    "qr_nominal_width_mm": 17.2,
+    "source_identity": "HASH_VERIFIED",
+    "connected_diecut": "NOT_PRINTER_CERTIFIED",
+    "visual_composition": "AWAITING_USER_APPROVAL",
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "artwork_binary_git_status": "NOT_COMMITTED - downloadable local proof ZIP",
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_qr_allocation": false,
+    "dispatch": false
+  },
+  "preceding_approval": "RAINBOW-10 Fairy Tea Party approved visually; no physical print release"
+}
