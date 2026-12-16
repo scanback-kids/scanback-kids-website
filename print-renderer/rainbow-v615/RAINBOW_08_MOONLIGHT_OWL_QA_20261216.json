@@ -43,7 +43,7 @@
     "qr_a4_pdf_region_decode_passes": 1,
     "qr_print_width_mm": 16.71
   },
-  "artwork_status": "AWAITING_USER_VISUAL_APPROVAL",
+  "artwork_status": "USER_APPROVED_V615_VISUAL",
   "qr_status": "DEMO_ONLY",
   "physical_print_scan": "NOT_TESTED",
   "diecut_certification": "NOT_CERTIFIED",
@@ -54,5 +54,7 @@
     "real_customer_qr_allocation": false,
     "dispatch": false
   },
-  "prior_approval": "RAINBOW-09 compact V6.15 visual composition approved by user 2026-12-16"
+  "prior_approval": "RAINBOW-09 compact V6.15 visual composition approved by user 2026-12-16",
+  "visual_approval_date": "2026-12-16",
+  "visual_approval_scope": "Compact V6.15 visual composition only; commercial print certification and dispatch remain prohibited"
 }
