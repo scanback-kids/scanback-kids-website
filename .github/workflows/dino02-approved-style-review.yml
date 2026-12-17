@@ -1,0 +1,37 @@
+name: DINO-02 purple Triceratops V6.15 single-design QA
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - print-renderer/dino-v615/dino02_match_approved_v615_style.py
+      - .github/workflows/dino02-approved-style-review.yml
+      - print-renderer/dino-v615/verify_dino02_print_gates.py
+permissions:
+  contents: read
+jobs:
+  dino02:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install QA dependencies
+        run: python -m pip install Pillow numpy opencv-python-headless qrcode pymupdf reportlab
+      - name: Render approved purple Triceratops in approved V6.15 illustrated nameplates
+        run: python print-renderer/dino-v615/dino02_match_approved_v615_style.py
+      - name: Independent DINO-02 PDF scan and contour checks
+        run: python print-renderer/dino-v615/verify_dino02_print_gates.py
+      - name: Upload review-only DINO-02 artwork and A4 proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_02_V615_STYLE_REVIEW_NOT_APPROVED
+          path: print-renderer/dino-v615/dino02-approved-style-output/
+          if-no-files-found: warn
+          retention-days: 30

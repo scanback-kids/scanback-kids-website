@@ -1,0 +1,39 @@
+{
+  "design_id": "RAINBOW-17",
+  "title": "FAIRY GARDEN",
+  "source_file": "rainbow 17 Enchanted Fairy Garden Princess.webp",
+  "source_sha256": "2d581d72a76f601af3d55d5abd233c1e7ab1cee8f2536abdfc7f98c6b4e27028",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_vibrant_glossy_highly_detailed_cartoon_sticker.png",
+  "derived_visual_sha256": "4c6b608e08178330850b18fd8546f8cb5e0a04bf04bbd8e073d1e9f477597590",
+  "derived_dimensions": [
+    1123,
+    1400
+  ],
+  "digital_qa": {
+    "name_and_item_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "connected_provisional_contour": 1,
+    "physical_print_and_scan": "NOT_TESTED",
+    "a4_render_inspected": true
+  },
+  "approval": {
+    "rainbow18": "APPROVED_VISUAL_2026-12-11",
+    "rainbow17": "APPROVED_VISUAL_2026-12-11",
+    "scope": "Compact V6.15 visual composition only, not printer cutline, commercial output, or dispatch"
+  },
+  "renderer": "print-renderer/rainbow-v615/rainbow17_integrated_3d_v615_review.py",
+  "binary_assets_committed_to_github": false,
+  "visual_notes": "Name and item fields are editable digital overlay regions; integrated aesthetic requires user review. Demo QR only. SVG outline is provisional, not printer-certified.",
+  "production": {
+    "commercial_printing": false,
+    "real_customer_qr": false,
+    "checkout": false,
+    "dispatch": false,
+    "printer_diecut_certified": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "design_id": "RAINBOW-19",
+  "title": "UNICORN DREAMS",
+  "review_date": "2026-12-11",
+  "original_file": "Rainbow 19 Dreamy Fairy and Unicorn Slumber.webp",
+  "original_sha256": "c2a6d10d68d86a1746e5fd5aff5c0c78dc6a9b3d00c40a4c3aebe104348db544",
+  "original_dimensions": [
+    1520,
+    1034
+  ],
+  "derived_visual_file": "a_vibrant_glossy_high_detail_3d_cartoon_sticker.png",
+  "derived_visual_sha256": "b2b1785b002e94e75f0e27267c2ac5dc439b2d6de77a9c5dcb80adbd946312f7",
+  "derived_dimensions": [
+    1319,
+    1193
+  ],
+  "digital_qa": {
+    "name_item_fit_cases": 4,
+    "png_sample_qr_scans": 4,
+    "a4_pdf_sample_qr_scans": 1,
+    "connected_candidate_contour": 1,
+    "qa_status": "PASS_DIGITAL",
+    "visual_review": "PENDING",
+    "visual_note": "Flat programmatic editable field overlays need visual harmonization with 3D border before commercial approval"
+  },
+  "visual_approval": "APPROVED_2026-12-11",
+  "github_renderer": "print-renderer/rainbow-v615/rainbow19_integrated_3d_v615_review.py",
+  "source_and_derived_image_binaries_in_github": false,
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_qr_allocation": false,
+    "dispatch": false,
+    "printer_diecut_certified": false
+  },
+  "prior_approval": "Rainbow-20 user visually approved on 2026-12-11",
+  "approval_scope": "Compact V6.15 visual composition only, not commercial cutline, real QR, checkout or dispatch"
+}

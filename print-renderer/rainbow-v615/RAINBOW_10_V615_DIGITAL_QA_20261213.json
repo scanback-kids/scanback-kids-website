@@ -1,0 +1,38 @@
+{
+  "design_id": "RAINBOW-10",
+  "title": "FAIRY TEA PARTY",
+  "date": "2026-12-13",
+  "original_file": "Rainbow 10 Sparkling Rainbow Fairy Tea Party.webp",
+  "source_sha256": "a8e861f756050576a0c3c2e827308d9b506ad72578e9a7dad604279f72c099ce",
+  "source_dimensions": [
+    1086,
+    1448
+  ],
+  "generated_composition_file": "a_bright_highly_detailed_colorful_cartoon_chibi.png",
+  "generated_sha256": "98e58df53d1adc1d1364edb6223e7cee40c0b5838799cce81bc5e94e295650b6",
+  "generated_dimensions": [
+    1254,
+    1254
+  ],
+  "local_qa_script": "build_rainbow10_finalqa.py",
+  "renderer_code": "print-renderer/rainbow-v615/rainbow10_integrated_3d_v615_review.py",
+  "qa": {
+    "name_item_fit_cases": 4,
+    "png_demo_qr_cropped_region_decodes": 4,
+    "a4_pdf_demo_qr_region_decodes": 1,
+    "qr_nominal_width_at_97mm_mm": 15.01,
+    "provisional_connected_contour": true,
+    "printer_certification": false,
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "visual_status": "AWAITING_USER_VISUAL_APPROVAL",
+  "notes": "Derived design from source; not exact historical composite. Name/item/QR masks digitally valid but flatter than embossed aesthetic, pending visual approval. Source and proof image binaries are local only, not committed to GitHub. Demo QR only.",
+  "commercial_release": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "visual_approval": "APPROVED_2026-12-16",
+  "visual_approval_scope": "User approves Rainbow-10 compact V6.15 visual composition only; real QR, physical print, die-cut and dispatch still prohibited."
+}

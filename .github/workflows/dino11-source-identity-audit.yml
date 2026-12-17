@@ -1,0 +1,30 @@
+name: DINO-11 approved historical artwork identity audit
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - print-renderer/dino-v615/dino11_reference_art_audit.py
+      - .github/workflows/dino11-source-identity-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Compare V6.15 original 11 and current catalog 11
+        run: python print-renderer/dino-v615/dino11_reference_art_audit.py
+      - name: Export reference and suspect art for visual comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO11_ORIGINAL_BLUE_ANKYLOSAURUS_IDENTITY_AUDIT
+          path: print-renderer/dino-v615/dino11-reference-audit/
+          retention-days: 30

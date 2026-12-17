@@ -1,0 +1,38 @@
+{
+  "design_id": "RAINBOW-06",
+  "title": "MERMAID UNICORN",
+  "qa_date": "2026-12-16",
+  "original_source": "Rainbow 6 ChatGPT Image Oct 29, 2026, 02_13_30 AM-6.webp",
+  "original_sha256": "6a329999b42b055ba11d49020d5333d31958bf217352b70d4471c59b66455e29",
+  "original_size": [
+    1122,
+    1402
+  ],
+  "integrated_visual_sha256": "d420d3d0080ef63b30e3a551fd7f3dc2f678a3dde4cfb7f832075d83fe26abfb",
+  "integrated_visual_size": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "name_item_fit_cases": 4,
+    "cropped_png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "qr_size_at_97mm_mm": 16.71,
+    "pdf_open": "PASS",
+    "zip_integrity": "PASS",
+    "printer_cutline": "NOT_CERTIFIED",
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "user_visual_approval": "APPROVED_2026-12-16",
+  "review_code": "print-renderer/rainbow-v615/rainbow06_mermaid_unicorn_v615_review.py",
+  "source_and_visual_binaries_in_git": false,
+  "visual_note": "Label panels and QR are integrated for digital review; final visual exact-match and cutter path still require approval.",
+  "prior_approval": "Rainbow-07 Rainbow Pegasus visual approved 2026-12-16",
+  "production": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "approval_scope": "Compact V6.15 visual composition only; printer certified die-cut, real customer QR, paid checkout and dispatch remain blocked."
+}

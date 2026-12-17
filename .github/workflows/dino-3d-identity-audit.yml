@@ -1,0 +1,28 @@
+name: Audit standalone 3D Dinosaur master identities 17-24
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/v615-96-production-integration]
+    paths:
+      - print-renderer/dino-v615/audit_registered_3d_identity_17_24.py
+      - .github/workflows/dino-3d-identity-audit.yml
+permissions:
+  contents: read
+jobs:
+  identity-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Produce contact sheet of SHA-verified registered 3D standalone artwork
+        run: python print-renderer/dino-v615/audit_registered_3d_identity_17_24.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DINO_17_24_STANDALONE_3D_IDENTITY_AUDIT
+          path: print-renderer/dino-v615/dino-3d-identity-audit/
+          retention-days: 30

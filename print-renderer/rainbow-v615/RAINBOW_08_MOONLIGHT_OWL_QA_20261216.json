@@ -1,0 +1,60 @@
+{
+  "design_id": "RAINBOW-08",
+  "title": "MOONLIGHT OWL",
+  "source_filename": "Rainbow 8 ChatGPT Image Oct 29, 2026, 02_13_36 AM-8.webp",
+  "source_sha256": "d668043a0214048b82a0b122b2f24716ecce3856e2c1f1b3eb3276be8259ec1f",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "integrated_visual_sha256": "a524266891dfba5ad6ff34a7cbbf8cca7ec8e15e311fc3de822623c1b1c2c343",
+  "integrated_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "label_coordinates": {
+    "name": [
+      205,
+      915,
+      741,
+      1028
+    ],
+    "item": [
+      264,
+      1076,
+      724,
+      1154
+    ],
+    "qr_white_panel": [
+      770,
+      898,
+      1030,
+      1155
+    ],
+    "qr_origin": [
+      791,
+      918
+    ],
+    "qr_pixel_size": 216
+  },
+  "digital_qa": {
+    "personalization_fit_cases": 4,
+    "qr_png_region_decode_passes": 4,
+    "qr_a4_pdf_region_decode_passes": 1,
+    "qr_print_width_mm": 16.71
+  },
+  "artwork_status": "USER_APPROVED_V615_VISUAL",
+  "qr_status": "DEMO_ONLY",
+  "physical_print_scan": "NOT_TESTED",
+  "diecut_certification": "NOT_CERTIFIED",
+  "asset_binaries_committed": false,
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr_allocation": false,
+    "dispatch": false
+  },
+  "prior_approval": "RAINBOW-09 compact V6.15 visual composition approved by user 2026-12-16",
+  "visual_approval_date": "2026-12-16",
+  "visual_approval_scope": "Compact V6.15 visual composition only; commercial print certification and dispatch remain prohibited"
+}
