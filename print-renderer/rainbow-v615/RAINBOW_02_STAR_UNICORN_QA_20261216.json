@@ -26,7 +26,7 @@
     "printer_diecut_certified": false,
     "physical_print_scan": "NOT_TESTED"
   },
-  "approval": "PENDING_USER_VISUAL_APPROVAL",
+  "approval": "USER_APPROVED_COMPACT_V615_VISUAL_2026-12-17",
   "prior_approval": "RAINBOW-03 approved visually 2026-12-16",
   "binary_assets_committed_to_github": false,
   "release_gates": {
@@ -35,5 +35,6 @@
     "real_customer_qr": false,
     "dispatch": false
   },
-  "note": "Source-derived integrated 3D sticker, not pixel-exact historical original. Test QR uses example.com review URL; demonstration only."
+  "note": "Source-derived integrated 3D sticker, not pixel-exact historical original. Test QR uses example.com review URL; demonstration only.",
+  "approval_scope": "Visual composition only; no live customer QR, commercial printing, paid checkout, printer cutline or dispatch authorized."
 }
