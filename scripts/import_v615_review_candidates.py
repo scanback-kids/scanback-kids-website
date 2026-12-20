@@ -4,8 +4,7 @@
 Does not touch production assets, activate checkout, or assert printer approval.
 Run only on the protected integration branch.
 """
-import argparse, hashlib, io, json, pathlib, shutil, subprocess, sys, zipfile
-from PIL import Image
+import argparse, hashlib, json, pathlib, subprocess, zipfile
 
 BRANCH="integration/production-v615-gated-20261220"
 ALLOWED_THEMES={"space","rainbow","dino","sports"}
@@ -40,8 +39,8 @@ def main():
             content=z.read(src)
             if hashlib.sha256(content).hexdigest()!=e["sha256"]:raise ValueError("SHA mismatch "+design)
             if len(content)!=e["byte_size"]:raise ValueError("Size mismatch "+design)
-            with Image.open(io.BytesIO(content)) as im:
-                im.verify()
+            if not content.startswith(b'\x89PNG\r\n\x1a\n'):
+                raise ValueError('Not a PNG: '+design)
             target=repo/"assets"/"v615-review-candidates"/theme.lower()/f"{number}.png"
             if not args.verify_only:
                 target.parent.mkdir(parents=True,exist_ok=True)
