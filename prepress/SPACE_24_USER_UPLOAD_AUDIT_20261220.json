@@ -1,0 +1,56 @@
+{
+  "audit_date": "2026-12-20",
+  "input": "user-provided space integrated artwork.zip",
+  "source_sha256": "",
+  "scope": "Space Adventure designs 01-24",
+  "files": {
+    "png_designs": 24,
+    "a4_pdf_designs": 24,
+    "nested_01_10_zip_valid": true
+  },
+  "independent_scan": {
+    "decoded_png_qrs": 23,
+    "total": 24,
+    "failed": [
+      "SPACE-16"
+    ],
+    "space_09_retested_pass": true
+  },
+  "verified_binary_matches": [
+    "SPACE-11",
+    "SPACE-12",
+    "SPACE-13",
+    "SPACE-14"
+  ],
+  "review_issues": {
+    "SPACE-16": [
+      "QR pattern detected but cannot decode",
+      "NAME and ITEM NAME placeholders instead of populated fields"
+    ],
+    "SPACE-23": [
+      "SAMPLE text visible inside QR box",
+      "Generic SPACE-23 title instead of design name"
+    ],
+    "SPACE-01..10": [
+      "Batch report states historical generator not recovered",
+      "Visual overlay review pending"
+    ]
+  },
+  "pending_checks": [
+    "Exact approval-to-binary hashes for all 96",
+    "All themes original master identity and binary integration",
+    "Real customer QR rather than demo URL",
+    "Printer-certified diecut and 97mm scaling",
+    "A4 source vs rendered and physical scan",
+    "Regression test storefront/dashboard/finder/orders",
+    "Checkout and dispatch explicit launch approval"
+  ],
+  "production_release": {
+    "authorized": false,
+    "checkout_enabled": false,
+    "printing_enabled": false,
+    "dispatch_enabled": false,
+    "real_customer_qr_allocation_enabled": false
+  },
+  "note": "QA record only. Do not merge the 409-commit review branch or activate commercial features based on presence of artwork files."
+}
