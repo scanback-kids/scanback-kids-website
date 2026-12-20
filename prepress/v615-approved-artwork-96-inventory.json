@@ -11,30 +11,6 @@
     "RAINBOW-12",
     "RAINBOW-17",
     "RAINBOW-21",
-    "SPORTS-01",
-    "SPORTS-02",
-    "SPORTS-03",
-    "SPORTS-04",
-    "SPORTS-05",
-    "SPORTS-06",
-    "SPORTS-07",
-    "SPORTS-08",
-    "SPORTS-09",
-    "SPORTS-10",
-    "SPORTS-11",
-    "SPORTS-12",
-    "SPORTS-13",
-    "SPORTS-14",
-    "SPORTS-15",
-    "SPORTS-16",
-    "SPORTS-17",
-    "SPORTS-18",
-    "SPORTS-19",
-    "SPORTS-20",
-    "SPORTS-21",
-    "SPORTS-22",
-    "SPORTS-23",
-    "SPORTS-24",
     "DINO-01",
     "DINO-02",
     "DINO-03",
@@ -64,7 +40,8 @@
     "All 96 ORIGINAL masters are referenced from the existing review branch; they are NOT the 96 integrated PNG files.",
     "Source binaries for 24 Space and 21 Rainbow recovered composites reside in the uploaded/local archive, not yet in GitHub as exact reviewed PNGs.",
     "Hash prefixes are for inventory only, not sufficient for full SHA-256 certification.",
-    "No changes to commercial printing, checkout, QR allocation or dispatch."
+    "No changes to commercial printing, checkout, QR allocation or dispatch.",
+    "24 exact Sports 95mm QA artwork PNGs now staged at assets/v615-review-candidates/sports after verifying SHA-256 manifest and comparing exact Git blob SHA across 24 files; they are not printer-approved."
   ],
   "release_gates": {
     "commercial_printing": false,
@@ -678,336 +655,460 @@
       "theme": "sports",
       "index": 1,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/01.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/01.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/01.png",
+      "qa_stage_git_blob_sha": "3fe918a72e27bc1b983699eed9ef7c55966b12c4"
     },
     {
       "id": "SPORTS-02",
       "theme": "sports",
       "index": 2,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/02.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/02.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/02.png",
+      "qa_stage_git_blob_sha": "a34a1e04e649ebff078d17b15b4d48c3b1a2e7ad"
     },
     {
       "id": "SPORTS-03",
       "theme": "sports",
       "index": 3,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/03.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/03.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/03.png",
+      "qa_stage_git_blob_sha": "da555334685077ec02ba17147c85fcd9eaee4810"
     },
     {
       "id": "SPORTS-04",
       "theme": "sports",
       "index": 4,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/04.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/04.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/04.png",
+      "qa_stage_git_blob_sha": "e6e597e072670e496dc6ce28fff5aada046115b1"
     },
     {
       "id": "SPORTS-05",
       "theme": "sports",
       "index": 5,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/05.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/05.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/05.png",
+      "qa_stage_git_blob_sha": "50c82c285d4216ae154c873507131be322e0393a"
     },
     {
       "id": "SPORTS-06",
       "theme": "sports",
       "index": 6,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/06.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/06.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/06.png",
+      "qa_stage_git_blob_sha": "f0d7a1b6e7fa86e6cacfdd4c1f73fb0abdd5e0c0"
     },
     {
       "id": "SPORTS-07",
       "theme": "sports",
       "index": 7,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/07.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/07.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/07.png",
+      "qa_stage_git_blob_sha": "09a22ac398d745753a1da7053c9b26762e0704f8"
     },
     {
       "id": "SPORTS-08",
       "theme": "sports",
       "index": 8,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/08.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/08.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/08.png",
+      "qa_stage_git_blob_sha": "49397596feb3ee0b6b7932d42f4c1e82d07fedfd"
     },
     {
       "id": "SPORTS-09",
       "theme": "sports",
       "index": 9,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/09.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/09.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/09.png",
+      "qa_stage_git_blob_sha": "210bb18cafb03eb5221769b66922c6e37cf9f4cb"
     },
     {
       "id": "SPORTS-10",
       "theme": "sports",
       "index": 10,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/10.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/10.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/10.png",
+      "qa_stage_git_blob_sha": "527d673d9cb35283b91b6a21af233d8af84f347a"
     },
     {
       "id": "SPORTS-11",
       "theme": "sports",
       "index": 11,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/11.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/11.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/11.png",
+      "qa_stage_git_blob_sha": "ef6506b3950199b1fc25ed5fdc24272f623b3e57"
     },
     {
       "id": "SPORTS-12",
       "theme": "sports",
       "index": 12,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/12.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/12.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/12.png",
+      "qa_stage_git_blob_sha": "bc3a275f8b903c5c2a5927668aec08957ba5ce01"
     },
     {
       "id": "SPORTS-13",
       "theme": "sports",
       "index": 13,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/13.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/13.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/13.png",
+      "qa_stage_git_blob_sha": "2d50f91dba3eaffb9113a87c7e7f18d73442ba6f"
     },
     {
       "id": "SPORTS-14",
       "theme": "sports",
       "index": 14,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/14.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/14.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/14.png",
+      "qa_stage_git_blob_sha": "fd04fc10952a65bd643a233bfc81cd546b92bd29"
     },
     {
       "id": "SPORTS-15",
       "theme": "sports",
       "index": 15,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/15.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/15.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/15.png",
+      "qa_stage_git_blob_sha": "e5de8f9e17788d9479eccbb093e31e3919178f81"
     },
     {
       "id": "SPORTS-16",
       "theme": "sports",
       "index": 16,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/16.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/16.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/16.png",
+      "qa_stage_git_blob_sha": "efbfa1273bf3c48125ed638eb67467d2823a4ce0"
     },
     {
       "id": "SPORTS-17",
       "theme": "sports",
       "index": 17,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/17.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/17.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/17.png",
+      "qa_stage_git_blob_sha": "cb52063630e2ded9bad6ed75c018d9195ace02d3"
     },
     {
       "id": "SPORTS-18",
       "theme": "sports",
       "index": 18,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/18.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/18.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/18.png",
+      "qa_stage_git_blob_sha": "39487403cbfb39fa86a70f3b732c1761d56cad23"
     },
     {
       "id": "SPORTS-19",
       "theme": "sports",
       "index": 19,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/19.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/19.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/19.png",
+      "qa_stage_git_blob_sha": "84ebb62697758783ec7da9501ec456bf9b191807"
     },
     {
       "id": "SPORTS-20",
       "theme": "sports",
       "index": 20,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/20.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/20.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/20.png",
+      "qa_stage_git_blob_sha": "11972f24c08f540227c1d5df71aaeb4da0951989"
     },
     {
       "id": "SPORTS-21",
       "theme": "sports",
       "index": 21,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/21.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/21.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified",
+        "Distinct layout from SPORTS-01..20; ensure approved 3D V6.15 visual match"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/21.png",
+      "qa_stage_git_blob_sha": "a901956cdd48e6f05249b159ceaf27289f796577"
     },
     {
       "id": "SPORTS-22",
       "theme": "sports",
       "index": 22,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/22.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/22.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified",
+        "Distinct layout from SPORTS-01..20; ensure approved 3D V6.15 visual match"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/22.png",
+      "qa_stage_git_blob_sha": "68871a67fa349e9e764f967993d48b6c84e3e71c"
     },
     {
       "id": "SPORTS-23",
       "theme": "sports",
       "index": 23,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/23.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/23.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified",
+        "Distinct layout from SPORTS-01..20; ensure approved 3D V6.15 visual match"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/23.png",
+      "qa_stage_git_blob_sha": "77cdd95bae131081531b8e10c76790a905acb5d1"
     },
     {
       "id": "SPORTS-24",
       "theme": "sports",
       "index": 24,
       "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/24.webp",
-      "integrated_review_status": "integrated_binary_not_located",
-      "recovered_filename": null,
+      "integrated_review_status": "hardened_95mm_qa_concept_binary_git_verified",
+      "recovered_filename": "ScanBack_Sports_24_V615_Hardened_Code_Artwork_QA(2).zip / print-renderer/sports-v615/sports-designs/24.png",
       "recovered_sha256_prefix": null,
       "approval_scope": "historical visual approval only; production not certified",
       "production_binary_committed": false,
       "blockers": [
-        "original master or concept approval does not certify integrated binary"
-      ]
+        "95mm development composition not approved 55x58 or 60x31 final print",
+        "QR box blank in source art (or test QR in 21-24); real QR allocation not verified",
+        "Individual final commercial master and printer cutline not certified",
+        "Distinct layout from SPORTS-01..20; ensure approved 3D V6.15 visual match"
+      ],
+      "qa_stage_binary_committed": true,
+      "qa_stage_binary_path": "assets/v615-review-candidates/sports/24.png",
+      "qa_stage_git_blob_sha": "9c873001724bc60fd020cd2744ef885bf8b71f81"
     },
     {
       "id": "DINO-01",
@@ -1345,5 +1446,8 @@
         "integrated approved binary not recovered to active workspace"
       ]
     }
-  ]
+  ],
+  "sports_hardened_qa_pngs_staged": 24,
+  "production_integrated_binaries_committed": 0,
+  "qa_binaries_committed": 24
 }
