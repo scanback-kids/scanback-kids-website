@@ -23,7 +23,7 @@
     "physical_print_scan": "NOT_TESTED",
     "printer_diecut_certified": false
   },
-  "visual_approval": "PENDING_USER",
+  "visual_approval": "USER_APPROVED_COMPACT_V615_VISUAL_2026-12-20",
   "review_renderer": "print-renderer/space-v615/space11_star_hug_v615_review.py",
   "artwork_binaries_committed_to_github": false,
   "production_gates": {
@@ -32,5 +32,6 @@
     "live_customer_qr_allocation": false,
     "dispatch": false
   },
-  "notes": "SHA verified original. Derived digital composite is not pixel-identical to source. Demo QR points to example.com placeholder. No commercial cutter certification or press proof."
+  "notes": "SHA verified original. Derived digital composite is not pixel-identical to source. Demo QR points to example.com placeholder. No commercial cutter certification or press proof.",
+  "approval_scope": "Visual composition only; artwork binaries not yet committed; commercial printing, paid checkout, real customer QR allocation and dispatch remain blocked."
 }
