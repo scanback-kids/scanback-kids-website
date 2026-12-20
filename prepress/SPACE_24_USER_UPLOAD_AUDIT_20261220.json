@@ -1,7 +1,7 @@
 {
   "audit_date": "2026-12-20",
   "input": "user-provided space integrated artwork.zip",
-  "source_sha256": "",
+  "source_sha256": "2260eace417f2f8a625fe2ac6296f3524f4bcbc2fb8ec622bcdf2c0eded70f5d",
   "scope": "Space Adventure designs 01-24",
   "files": {
     "png_designs": 24,
@@ -24,17 +24,18 @@
   ],
   "review_issues": {
     "SPACE-16": [
-      "QR pattern detected but cannot decode",
-      "NAME and ITEM NAME placeholders instead of populated fields"
+      "QR located but could not decode on independent scan",
+      "NAME and ITEM NAME remain unpersonalized placeholders"
     ],
     "SPACE-23": [
       "SAMPLE text visible inside QR box",
-      "Generic SPACE-23 title instead of design name"
+      "Generic SPACE-23 title"
     ],
     "SPACE-01..10": [
       "Batch report states historical generator not recovered",
       "Visual overlay review pending"
-    ]
+    ],
+    "SPACE-09": "Passed on widened QR region crop; original narrower crop failed"
   },
   "pending_checks": [
     "Exact approval-to-binary hashes for all 96",
@@ -52,5 +53,6 @@
     "dispatch_enabled": false,
     "real_customer_qr_allocation_enabled": false
   },
-  "note": "QA record only. Do not merge the 409-commit review branch or activate commercial features based on presence of artwork files."
+  "note": "QA record only. Do not merge the 409-commit review branch or activate commercial features based on presence of artwork files.",
+  "notes": "Main branch changed only to add audit JSON, no source code or deployment change. User provided ZIP not committed."
 }
