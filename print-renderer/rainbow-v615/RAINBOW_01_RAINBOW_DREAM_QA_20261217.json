@@ -22,7 +22,7 @@
     "pdf_open": "PASS",
     "source_identity": "HASH_VERIFIED"
   },
-  "visual_approval": "PENDING",
+  "visual_approval": "USER_APPROVED_COMPACT_V615_VISUAL_2026-12-20",
   "renderer": "print-renderer/rainbow-v615/rainbow01_rainbow_dream_v615_review.py",
   "source_and_derived_image_binaries_committed_to_git": false,
   "prior_approval": "RAINBOW-02 Star Unicorn visually approved by user 2026-12-17",
@@ -34,5 +34,6 @@
     "real_customer_qr": false,
     "dispatch": false
   },
-  "notes": "Digital review composition derives from source, not exact source pixels. QR is demonstration URL. No commercial print certification."
+  "notes": "Digital review composition derives from source, not exact source pixels. QR is demonstration URL. No commercial print certification.",
+  "approval_scope": "Approved compact V6.15 visual composition only; does not release commercial print, real QR, cutter certification, paid checkout, or dispatch"
 }
