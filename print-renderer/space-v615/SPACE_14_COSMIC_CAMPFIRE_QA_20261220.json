@@ -23,7 +23,7 @@
     "die_cut_contour": "VISUAL_ONLY_NOT_CUTTER_CERTIFIED",
     "physical_print_scan": "NOT_TESTED"
   },
-  "status": "PENDING_USER_VISUAL_APPROVAL",
+  "status": "USER_APPROVED_COMPACT_V615_VISUAL",
   "prior_approval": "SPACE-13 approved by user 2026-12-20",
   "renderer": "print-renderer/space-v615/space14_cosmic_campfire_v615_review.py",
   "artwork_binaries_committed": false,
@@ -37,5 +37,7 @@
     "paid_checkout": false,
     "real_customer_qr": false,
     "dispatch": false
-  }
+  },
+  "user_visual_approval": "APPROVED_2026-12-20",
+  "approval_scope": "Visual composition only; not printer-certified, and source/derived binaries not yet committed as production masters."
 }
