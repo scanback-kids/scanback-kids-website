@@ -1,0 +1,1349 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20",
+  "purpose": "Non-production provenance inventory; never substitute original masters for approved composites",
+  "total_expected": 96,
+  "original_master_references": 96,
+  "uploaded_space_review_proofs": 24,
+  "recovered_rainbow_review_pngs": 21,
+  "integrated_production_binaries_committed_by_this_work": 0,
+  "unrecovered_integrated_binaries": [
+    "RAINBOW-12",
+    "RAINBOW-17",
+    "RAINBOW-21",
+    "SPORTS-01",
+    "SPORTS-02",
+    "SPORTS-03",
+    "SPORTS-04",
+    "SPORTS-05",
+    "SPORTS-06",
+    "SPORTS-07",
+    "SPORTS-08",
+    "SPORTS-09",
+    "SPORTS-10",
+    "SPORTS-11",
+    "SPORTS-12",
+    "SPORTS-13",
+    "SPORTS-14",
+    "SPORTS-15",
+    "SPORTS-16",
+    "SPORTS-17",
+    "SPORTS-18",
+    "SPORTS-19",
+    "SPORTS-20",
+    "SPORTS-21",
+    "SPORTS-22",
+    "SPORTS-23",
+    "SPORTS-24",
+    "DINO-01",
+    "DINO-02",
+    "DINO-03",
+    "DINO-04",
+    "DINO-05",
+    "DINO-06",
+    "DINO-07",
+    "DINO-08",
+    "DINO-09",
+    "DINO-10",
+    "DINO-11",
+    "DINO-12",
+    "DINO-13",
+    "DINO-14",
+    "DINO-15",
+    "DINO-16",
+    "DINO-17",
+    "DINO-18",
+    "DINO-19",
+    "DINO-20",
+    "DINO-21",
+    "DINO-22",
+    "DINO-23",
+    "DINO-24"
+  ],
+  "notes": [
+    "All 96 ORIGINAL masters are referenced from the existing review branch; they are NOT the 96 integrated PNG files.",
+    "Source binaries for 24 Space and 21 Rainbow recovered composites reside in the uploaded/local archive, not yet in GitHub as exact reviewed PNGs.",
+    "Hash prefixes are for inventory only, not sufficient for full SHA-256 certification.",
+    "No changes to commercial printing, checkout, QR allocation or dispatch."
+  ],
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr_allocation": false,
+    "dispatch": false
+  },
+  "designs": [
+    {
+      "id": "SPACE-01",
+      "theme": "space",
+      "index": 1,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/01.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-02",
+      "theme": "space",
+      "index": 2,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/02.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-03",
+      "theme": "space",
+      "index": 3,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/03.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-04",
+      "theme": "space",
+      "index": 4,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/04.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-05",
+      "theme": "space",
+      "index": 5,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/05.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-06",
+      "theme": "space",
+      "index": 6,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/06.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-07",
+      "theme": "space",
+      "index": 7,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/07.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-08",
+      "theme": "space",
+      "index": 8,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/08.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-09",
+      "theme": "space",
+      "index": 9,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/09.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-10",
+      "theme": "space",
+      "index": 10,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/10.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_01_10_V615_Refined_GitHub_QA.zip",
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "historical generator not recovered; exact match pending"
+      ]
+    },
+    {
+      "id": "SPACE-11",
+      "theme": "space",
+      "index": 11,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/11.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_11_...png",
+      "recovered_sha256_prefix": "6eb6b0f1e178e22a",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-12",
+      "theme": "space",
+      "index": 12,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/12.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_12_...png",
+      "recovered_sha256_prefix": "102a7a71c8e27da3",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-13",
+      "theme": "space",
+      "index": 13,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/13.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_13_...png",
+      "recovered_sha256_prefix": "205e679a6b7cce13",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-14",
+      "theme": "space",
+      "index": 14,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/14.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_14_...png",
+      "recovered_sha256_prefix": "26f1905ce8026bd4",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-15",
+      "theme": "space",
+      "index": 15,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/15.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_15_...png",
+      "recovered_sha256_prefix": "f35b8a36e20d5fd7",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-16",
+      "theme": "space",
+      "index": 16,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/16.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_16_...png",
+      "recovered_sha256_prefix": "452851c72a78c4c4",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "demonstration QR undecodable; placeholder name/item text"
+      ]
+    },
+    {
+      "id": "SPACE-17",
+      "theme": "space",
+      "index": 17,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/17.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_17_...png",
+      "recovered_sha256_prefix": "2fe66269945adbb2",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-18",
+      "theme": "space",
+      "index": 18,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/18.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_18_...png",
+      "recovered_sha256_prefix": "309fd189ee1d6e0c",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-19",
+      "theme": "space",
+      "index": 19,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/19.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_19_...png",
+      "recovered_sha256_prefix": "9cc9e14f2dfbb693",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-20",
+      "theme": "space",
+      "index": 20,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/20.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_20_...png",
+      "recovered_sha256_prefix": "fa1f63194ca40cc7",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-21",
+      "theme": "space",
+      "index": 21,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/21.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_21_...png",
+      "recovered_sha256_prefix": "066232812c047952",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-22",
+      "theme": "space",
+      "index": 22,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/22.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_22_...png",
+      "recovered_sha256_prefix": "427826d053277680",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPACE-23",
+      "theme": "space",
+      "index": 23,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/23.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_23_...png",
+      "recovered_sha256_prefix": "5a0a2aaee78f145b",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "SAMPLE text, generic title"
+      ]
+    },
+    {
+      "id": "SPACE-24",
+      "theme": "space",
+      "index": 24,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/space/24.webp",
+      "integrated_review_status": "uploaded_review_proof_unverified_for_production",
+      "recovered_filename": "space integrated artwork.zip / SPACE_24_...png",
+      "recovered_sha256_prefix": "36a879cab9afa641",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-01",
+      "theme": "rainbow",
+      "index": 1,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/01.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_01_REVIEW.png",
+      "recovered_sha256_prefix": "c96ca09f2d8f870d",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-02",
+      "theme": "rainbow",
+      "index": 2,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/02.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_02_REVIEW.png",
+      "recovered_sha256_prefix": "17796e01b77a543e",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-03",
+      "theme": "rainbow",
+      "index": 3,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/03.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_03_REVIEW.png",
+      "recovered_sha256_prefix": "01609d9d28ec4a2a",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-04",
+      "theme": "rainbow",
+      "index": 4,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/04.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_04_REVIEW.png",
+      "recovered_sha256_prefix": "4829e83b3fb45066",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-05",
+      "theme": "rainbow",
+      "index": 5,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/05.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_05_REVIEW.png",
+      "recovered_sha256_prefix": "dc200b77c375ec52",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-06",
+      "theme": "rainbow",
+      "index": 6,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/06.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_06_REVIEW.png",
+      "recovered_sha256_prefix": "d420d3d0080ef63b",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-07",
+      "theme": "rainbow",
+      "index": 7,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/07.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_07_REVIEW.png",
+      "recovered_sha256_prefix": "20c3a1396c5a0973",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-08",
+      "theme": "rainbow",
+      "index": 8,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/08.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_08_REVIEW.png",
+      "recovered_sha256_prefix": "e9f992faa12a0bf0",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-09",
+      "theme": "rainbow",
+      "index": 9,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/09.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_09_REVIEW.png",
+      "recovered_sha256_prefix": "08f062c35e7acb04",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-10",
+      "theme": "rainbow",
+      "index": 10,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/10.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_10_REVIEW.png",
+      "recovered_sha256_prefix": "98e58df53d1adc1d",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-11",
+      "theme": "rainbow",
+      "index": 11,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/11.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_11_REVIEW.png",
+      "recovered_sha256_prefix": "ad5bde91ddc77bda",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-12",
+      "theme": "rainbow",
+      "index": 12,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/12.webp",
+      "integrated_review_status": "integrated_binary_missing_from_recovered_archive",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-13",
+      "theme": "rainbow",
+      "index": 13,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/13.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_13_REVIEW.png",
+      "recovered_sha256_prefix": "d31a006c32de3f73",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-14",
+      "theme": "rainbow",
+      "index": 14,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/14.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_14_REVIEW.png",
+      "recovered_sha256_prefix": "dcaa54f1218a81ea",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-15",
+      "theme": "rainbow",
+      "index": 15,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/15.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_15_REVIEW.png",
+      "recovered_sha256_prefix": "1af5ad8ec216fda7",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-16",
+      "theme": "rainbow",
+      "index": 16,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/16.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_16_REVIEW.png",
+      "recovered_sha256_prefix": "5ba7b0c9f4b5058c",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-17",
+      "theme": "rainbow",
+      "index": 17,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/17.webp",
+      "integrated_review_status": "integrated_binary_missing_from_recovered_archive",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-18",
+      "theme": "rainbow",
+      "index": 18,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/18.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_18_REVIEW.png",
+      "recovered_sha256_prefix": "adb8595a6d639fb0",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-19",
+      "theme": "rainbow",
+      "index": 19,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/19.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_19_REVIEW.png",
+      "recovered_sha256_prefix": "b2b1785b002e94e7",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-20",
+      "theme": "rainbow",
+      "index": 20,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/20.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_20_REVIEW.png",
+      "recovered_sha256_prefix": "21174bce22d055e0",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-21",
+      "theme": "rainbow",
+      "index": 21,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/21.webp",
+      "integrated_review_status": "integrated_binary_missing_from_recovered_archive",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-22",
+      "theme": "rainbow",
+      "index": 22,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/22.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_22_REVIEW.png",
+      "recovered_sha256_prefix": "303d8afba6e7b46b",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-23",
+      "theme": "rainbow",
+      "index": 23,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/23.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_23_REVIEW.png",
+      "recovered_sha256_prefix": "925a34b0b75405e1",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "RAINBOW-24",
+      "theme": "rainbow",
+      "index": 24,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/rainbow/24.webp",
+      "integrated_review_status": "recovered_integrated_review_png_not_committed",
+      "recovered_filename": "ScanBack_Rainbow_24_FULL_Originals_and_Review_Composites_REGENERATED.zip / RAINBOW_24_REVIEW.png",
+      "recovered_sha256_prefix": "8e8d258bb278eca0",
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": []
+    },
+    {
+      "id": "SPORTS-01",
+      "theme": "sports",
+      "index": 1,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/01.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-02",
+      "theme": "sports",
+      "index": 2,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/02.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-03",
+      "theme": "sports",
+      "index": 3,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/03.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-04",
+      "theme": "sports",
+      "index": 4,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/04.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-05",
+      "theme": "sports",
+      "index": 5,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/05.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-06",
+      "theme": "sports",
+      "index": 6,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/06.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-07",
+      "theme": "sports",
+      "index": 7,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/07.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-08",
+      "theme": "sports",
+      "index": 8,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/08.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-09",
+      "theme": "sports",
+      "index": 9,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/09.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-10",
+      "theme": "sports",
+      "index": 10,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/10.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-11",
+      "theme": "sports",
+      "index": 11,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/11.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-12",
+      "theme": "sports",
+      "index": 12,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/12.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-13",
+      "theme": "sports",
+      "index": 13,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/13.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-14",
+      "theme": "sports",
+      "index": 14,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/14.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-15",
+      "theme": "sports",
+      "index": 15,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/15.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-16",
+      "theme": "sports",
+      "index": 16,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/16.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-17",
+      "theme": "sports",
+      "index": 17,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/17.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-18",
+      "theme": "sports",
+      "index": 18,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/18.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-19",
+      "theme": "sports",
+      "index": 19,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/19.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-20",
+      "theme": "sports",
+      "index": 20,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/20.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-21",
+      "theme": "sports",
+      "index": 21,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/21.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-22",
+      "theme": "sports",
+      "index": 22,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/22.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-23",
+      "theme": "sports",
+      "index": 23,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/23.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "SPORTS-24",
+      "theme": "sports",
+      "index": 24,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/sports/24.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "original master or concept approval does not certify integrated binary"
+      ]
+    },
+    {
+      "id": "DINO-01",
+      "theme": "dino",
+      "index": 1,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/01.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-02",
+      "theme": "dino",
+      "index": 2,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/02.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-03",
+      "theme": "dino",
+      "index": 3,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/03.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-04",
+      "theme": "dino",
+      "index": 4,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/04.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-05",
+      "theme": "dino",
+      "index": 5,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/05.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-06",
+      "theme": "dino",
+      "index": 6,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/06.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-07",
+      "theme": "dino",
+      "index": 7,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/07.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-08",
+      "theme": "dino",
+      "index": 8,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/08.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-09",
+      "theme": "dino",
+      "index": 9,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/09.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-10",
+      "theme": "dino",
+      "index": 10,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/10.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-11",
+      "theme": "dino",
+      "index": 11,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/11.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-12",
+      "theme": "dino",
+      "index": 12,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/12.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-13",
+      "theme": "dino",
+      "index": 13,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/13.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-14",
+      "theme": "dino",
+      "index": 14,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/14.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-15",
+      "theme": "dino",
+      "index": 15,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/15.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-16",
+      "theme": "dino",
+      "index": 16,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/16.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-17",
+      "theme": "dino",
+      "index": 17,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/17.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-18",
+      "theme": "dino",
+      "index": 18,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/18.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-19",
+      "theme": "dino",
+      "index": 19,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/19.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-20",
+      "theme": "dino",
+      "index": 20,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/20.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-21",
+      "theme": "dino",
+      "index": 21,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/21.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-22",
+      "theme": "dino",
+      "index": 22,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/22.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-23",
+      "theme": "dino",
+      "index": 23,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/23.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    },
+    {
+      "id": "DINO-24",
+      "theme": "dino",
+      "index": 24,
+      "original_master_git_ref": "review/v615-96-production-integration:assets/print-masters/dino/24.webp",
+      "integrated_review_status": "integrated_binary_not_located",
+      "recovered_filename": null,
+      "recovered_sha256_prefix": null,
+      "approval_scope": "historical visual approval only; production not certified",
+      "production_binary_committed": false,
+      "blockers": [
+        "integrated approved binary not recovered to active workspace"
+      ]
+    }
+  ]
+}
