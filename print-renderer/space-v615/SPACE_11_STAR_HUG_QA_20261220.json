@@ -1,0 +1,36 @@
+{
+  "design_id": "SPACE-11",
+  "title": "STAR HUG",
+  "review_date": "2026-12-20",
+  "original_file": "Joyful Astronaut Hugs a Star space 11.webp",
+  "source_sha256": "2ea476f0bf9ea5e9b15c438de122f15620c14f19a7108bfdf9283a9eae9f099e",
+  "source_dimensions": [
+    1501,
+    1048
+  ],
+  "integrated_visual_sha256": "fad3472c75874adbfd8441819d7cf4e696826cfd6112fe1bbb79f69963559090",
+  "integrated_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "rendered_a4_pdf_demo_qr_decodes": 1,
+    "qr_width_at_97mm_mm": 17.79,
+    "zip_integrity": "PASS",
+    "visual_inspection": "Reviewed: name/item/QR are within designated panels, organic white border intact",
+    "physical_print_scan": "NOT_TESTED",
+    "printer_diecut_certified": false
+  },
+  "visual_approval": "PENDING_USER",
+  "review_renderer": "print-renderer/space-v615/space11_star_hug_v615_review.py",
+  "artwork_binaries_committed_to_github": false,
+  "production_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_customer_qr_allocation": false,
+    "dispatch": false
+  },
+  "notes": "SHA verified original. Derived digital composite is not pixel-identical to source. Demo QR points to example.com placeholder. No commercial cutter certification or press proof."
+}
