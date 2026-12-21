@@ -1,0 +1,33 @@
+{
+  "design_id": "DINO-03",
+  "theme": "Dinosaur World",
+  "composition": "Dino Explorer compact V6.15",
+  "approval": {
+    "visual_composition": "approved_by_user",
+    "approved_on": "2026-12-21",
+    "scope": "Compact V6.15 digital visual composition only"
+  },
+  "qa": {
+    "demo_qr_png": "reported_passed_in_prior_review",
+    "demo_qr_a4_pdf": "reported_passed_in_prior_review",
+    "name_label_position": "visually_reviewed",
+    "item_label_position": "visually_reviewed",
+    "personalization_name_cases": "pending",
+    "personalization_item_cases": "pending",
+    "blank_and_long_text_overflow": "pending",
+    "physical_print_scan": "pending",
+    "printer_die_cut_certification": "pending",
+    "approved_integrated_png_git_binary": "not_verified"
+  },
+  "release": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_qr_allocation": false,
+    "dispatch": false
+  },
+  "notes": [
+    "Do not mark personalization QA passed until named cases rendered and inspected.",
+    "User visual approval does not certify custom text rendering, QR linkage or commercial print readiness.",
+    "Corrected demo QR PNG and A4 review files were previously generated locally, but exact approved PNG binary has not been verified in this branch."
+  ]
+}
