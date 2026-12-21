@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-21",
+  "source": "user-provided dino integrated artwork.zip; DINO-03 corrected review PNG; existing Space 24, Rainbow 21, Sports 24 QA PNG archives",
+  "expected_designs": 96,
+  "candidate_png_designs": 90,
+  "integrated_or_qa_review_png_candidates": 88,
+  "raw_dino_artwork_only": 2,
+  "missing_integrated_png_ids": [
+    "RAINBOW-12",
+    "RAINBOW-17",
+    "RAINBOW-21",
+    "DINO-04",
+    "DINO-05",
+    "DINO-23"
+  ],
+  "theme_candidate_png_counts": {
+    "space": 24,
+    "rainbow": 21,
+    "sports": 24,
+    "dino": 21
+  },
+  "known_blockers": [
+    "SPACE-16 demonstrative QR does not decode and personalization placeholders remain",
+    "SPACE-23 SAMPLE text and generic title need replacement",
+    "DINO-03 visual approval recorded, personalization QA still pending",
+    "DINO-21 and DINO-22 are raw artwork in uploaded archive, not validated integrated PNGs",
+    "DINO-04, DINO-05 and DINO-23 only have PDFs in supplied Dinosaur archive; no standalone approved integrated PNG",
+    "RAINBOW-12, RAINBOW-17 and RAINBOW-21 final integrated PNG binaries not recovered",
+    "SPORTS-01..24 95mm hardened QA PNGs need final commercial layout proof and QR physical size verification",
+    "Approval-to-exact-PNG hash certification, all-theme A4 physical scale, real customer QR, printer die-cut and end-to-end site testing remain outstanding"
+  ],
+  "github_state": {
+    "main": "audit and status only; do not claim 96 binaries installed",
+    "integration_branch": "integration/production-v615-gated-20261220",
+    "review_branch": "review/v615-96-production-integration",
+    "sports_stage": "24 exact existing Git blob QA PNGs committed on integration branch",
+    "remaining_local_review_pngs": "Cannot upload local binary archive using current UTF8-only GitHub file operations; no production release"
+  },
+  "archive": {
+    "filename": "ScanBack_V615_96_Consolidation_20261221.zip",
+    "size_bytes": 191435398,
+    "manifest_sha256": "994623af98c30a3b2ed77783f6a832a9f43682a316752a8994390511eaa068e5",
+    "includes": "90 PNG candidates, MANIFEST.json, QA_INVENTORY.csv",
+    "commercially_certified": false
+  },
+  "release_gates": {
+    "paid_checkout": false,
+    "commercial_printing": false,
+    "dispatch": false,
+    "live_customer_qr_allocation": false
+  },
+  "instruction": "Do not promote 90 local candidates or 96 original source masters as production approved integrated V6.15 stickers."
+}
