@@ -1,0 +1,31 @@
+{
+  "design_id": "DINO-04",
+  "theme": "Dinosaur World",
+  "composition": "Dino Explorer compact V6.15",
+  "approval": {
+    "visual_composition": "approved_by_user",
+    "approved_on": "2026-12-21",
+    "scope": "Visual composition only"
+  },
+  "qa": {
+    "four_personalized_png_previews": "reported_passed_in_previous_review",
+    "demonstration_png_qr": "reported_passed_in_previous_review",
+    "demonstration_a4_pdf_qr": "reported_passed_in_previous_review",
+    "source_binary_sha_on_git": "not_verified",
+    "printer_die_cut": "pending",
+    "physical_print": "pending",
+    "live_customer_qr": "pending"
+  },
+  "artwork": {
+    "source_reference": "DINO-04 original blue dinosaur",
+    "approved_integrated_png_on_github": false
+  },
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_qr_allocation": false,
+    "dispatch": false
+  },
+  "next_design": "DINO-05",
+  "notes": "User has approved DINO-04 visual composition. QA is prior reported, not independently rerun in this commit. Do not substitute an illustrative QR for a real owner-item QR."
+}
