@@ -2,22 +2,15 @@
   "date": "2026-12-21",
   "source": "user-provided dino integrated artwork.zip; DINO-03 corrected review PNG; existing Space 24, Rainbow 21, Sports 24 QA PNG archives",
   "expected_designs": 96,
-  "candidate_png_designs": 90,
-  "integrated_or_qa_review_png_candidates": 88,
-  "raw_dino_artwork_only": 2,
-  "missing_integrated_png_ids": [
-    "RAINBOW-12",
-    "RAINBOW-17",
-    "RAINBOW-21",
-    "DINO-04",
-    "DINO-05",
-    "DINO-23"
-  ],
+  "candidate_png_designs": 96,
+  "integrated_or_qa_review_png_candidates": 96,
+  "raw_dino_artwork_only": 0,
+  "missing_integrated_png_ids": [],
   "theme_candidate_png_counts": {
     "space": 24,
-    "rainbow": 21,
+    "rainbow": 24,
     "sports": 24,
-    "dino": 21
+    "dino": 24
   },
   "known_blockers": [
     "SPACE-16 demonstrative QR does not decode and personalization placeholders remain",
@@ -30,18 +23,16 @@
     "Approval-to-exact-PNG hash certification, all-theme A4 physical scale, real customer QR, printer die-cut and end-to-end site testing remain outstanding"
   ],
   "github_state": {
-    "main": "audit and status only; do not claim 96 binaries installed",
-    "integration_branch": "integration/production-v615-gated-20261220",
-    "review_branch": "review/v615-96-production-integration",
-    "sports_stage": "24 exact existing Git blob QA PNGs committed on integration branch",
-    "remaining_local_review_pngs": "Cannot upload local binary archive using current UTF8-only GitHub file operations; no production release"
+    "main": "QA inventory updated; approved integrated image binaries have NOT all been uploaded",
+    "integration": "24 Sports QA PNGs staged; other 72 binary candidates not yet pushed",
+    "review": "Historical source assets and partial integrated review records"
   },
   "archive": {
-    "filename": "ScanBack_V615_96_Consolidation_20261221.zip",
-    "size_bytes": 191435398,
-    "manifest_sha256": "994623af98c30a3b2ed77783f6a832a9f43682a316752a8994390511eaa068e5",
-    "includes": "90 PNG candidates, MANIFEST.json, QA_INVENTORY.csv",
-    "commercially_certified": false
+    "name": "ScanBack_V615_96_Review_Candidates_20261221_UPDATED.zip",
+    "size_bytes": 204343312,
+    "designs": 96,
+    "type": "review candidates, not approved commercial print masters",
+    "release_certified": false
   },
   "release_gates": {
     "paid_checkout": false,
@@ -49,5 +40,24 @@
     "dispatch": false,
     "live_customer_qr_allocation": false
   },
-  "instruction": "Do not promote 90 local candidates or 96 original source masters as production approved integrated V6.15 stickers."
+  "instruction": "Do not promote 90 local candidates or 96 original source masters as production approved integrated V6.15 stickers.",
+  "last_updated": "2026-12-21",
+  "newly_recovered_review_ids": [
+    "RAINBOW-12",
+    "RAINBOW-17",
+    "RAINBOW-21",
+    "DINO-03",
+    "DINO-04",
+    "DINO-05",
+    "DINO-21",
+    "DINO-22",
+    "DINO-23"
+  ],
+  "review_qa_exceptions": [
+    "RAINBOW-17: stray lower purple visual artifact needs cleanup and approval",
+    "SPACE-16: unscannable review QR / placeholder fields",
+    "SPACE-23: SAMPLE text and generic label",
+    "DINO-23: pending explicit final visual approval",
+    "All 96: integrated final master SHA-to-approval match and live QR/die-cut production checks pending"
+  ]
 }
