@@ -12,6 +12,13 @@ DESIGNS = {
         "production_binary_verified": False,
     },
     "DINO-22": {
+        "visual_approved": True,
+        "personalized_demo_cases_passed": 4,
+        "commercial_cutline_certified": False,
+        "physical_print_scan_passed": False,
+        "production_binary_verified": False,
+    },
+    "DINO-23": {
         "visual_approved": False,
         "personalized_demo_cases_passed": 0,
         "commercial_cutline_certified": False,
