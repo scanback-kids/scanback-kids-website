@@ -13,26 +13,25 @@
     "dino": 24
   },
   "known_blockers": [
-    "SPACE-16 demonstrative QR does not decode and personalization placeholders remain",
-    "SPACE-23 SAMPLE text and generic title need replacement",
-    "DINO-03 visual approval recorded, personalization QA still pending",
-    "DINO-21 and DINO-22 are raw artwork in uploaded archive, not validated integrated PNGs",
-    "DINO-04, DINO-05 and DINO-23 only have PDFs in supplied Dinosaur archive; no standalone approved integrated PNG",
-    "RAINBOW-12, RAINBOW-17 and RAINBOW-21 final integrated PNG binaries not recovered",
-    "SPORTS-01..24 95mm hardened QA PNGs need final commercial layout proof and QR physical size verification",
-    "Approval-to-exact-PNG hash certification, all-theme A4 physical scale, real customer QR, printer die-cut and end-to-end site testing remain outstanding"
+    "All 96 local review images have not been uploaded to GitHub main as binaries",
+    "87 historical visuals have not been individually hash-matched to user approval artifacts",
+    "Live parent-item QR security, unique assignment and dynamic personalization require end-to-end website QA",
+    "SPACE-23 QR is approximately 11mm at 97mm proof and needs physical QR scan reliability testing",
+    "All themes need final physical print and printer cutline certification",
+    "Sports 95mm QA stage requires final sticker size tests"
   ],
   "github_state": {
-    "main": "QA inventory updated; approved integrated image binaries have NOT all been uploaded",
-    "integration": "24 Sports QA PNGs staged; other 72 binary candidates not yet pushed",
-    "review": "Historical source assets and partial integrated review records"
+    "main": "Inventory and corrected approval metadata only. All 96 PNG binaries NOT committed.",
+    "review_branch": "SPACE-23 approval and corrected image SHA recorded, other approval statuses remain",
+    "integration_branch": "24 Sports QA binaries already staged; remainder requires exact binary uploads"
   },
   "archive": {
-    "name": "ScanBack_V615_96_Review_Candidates_20261221_UPDATED.zip",
-    "size_bytes": 204343312,
-    "designs": 96,
-    "type": "review candidates, not approved commercial print masters",
-    "release_certified": false
+    "name": "ScanBack_V615_96_Corrected_Visual_Review_20261221.zip",
+    "size_bytes": 200709828,
+    "manifest_sha256": "863115378930e11b86f3c7ff14dffd3f668e92339ce7c8afa22b49828f1f23f0",
+    "contains": "96 visually reviewed candidate PNGs; current fixes applied",
+    "all_exact_approval_hashes_verified": false,
+    "committed_to_main_as_image_binaries": false
   },
   "release_gates": {
     "paid_checkout": false,
@@ -59,5 +58,24 @@
     "SPACE-23: SAMPLE text and generic label",
     "DINO-23: pending explicit final visual approval",
     "All 96: integrated final master SHA-to-approval match and live QR/die-cut production checks pending"
-  ]
+  ],
+  "current_corrections": {
+    "RAINBOW_17": {
+      "status": "user_approved_corrected_review_png",
+      "sha256": "b001c406e1b25c1b2d9e344b9fb896eaa56c58a0ea33eef82d3fa4c0c6582d92"
+    },
+    "SPACE_16": {
+      "status": "user_approved_demo_qr_personalization_qa_png",
+      "sha256": "44239a08ef03099f77a189ee3732fa290b6e27a1b96767517f556168eb2aaccb"
+    },
+    "SPACE_23": {
+      "status": "user_approved_astro_pup_review_png",
+      "sha256": "7a21cb3afe014dfecc676ac07be814cc8aece9ce07822195ef7dec5c9376f4f6",
+      "note": "Differs from older orange alien original; approved current dog image."
+    },
+    "DINO_23": {
+      "status": "user_approved_review_visual",
+      "date": "2026-12-21"
+    }
+  }
 }
