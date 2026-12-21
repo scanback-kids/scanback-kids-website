@@ -10,9 +10,9 @@
     "Preserve MIRA and SCHOOL BAG panels",
     "Keep clear white QR region and organic border"
   ],
-  "review_status": "candidate_generated_not_user_approved",
-  "qr_status": "blank_reserved_panel_no_scannable_qr_allocated",
-  "digital_qa": "pending",
+  "review_status": "user_approved_compact_V615_visual_composition",
+  "qr_status": "review_demo_qr_decoded_png_and_A4_at_300dpi; real parent-item QR not tested",
+  "digital_qa": "demo QR and A4 review passed; multi-name personalization not tested; QR size ~11mm at 97mm, physical scan and die-cut pending",
   "exact_binary_sha_on_github": "not_committed",
   "commercial_gates": {
     "paid_checkout": false,
@@ -20,5 +20,11 @@
     "live_customer_qr": false,
     "dispatch": false
   },
-  "next_action": "Verify artwork identity, review visual, run personalization and demo QR/A4 QA; do not promote to production until approval."
+  "next_action": "Verify artwork identity, review visual, run personalization and demo QR/A4 QA; do not promote to production until approval.",
+  "visual_approval": {
+    "status": "approved_by_user",
+    "date": "2026-12-21",
+    "applies_to": "latest Astro Pup dog composition with ASTRO PUP banner, MIRA, SCHOOL BAG, QR panel; not historical orange alien"
+  },
+  "corrected_png_sha256": "7a21cb3afe014dfecc676ac07be814cc8aece9ce07822195ef7dec5c9376f4f6"
 }
