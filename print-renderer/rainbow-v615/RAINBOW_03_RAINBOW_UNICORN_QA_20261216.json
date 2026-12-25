@@ -1,0 +1,39 @@
+{
+  "design_id": "RAINBOW-03",
+  "title": "RAINBOW UNICORN",
+  "qa_date": "2026-12-16",
+  "source_file": "Rainbow 3 ChatGPT Image Oct 29, 2026, 02_13_21 AM-3.webp",
+  "source_sha256": "c4db49fea0940fe2cac0eed0fe084b56369b5035af8e01657ab5e8280de29c28",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_vibrant_highly_detailed_colorful_cartoon_sticke.png",
+  "derived_visual_sha256": "01609d9d28ec4a2a930921c8c9486fa2b216f07416c480d35969131d4e4f605c",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_cases": 4,
+    "cropped_png_demo_qr_scans": 4,
+    "rendered_a4_demo_qr_scans": 1,
+    "qr_width_at_97mm_mm": 15.16,
+    "png_pdf_zip_integrity": "PASS",
+    "connected_provisional_contour": true,
+    "printer_cutline_certified": false,
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "review_renderer": "print-renderer/rainbow-v615/rainbow03_rainbow_unicorn_v615_review.py",
+  "user_visual_approval": "APPROVED_COMPACT_V615_VISUAL_2026-12-16",
+  "prior_approval": "Rainbow-04 Star Fairy visual composition approved on 2026-12-16",
+  "original_and_generated_artwork_binaries_committed_to_github": false,
+  "note": "Artwork is a derived 3D integration candidate, not pixel-identical to original. Machine-readable QR is DEMONSTRATION ONLY. Review visual layout and labels before final sign-off.",
+  "commercial_release": {
+    "printing": false,
+    "checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "approval_scope": "Visual composition only. Commercial printing, real customer QR, checkout, printer die-cut certification and dispatch not authorized."
+}

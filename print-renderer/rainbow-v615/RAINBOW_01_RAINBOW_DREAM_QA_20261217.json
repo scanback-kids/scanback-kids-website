@@ -1,0 +1,39 @@
+{
+  "design_id": "RAINBOW-01",
+  "title": "RAINBOW DREAM",
+  "review_date": "2026-12-17",
+  "original_source": "Rainbow 1 ChatGPT Image Oct 29, 2026, 02_13_02 AM-1.webp",
+  "source_sha256": "4a3c50ef99940e295a17fea0893bc7df19416309cde82708fbe4da68ed2b1eaf",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_sha256": "c96ca09f2d8f870dc9199fbf089b46bd2168cc98cc49910c2f7821e74325e140",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_fit_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "a4_pdf_demo_qr_decodes": 1,
+    "qr_width_mm_at_97mm": 16.71,
+    "zip_integrity": "PASS",
+    "pdf_open": "PASS",
+    "source_identity": "HASH_VERIFIED"
+  },
+  "visual_approval": "USER_APPROVED_COMPACT_V615_VISUAL_2026-12-20",
+  "renderer": "print-renderer/rainbow-v615/rainbow01_rainbow_dream_v615_review.py",
+  "source_and_derived_image_binaries_committed_to_git": false,
+  "prior_approval": "RAINBOW-02 Star Unicorn visually approved by user 2026-12-17",
+  "physical_print_scan": "NOT_TESTED",
+  "printer_cutline": "NOT_CERTIFIED",
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "notes": "Digital review composition derives from source, not exact source pixels. QR is demonstration URL. No commercial print certification.",
+  "approval_scope": "Approved compact V6.15 visual composition only; does not release commercial print, real QR, cutter certification, paid checkout, or dispatch"
+}

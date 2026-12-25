@@ -1,0 +1,39 @@
+{
+  "design_id": "RAINBOW-07",
+  "title": "RAINBOW PEGASUS",
+  "source_file": "Rainbow 7 ChatGPT Image Oct 29, 2026, 02_13_33 AM-7.webp",
+  "source_sha256": "19f3a0270b649f8d301d5c723a6ba38c9b9646cd995356ffbb8a9696ea80450a",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "visual_sha256": "7e40e924beb7c40a64ff1f19a3af1f6a2bc7514c95c8bed8a9a501e1cafa0f2c",
+  "visual_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalized_name_item_cases": 4,
+    "png_demonstration_qr_scans": 4,
+    "a4_pdf_demonstration_qr_scans": 1,
+    "qr_width_mm_at_97mm": 16.71,
+    "zip_integrity": "PASS",
+    "pdf_open_test": "PASS",
+    "png_open_test": "PASS"
+  },
+  "approval_status": "USER_APPROVED_COMPACT_V615_VISUAL",
+  "prior_approval": "Rainbow-08 Moonlight Owl user visual approved 2026-12-16",
+  "print_status": "NOT FOR DISPATCH",
+  "physical_scan": "NOT_TESTED",
+  "diecut": "NOT_PRINTER_CERTIFIED",
+  "source_and_visual_binaries_committed_to_github": false,
+  "renderer": "print-renderer/rainbow-v615/rainbow07_rainbow_pegasus_v615_review.py",
+  "gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "visual_approval_date": "2026-12-16",
+  "visual_approval_scope": "Visual composition only; not authorization for printer-certified cutline, real customer QR, checkout or dispatch."
+}

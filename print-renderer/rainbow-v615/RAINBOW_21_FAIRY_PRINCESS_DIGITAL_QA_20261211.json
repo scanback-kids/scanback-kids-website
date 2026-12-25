@@ -1,0 +1,32 @@
+{
+  "design_id": "RAINBOW-21",
+  "title": "FAIRY PRINCESS",
+  "review_date": "2026-12-11",
+  "original_source_sha256": "6b3c3f6580e41375bfb1a72dbeeb4c09c48b816eaa4169bf8c0e72bf9acb1a2d",
+  "integrated_visual_sha256": "67c0a93a442b2bf4c46368bb9cefe233dd4a4e47e64462f6214c327f33012ce4",
+  "digital_qa": {
+    "original_generated_qr_decoded": false,
+    "replaced_qr_png_scans": 4,
+    "replaced_qr_a4_pdf_scans": 1,
+    "fit_tests": 4,
+    "connected_contour_candidate": 1,
+    "qr_physical_side_mm": 17.02
+  },
+  "approval_status": "USER_APPROVED_COMPACT_V615_VISUAL_ONLY",
+  "limitations": [
+    "Illustrated QR replaced by scannable demonstration QR, not a customer real QR",
+    "Digital cutline connectivity does not establish printer-ready die-cut",
+    "Physical print-and-scan not tested",
+    "Name/item overlays remain candidates for final visual approval"
+  ],
+  "binary_assets_in_github": false,
+  "commercial_printing": false,
+  "checkout": false,
+  "real_customer_qr": false,
+  "dispatch": false,
+  "user_visual_approval": {
+    "status": "APPROVED",
+    "date": "2026-12-11",
+    "scope": "Rainbow-21 Fairy Princess compact V6.15 visual composition only; no commercial print authorization"
+  }
+}

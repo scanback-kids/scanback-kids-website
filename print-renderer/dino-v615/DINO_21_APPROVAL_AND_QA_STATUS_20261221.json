@@ -1,0 +1,30 @@
+{
+  "design_id": "DINO-21",
+  "theme": "Dinosaur World",
+  "composition": "Dino Explorer compact V6.15",
+  "approval": {
+    "visual_composition": "approved_by_user",
+    "approved_on": "2026-12-21",
+    "scope": "Visual composition only. Not commercial print certification."
+  },
+  "qa": {
+    "personalized_demo_png_qr": "reported_4_of_4_passed_in_prior_review",
+    "demo_a4_pdf_qr": "reported_passed_at_288_dpi_in_prior_review",
+    "name_and_item_fit": "reported_4_of_4_in_prior_review",
+    "printer_cutline": "pending",
+    "physical_print_scan": "pending",
+    "live_customer_qr": "pending",
+    "approved_png_binary_on_github": "not_verified"
+  },
+  "next_design": "DINO-22",
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_qr_allocation": false,
+    "dispatch": false
+  },
+  "notes": [
+    "Exact final approved DINO-21 PNG is not yet committed/verified in review branch.",
+    "Demonstration QR only; parent-item allocation and production certification pending."
+  ]
+}

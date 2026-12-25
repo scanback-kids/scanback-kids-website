@@ -1,0 +1,39 @@
+{
+  "design_id": "SPACE-13",
+  "title": "STAR COMMANDER",
+  "review_date": "2026-12-20",
+  "source_file": "Winking Astronaut on a Cosmic Adventure space 13(2).png",
+  "source_dimensions": [
+    1501,
+    1048
+  ],
+  "source_sha256": "1c766a58c8b69e6315a2f25b54f04c56d99a9232a2b489ce41e7b62186875b2f",
+  "derived_visual_file": "a_vibrant_glossy_cartoon_sticker_design_like_the.png",
+  "derived_visual_sha256": "46177a9773435ec9286cc227532bfa6dcff918b7f5f1280e86adce3b4866c272",
+  "derived_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "rendered_a4_demo_qr_decodes": 1,
+    "qr_width_at_97mm_mm": 17.17,
+    "zip_integrity": "PASS",
+    "pdf_render": "PASS",
+    "physical_print_scan": "NOT_TESTED",
+    "printer_certified_cutline": false
+  },
+  "user_visual_approval": "APPROVED_COMPACT_V615_VISUAL_2026-12-20",
+  "previous_approval": "SPACE-12 Cosmic Kitten approved visually 2026-12-20",
+  "source_and_proof_binaries_committed_to_github": false,
+  "renderer": "print-renderer/space-v615/space13_star_commander_v615_review.py",
+  "notes": "Digital review. QR demonstration URL only. Artwork generated from source is an interpretation, not a certified exact-match pixel copy. Commercial release blocked.",
+  "production_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "approval_scope": "User approved digital visual composition only; real QR, physical print, cutter die-line and commercial release not authorized"
+}

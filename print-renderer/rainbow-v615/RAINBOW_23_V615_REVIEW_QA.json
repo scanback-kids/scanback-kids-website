@@ -1,0 +1,34 @@
+{
+  "design": "RAINBOW-23",
+  "title": "FAIRY STAR",
+  "source_file": "rainbow 23 Starry Fairy Adventure Above the Castle.webp",
+  "source_sha256": "989bf96c5893fc2215bf35d53eca93ab26d01f4cf392a4fb4ea30a63ebdbccb7",
+  "source_dimensions": [
+    1520,
+    1034
+  ],
+  "derived_visual_sha256": "925a34b0b75405e15d5c6d8b7d4e2d3fab7d2a76cbede3659721c9d56ab977e6",
+  "derived_dimensions": [
+    1501,
+    1048
+  ],
+  "renderer": "print-renderer/rainbow-v615/rainbow23_integrated_3d_v615_review.py",
+  "digital_qa": {
+    "personalized_name_item_cases": 4,
+    "png_sample_qr_passes": 4,
+    "a4_pdf_sample_qr_passes": 1,
+    "connected_candidate_cutline": 1
+  },
+  "status": "SOURCE_AND_DERIVED_VISUAL_SHA_VERIFIED_QA_PASS_VISUAL_APPROVAL_PENDING",
+  "notes": "Derived 3D digital artwork is not pixel-identical original. Visual fit and overlay may require review before approval. Cutline is not printer certified. Original and generated image binaries are local review artifacts, not committed to GitHub.",
+  "user_visual_approval": "PENDING",
+  "original_and_derived_binaries_in_github": false,
+  "commercial_release": {
+    "printing": false,
+    "dispatch": false,
+    "paid_checkout": false,
+    "real_qr_allocation": false,
+    "printer_cutline_certified": false
+  },
+  "rainbow24_approval_record": "print-renderer/rainbow-v615/RAINBOW_24_V615_REVIEW_QA.json"
+}

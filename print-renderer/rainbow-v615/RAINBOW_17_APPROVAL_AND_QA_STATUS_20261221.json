@@ -1,0 +1,33 @@
+{
+  "design_id": "RAINBOW-17",
+  "theme": "Rainbow Magic",
+  "design_name": "Fairy Garden",
+  "visual_approval": {
+    "status": "approved_by_user",
+    "date": "2026-12-21",
+    "layout": "compact V6.15 corrected composition",
+    "scope": "visual composition"
+  },
+  "digital_qa": {
+    "previous_stray_purple_artifact": "corrected_in_review_artwork",
+    "demo_png_qr": "reported_passed",
+    "demo_a4_pdf_qr": "reported_passed_300dpi",
+    "name_label": "MIRA",
+    "item_label": "SCHOOL BAG",
+    "dynamic_personalization": "not_tested",
+    "exact_pixel_match_with_original": "not_certified",
+    "printer_cutline": "pending",
+    "live_parent_item_qr": "pending",
+    "corrected_png_committed": "not_verified"
+  },
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_qr_allocation": false,
+    "dispatch": false
+  },
+  "notes": [
+    "Approval is for corrected digital visual composition, not for production physical print or QR allocation.",
+    "Do not replace reviewed artwork with original source master in final site."
+  ]
+}

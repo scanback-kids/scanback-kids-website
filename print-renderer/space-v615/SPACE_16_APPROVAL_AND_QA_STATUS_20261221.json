@@ -1,0 +1,30 @@
+{
+  "design_id": "SPACE-16",
+  "design_name": "Star Whale",
+  "theme": "Space Adventure",
+  "visual_approval": {
+    "status": "approved_by_user",
+    "date": "2026-12-21",
+    "scope": "compact V6.15 visual composition"
+  },
+  "digital_qa": {
+    "four_personalization_demo_tests": "reported_passed",
+    "review_png_qr": "reported_passed",
+    "a4_pdf_qr": "reported_passed_300dpi",
+    "exact_approved_png_binary_committed": false,
+    "production_personalization": "pending",
+    "production_qr": "pending",
+    "physical_diecut": "pending"
+  },
+  "next_design": "SPACE-23",
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "live_customer_qr_allocation": false,
+    "dispatch": false
+  },
+  "notes": [
+    "Do not confuse demonstration-QR scan with certified real customer-item QR.",
+    "Visual approval does not certify physical printing or live site functionality."
+  ]
+}

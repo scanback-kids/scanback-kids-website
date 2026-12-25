@@ -1,0 +1,42 @@
+{
+  "design_id": "SPACE-12",
+  "title": "COSMIC KITTEN",
+  "review_date": "2026-12-20",
+  "original_file": "Cosmic Kitten’s Starry Adventure space 12.webp",
+  "source_sha256": "72e5fd3ee9ddf9302a7bb199f66b85e0af40463d27485daf4152cc20c670c3e8",
+  "source_dimensions": [
+    1501,
+    1048
+  ],
+  "integrated_visual_file": "a_vibrant_high_detail_glossy_3d_cartoon_sticker.png",
+  "integrated_visual_sha256": "ce8ddf7551d64679140896f13fd458be34201b398873b3f50f060469c962dc61",
+  "integrated_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "review_renderer": "print-renderer/space-v615/space12_cosmic_kitten_v615_review.py",
+  "digital_qa": {
+    "personalization_cases": 4,
+    "png_demo_qr_decodes": 4,
+    "rendered_a4_pdf_demo_qr_decodes": 1,
+    "qr_width_at_97mm_mm": 17.17,
+    "zip_integrity": "PASS",
+    "pdf_render": "PASS",
+    "printer_cutline_certified": false,
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "approval": "PENDING_USER_VISUAL_APPROVAL",
+  "prior_approval": "SPACE-11 Star Hug visually approved on 2026-12-20",
+  "asset_binaries_in_github": false,
+  "limitations": [
+    "Proof uses source-derived 3D image and is not pixel-identical source.",
+    "QR points to demonstration URL, not a live customer item.",
+    "Commercial cutter line and physical print tests not done."
+  ],
+  "production_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "design_id": "DINO-23",
+  "theme": "Dinosaur World",
+  "visual_approval": {
+    "status": "approved_by_user",
+    "date": "2026-12-21",
+    "layout": "compact V6.15",
+    "scope": "digital visual composition"
+  },
+  "digital_qa": {
+    "personalized_review_cases": "reported_4_of_4_passed",
+    "png_demo_qr": "reported_passed",
+    "a4_demo_qr": "reported_passed",
+    "printer_cutline": "pending",
+    "live_parent_item_qr": "pending",
+    "exact_integrated_png_committed": "not_verified"
+  },
+  "commercial_release": {
+    "checkout": false,
+    "printing": false,
+    "dispatch": false,
+    "real_qr_allocation": false
+  },
+  "note": "Visual approval is not production certification."
+}

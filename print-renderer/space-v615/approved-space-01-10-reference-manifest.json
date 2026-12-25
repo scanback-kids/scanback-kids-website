@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "status": "USER APPROVED VISUAL REFERENCE ONLY - NOT A LAYERED OR QR-PRINT MASTER",
+  "review_branch": "review/v615-96-production-integration",
+  "reference_pixels_present_in_git": false,
+  "pixel_dimensions": [
+    1254,
+    1254
+  ],
+  "release_blocked": true,
+  "designs": [
+    {
+      "id": "SPACE-01",
+      "label": "SPACE EXPLORER",
+      "file": "SPACE-01_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "ddd75e6b9afbb987a43298fda3d039a18d9cf35302488fedfa3f3cf0bd54c0cb",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-02",
+      "label": "SPACE GIRL",
+      "file": "SPACE-02_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "8f2ce157062e6eeecd4b2b51836439af0bddc4d00252fbeb5e526d8d92d86881",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-03",
+      "label": "SPACE PUPPY",
+      "file": "SPACE-03_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "c9453bbc9acf688a65d5a7fbe305dece20b4a6d0b8c1e3ab247a939431bd5a15",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-04",
+      "label": "SPACE ROBOT",
+      "file": "SPACE-04_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "039e31862c94a1306142361f4eb976eb411f480677a82793cdd4061c18540e30",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-05",
+      "label": "SPACE ALIEN",
+      "file": "SPACE-05_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "6934f7d0250cb889e95cec58455cf64573d2406b03289c94705f0d18b4449ba4",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-06",
+      "label": "SPACE ROCKET",
+      "file": "SPACE-06_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "dd9be55efbb8a1a34e18f40ec3c7bfc823b0f2269a04799d02d141666cd72447",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-07",
+      "label": "MOON ROVER",
+      "file": "SPACE-07_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "c21dca42a26e518be492341a4c3c65547caee29d02651dae528f6667767929cb",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-08",
+      "label": "JETPACK HERO",
+      "file": "SPACE-08_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "008909d6d87e5ed762205ce36568846cc32c9add9e052a14139517bb25de9057",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-09",
+      "label": "SPACE SURFER",
+      "file": "SPACE-09_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "7b1a47521b9280124b5c9d7def27a016eb69d0a21b86a002a06924aa0d1b8833",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    },
+    {
+      "id": "SPACE-10",
+      "label": "SPACE PILOT",
+      "file": "SPACE-10_APPROVED_VISUAL_REFERENCE.png",
+      "sha256": "e9136a46f0b2d6898a78c488b22b225bced4c79363390d2caf1de3f18cd3764b",
+      "rendered_concept_only": true,
+      "original_placeholder_qr_not_usable": true,
+      "editable_name_item_qr_not_verified": true,
+      "commercial_print_approved": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: DINO-01 V6.15 historical exact-composition certification
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - review/v615-96-production-integration
+    paths:
+      - .github/workflows/dino01-v615-exact-certification.yml
+      - print-renderer/dino-v615/certify_dino01_v615.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout review branch only
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install matching V6.15 expansion image dependency
+        run: python -m pip install 'Pillow==11.3.0'
+      - name: Check all 96 catalog illustrations against 20 recovered originals
+        run: python print-renderer/check_96_exact_composite_matches.py --output qa-output/v615-fast-exact-matches.json
+      - name: Run DINO-01 design-specific original V6.15 certification gate
+        run: python print-renderer/dino-v615/certify_dino01_v615.py
+      - name: Upload evidence-only QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: DINO_01_V615_ORIGINAL_EXACT_CERTIFICATION_EVIDENCE
+          path: |
+            print-renderer/dino-v615/dino01-v615-certification/
+            qa-output/v615-fast-exact-matches.json
+          if-no-files-found: warn
+          retention-days: 30

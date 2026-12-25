@@ -1,0 +1,40 @@
+{
+  "design_id": "RAINBOW-02",
+  "title": "STAR UNICORN",
+  "date": "2026-12-16",
+  "source_file": "Rainbow 2 ChatGPT Image Oct 29, 2026, 02_13_18 AM-2.webp",
+  "source_sha256": "5a6dcb543b7a3ef65ad974c40fccb110e7cb4c82c848e923111fe584e819c1a0",
+  "source_dimensions": [
+    1122,
+    1402
+  ],
+  "derived_visual_file": "a_vibrant_glossy_highly_detailed_cartoon_sticker.png",
+  "derived_visual_sha256": "f5cdb5a6ff3578f5de79554596f1df71a35f74ce3e3d1925743f396a1eec13d0",
+  "derived_dimensions": [
+    1254,
+    1254
+  ],
+  "review_renderer": "print-renderer/rainbow-v615/rainbow02_star_unicorn_v615_review.py",
+  "qa": {
+    "personalization_cases": 4,
+    "cropped_png_demo_qr_scans": 4,
+    "rendered_a4_pdf_demo_qr_scans": 1,
+    "qr_width_at_97mm_mm": 16.71,
+    "zip_integrity": "PASS",
+    "png_pdf_open": "PASS",
+    "provisional_contour": "REVIEW_ONLY",
+    "printer_diecut_certified": false,
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "approval": "USER_APPROVED_COMPACT_V615_VISUAL_2026-12-17",
+  "prior_approval": "RAINBOW-03 approved visually 2026-12-16",
+  "binary_assets_committed_to_github": false,
+  "release_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "note": "Source-derived integrated 3D sticker, not pixel-exact historical original. Test QR uses example.com review URL; demonstration only.",
+  "approval_scope": "Visual composition only; no live customer QR, commercial printing, paid checkout, printer cutline or dispatch authorized."
+}

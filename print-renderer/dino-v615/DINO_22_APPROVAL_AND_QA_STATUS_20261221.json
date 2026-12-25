@@ -1,0 +1,23 @@
+{
+  "design_id": "DINO-22",
+  "approval": {
+    "visual_composition": "approved_by_user",
+    "date": "2026-12-21",
+    "scope": "compact V6.15 visual only"
+  },
+  "digital_qa": {
+    "four_personalization_demo_cases": "reported_passed",
+    "png_demo_qr": "reported_passed_4_of_4",
+    "a4_demo_qr": "reported_passed",
+    "source_verified_by_sha_in_git": false,
+    "live_qr": "not_tested",
+    "physical_diecut": "pending"
+  },
+  "next_design": "DINO-23",
+  "commercial_gates": {
+    "paid_checkout": false,
+    "commercial_printing": false,
+    "live_customer_qr": false,
+    "dispatch": false
+  }
+}

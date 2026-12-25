@@ -1,0 +1,43 @@
+{
+  "design_id": "SPACE-14",
+  "title": "COSMIC CAMPFIRE",
+  "review_date": "2026-12-20",
+  "source_file": "Cosmic Campfire with Astronaut Pals space 14.webp",
+  "source_sha256": "36fef0bfa220a2270330ce4cea781b5ed5a981a37fc6557828d614e3df422e6d",
+  "source_dimensions": [
+    1501,
+    1048
+  ],
+  "integrated_visual_sha256": "0eac24d1c07d9826b11802a6ee21dcd4a31c0f0b015824a593d9dc87686a5696",
+  "integrated_visual_dimensions": [
+    1254,
+    1254
+  ],
+  "digital_qa": {
+    "personalization_cases": 4,
+    "cropped_png_qr_decodes": 4,
+    "rendered_a4_qr_decodes": 1,
+    "qr_size_mm_at_97mm": 17.79,
+    "pdf_open": "PASS",
+    "zip_integrity": "PASS",
+    "die_cut_contour": "VISUAL_ONLY_NOT_CUTTER_CERTIFIED",
+    "physical_print_scan": "NOT_TESTED"
+  },
+  "status": "USER_APPROVED_COMPACT_V615_VISUAL",
+  "prior_approval": "SPACE-13 approved by user 2026-12-20",
+  "renderer": "print-renderer/space-v615/space14_cosmic_campfire_v615_review.py",
+  "artwork_binaries_committed": false,
+  "limits": [
+    "Rendered artwork is a stylized derived composite, not source pixel exact.",
+    "Demo QR only; no live item QR.",
+    "Print/cutter certification pending."
+  ],
+  "production_gates": {
+    "commercial_printing": false,
+    "paid_checkout": false,
+    "real_customer_qr": false,
+    "dispatch": false
+  },
+  "user_visual_approval": "APPROVED_2026-12-20",
+  "approval_scope": "Visual composition only; not printer-certified, and source/derived binaries not yet committed as production masters."
+}
